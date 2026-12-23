@@ -11,7 +11,7 @@ TÜBİTAK BİLGEM'in **Bilge** modellerinin, eş ölçekli Qwen ve Gemma modelle
 - **Türkçe metni en hızlı ve en ucuz üreten model Bilge-9B.** 128 eşzamanlı istekte saniyede 2.550 Türkçe kelime üretiyor; bu, Qwen3-8B'nin 1,7 katı, Gemma-2-9B'nin 2,5 katı.
 - **Bu fark tokenizer'dan geliyor.** Bilge bir Türkçe kelimeyi ortalama 1,40 token ile yazıyor; Qwen3 2,53, Gemma-2 2,15 token kullanıyor. Token/s olarak Qwen3-8B biraz daha hızlı.
 - **13 görev ortalaması en düşük model de Bilge-9B (%55,8).** Fark en çok matematik ve akıl yürütmede açılıyor: GSM8K-TR'de 57,6, BBH-TR'de 34,6.
-- **PIQA-TR'de en yüksek skoru Bilge alıyor.** Türkçe metni modelleme ölçüsü olan karakter başına bitte (BPC) de en iyi değer onun.
+- **Türkçe sağduyu görevlerinde güçlü.** PIQA-TR'de 72,9 ile lider Turkish-Gemma'yla (73,1) başa baş; Qwen3-8B ve Gemma-2'yi anlamlı farkla geçiyor. Türkçe metni modelleme ölçüsü olan karakter başına bitte (BPC) de en iyi değer onun.
 - **Doğrulukta lider Turkish-Gemma-9B (%65,8).**
 
 ## Doğruluk
