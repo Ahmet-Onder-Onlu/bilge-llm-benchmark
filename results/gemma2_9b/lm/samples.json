@@ -1,0 +1,212 @@
+[
+ {
+  "id": "baskent",
+  "setting": "greedy",
+  "prompt": "Türkiye'nin başkenti",
+  "output": " Ankara'da, 100'ün üzerindeki işletme sahibi, 100'ün üzerindeki işçi ve 100'ün üzerindeki vatandaşın katılımıyla düzenlenen \"İşçi ve İşveren Birliği Günü\" etkinliğinde, işverenler ve işçiler bir araya geldi.\n\nEtkinliğe, Ankara Ticaret ve Sanayi Odası (ATSO) Başkanı Gürsel Baran, Ankara Sanayi Odası (ASO) Başkanı Nurettin Özdebir, Ankara Esnaf ve Sanatkarlar Odaları Birliği (ESOB) Başkanı Gökhan Avcı, Ankara Ticaret Odası (ATO) Başkanı Gökhan Eroğlu, Ankara Ticaret Borsası (",
+  "tokens": 160
+ },
+ {
+  "id": "ataturk",
+  "setting": "greedy",
+  "prompt": "Mustafa Kemal Atatürk, 1881 yılında Selanik'te doğdu. Askeri eğitimini",
+  "output": " tamamladıktan sonra, 1905 yılında İstanbul'a geldi. 1908 yılında, İttihat ve Terakki Cemiyeti'nin kurucularından biri oldu. 1914 yılında, I. Dünya Savaşı'nın başlamasıyla, Osmanlı ordusunda görev aldı. 1919 yılında, İzmir'e ayaklanma başlattı ve Türk Kurtuluş Savaşı'nı başlattı. 1923 yılında, Türkiye Cumhuriyeti'nin kurucusu oldu ve ilk Cumhurbaşkanı oldu. 1938 yılında, İstanbul'da öldü.\n\nMustafa Kemal Atatürk, Türkiye Cumhuriyeti'nin kurucusu ve ilk Cumhurbaşkanıdır. At",
+  "tokens": 160
+ },
+ {
+  "id": "atasozu1",
+  "setting": "greedy",
+  "prompt": "Atasözü: Damlaya damlaya",
+  "output": " göl olur.\n\nBu atasözü, küçük küçük adımların zamanla büyük sonuçlara yol açabileceğini anlatır. Damla damla toplanarak bir göl oluşur. Bu atasözü, küçük küçük adımların zamanla büyük sonuçlara yol açabileceğini anlatır.\n\nDamlaya damlaya göl olur atasözü, küçük küçük adımların zamanla büyük sonuçlara yol açabileceğini anlatır. Bu atasözü, küçük küçük adımların zamanla büyük sonuçlara yol açabileceğini anlatır.\n\nDamlaya damlaya göl olur atasözü, küçük küçük adımların zamanla büyük sonuçlara yol açabileceğini anlatır. Bu atasözü, küçük küçük adımların zamanla büyük sonuçlara yol açabile",
+  "tokens": 160
+ },
+ {
+  "id": "atasozu2",
+  "setting": "greedy",
+  "prompt": "Atasözü: Ayağını yorganına göre",
+  "output": " uzat.\n\nBu atasözü, bir kişinin kendine uygun bir şey yapması gerektiğini ifade eder. Yani, bir kişinin kendine uygun bir şey yapması gerektiğini ifade eder.\n\nBu atasözü, bir kişinin kendine uygun bir şey yapması gerektiğini ifade eder. Yani, bir kişinin kendine uygun bir şey yapması gerektiğini ifade eder.\n\nBu atasözü, bir kişinin kendine uygun bir şey yapması gerektiğini ifade eder. Yani, bir kişinin kendine uygun bir şey yapması gerektiğini ifade eder.\n\nBu atasözü, bir kişinin kendine uygun bir şey yapması gerektiğini ifade eder. Yani, bir kişinin kendine uygun bir şey yapması gerektiğini ifade eder.\n\nBu atasözü, bir kişinin kendine uygun bir şey",
+  "tokens": 160
+ },
+ {
+  "id": "deyim",
+  "setting": "greedy",
+  "prompt": "\"Etekleri zil çalmak\" deyimi, Türkçede",
+  "output": " \"bir şeyin çok güzel ve çekici olması\" anlamına gelir. Bu deyim, genellikle bir kadının güzel ve çekici kıyafetleri için kullanılır.\n\n\"Etekleri zil çalmak\" deyimi, Türkçede \"bir şeyin çok güzel ve çekici olması\" anlamına gelir. Bu deyim, genellikle bir kadının güzel ve çekici kıyafetleri için kullanılır.\n\n\"Etekleri zil çalmak\" deyimi, Türkçede \"bir şeyin çok güzel ve çekici olması\" anlamına gelir. Bu deyim, genellikle bir kadının güzel ve çekici kıyafetleri için kullanılır.\n\n\"Etekleri zil çalmak\" deyimi, Türkçede \"bir şeyin çok güzel ve çekici olması\" anlamına",
+  "tokens": 160
+ },
+ {
+  "id": "morfoloji",
+  "setting": "greedy",
+  "prompt": "\"Gelemeyeceklermiş\" kelimesini eklerine ayırırsak:",
+  "output": "\n\nGelemeyeceklermiş:\n\nGelemeyecekler +miş\n\nGelemeyecekler:\n\nGelemeyecek +ler\n\nGelemeyecek:\n\nGelemeyecek\n\nGelemeyecek:\n\nGelemeyecek\n\nGelemeyecek:\n\nGelemeyecek\n\nGelemeyecek:\n\nGelemeyecek\n\nGelemeyecek:\n\nGelemeyecek\n\nGelemeyecek:\n\nGelemeyecek\n\nGelemeyecek:\n\nGelemeyecek\n\nGelemeyecek:\n\nGelemeyecek\n\nGelemeyecek:\n\nGelemeyecek\n\nGelemeyecek:\n\nGelemeyecek\n\nGelemeyecek:\n\nGelemeyecek\n\nGelemeyecek:\n\nGelemeyecek\n\nGelemeyecek:\n\nGelemeyecek\n\nGelemeyecek:\n\nGelemeyecek\n\nGelemeyecek:\n\nGelemeye",
+  "tokens": 160
+ },
+ {
+  "id": "matematik",
+  "setting": "greedy",
+  "prompt": "Soru: Bir manav 3 kilogram elmayı 45 liraya satıyor. 7 kilogram elma kaç liradır?\nCevap:",
+  "output": " 3 kilogram elma 45 liraya satılıyor.\n1 kilogram elma 45/3 = 15 liraya satılıyor.\n7 kilogram elma 15 x 7 = 105 liraya satılıyor.\nCevap: 105 TL",
+  "tokens": 62
+ },
+ {
+  "id": "tarif",
+  "setting": "greedy",
+  "prompt": "Menemen tarifi:\nMalzemeler:",
+  "output": "\n1 adet soğan\n1 adet patlıcan\n1 adet domates\n1 adet biber\n1 adet havuç\n1 adet salatalık\n1 adet domates\n1 adet patlıcan\n1 adet biber\n1 adet havuç\n1 adet salatalık\n1 adet soğan\n1 adet patlıcan\n1 adet domates\n1 adet biber\n1 adet havuç\n1 adet salatalık\n1 adet soğan\n1 adet patlıcan\n1 adet domates\n1 adet biber\n1 adet havuç\n1 adet salatalık\n1 adet soğan\n1 adet patlıcan\n1 adet domates\n1 adet biber\n1 adet havuç\n1 adet salatalık\n1 adet soğan",
+  "tokens": 160
+ },
+ {
+  "id": "haber",
+  "setting": "greedy",
+  "prompt": "Meteoroloji Genel Müdürlüğü'nün yaptığı açıklamaya göre, yarın Karadeniz bölgesinde",
+  "output": " yer yer kar, yağmur ve kar karışık yağmur bekleniyor.\n\nKaradeniz'in iç kesimleri ile Doğu Anadolu'nun doğu ve batı kesimleri, İç Anadolu'nun kuzey ve batı kesimleri, Marmara'nın kuzey ve batı kesimleri, Ege'nin kuzey ve batı kesimleri, Akdeniz'in kuzey ve batı kesimleri ile Orta Karadeniz'in iç kesimleri, yer yer kar yağışı bekleniyor.\n\nMeteoroloji Genel Müdürlüğü'nün yaptığı açıklamaya göre, yarın Karadeniz'in iç kesimleri ile Doğu Anadolu'nun doğu ve batı kesimleri, İç Anadolu'nun kuzey ve batı kesimleri,",
+  "tokens": 160
+ },
+ {
+  "id": "hukuk",
+  "setting": "greedy",
+  "prompt": "Türk Medeni Kanunu'na göre, ergin olmak için",
+  "output": " 18 yaşını doldurmak gerekir. Ancak, 18 yaşını doldurmamış bir kişi, mahkeme kararıyla ergin sayılabilir. Bu durumda, mahkeme kararıyla ergin sayılan kişi, 18 yaşını doldurmuş gibi davranır ve 18 yaşını doldurmuş bir kişi gibi hak ve yükümlülükleri vardır.\n\nErginlik, bir kişinin yetişkinlik dönemine girdiği ve kendi kararlarını verebildiği bir dönemdir. Erginlik, bir kişinin 18 yaşını doldurmasıyla başlar ve 21 yaşına kadar devam eder. Erginlik döneminde, bir kişi kendi kararlarını verebilir, evlenebilir, iş kurabilir ve evine",
+  "tokens": 160
+ },
+ {
+  "id": "cografya",
+  "setting": "greedy",
+  "prompt": "Türkiye'nin en yüksek dağı olan Ağrı Dağı,",
+  "output": " 1915 yılında Ermeni isyancıları tarafından ateşe verildi.\n\nErmeni isyancıları tarafından ateşe verilen Ağrı Dağı, 1915 yılında Ermeni isyancıları tarafından ateşe verildi.\n\nAğrı Dağı'nın Ermeni isyancıları tarafından ateşe verilmesi, Ermeni isyancılarının 1915 yılında Ermeni isyancıları tarafından ateşe verildi.\n\nAğrı Dağı'nın Ermeni isyancıları tarafından ateşe verilmesi, Ermeni isyancılarının 1915 yılında Ermeni isyancıları tarafından ateşe verildi.\n\nAğrı Dağı'nın Ermeni isyancıları tarafından ateşe verilmesi",
+  "tokens": 160
+ },
+ {
+  "id": "edebiyat",
+  "setting": "greedy",
+  "prompt": "Orhan Pamuk'un Nobel Edebiyat Ödülü'nü kazandığı yıl ve en bilinen romanları:",
+  "output": " \"Beyaz Kale\" ve \"Kara Kitap\"\n\nOrhan Pamuk, 1952 yılında İstanbul'da doğdu. 1977 yılında İstanbul Teknik Üniversitesi Mimarlık Fakültesi'nden mezun oldu. 1982 yılında \"Cevdet Bey ve Oğulları\" adlı ilk romanını yayınladı. 1985 yılında \"Beyaz Kale\" adlı romanı ile uluslararası alanda tanınmaya başladı. 1990 yılında \"Kara Kitap\" adlı romanı ile Nobel Edebiyat Ödülü'ne aday gösterildi. 2006 yılında \"Nobel Edebiyat Ödülü\"nü kazandı.\n\nOrhan Pamuk'un en bil",
+  "tokens": 160
+ },
+ {
+  "id": "ceviri",
+  "setting": "greedy",
+  "prompt": "İngilizce: The weather is beautiful today, let's go for a walk by the Bosphorus.\nTürkçe:",
+  "output": " Bugün hava çok güzel, Boğaz'da bir yürüyüşe çıkalım.\n\nİngilizce: I'm going to the Bosphorus to watch the sunset.\nTürkçe: Ben Boğaz'a gitmek için güneş batarken izlemek için.\n\nİngilizce: I'm going to the Bosphorus to watch the sunset.\nTürkçe: Ben Boğaz'a gitmek için güneş batarken izlemek için.\n\nİngilizce: I'm going to the Bosphorus to watch the sunset.\nTürkçe: Ben Boğaz'a gitmek için güneş batarken izlemek için.\n\nİngilizce: I'm going to the Bosphorus to watch the sunset.\nTürkçe: Ben Boğaz'a gitmek için",
+  "tokens": 160
+ },
+ {
+  "id": "kod",
+  "setting": "greedy",
+  "prompt": "# Python ile bir listedeki çift sayıların toplamını bulan fonksiyon\ndef",
+  "output": " toplam(liste):\n    toplam = 0\n    for i in liste:\n        if i % 2 == 0:\n            toplam += i\n    return toplam\n\nliste = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\nprint(toplam(liste))\n",
+  "tokens": 85
+ },
+ {
+  "id": "kultur",
+  "setting": "greedy",
+  "prompt": "Nasreddin Hoca fıkrası: Bir gün Hoca eşeğine ters binmiş.",
+  "output": " Eşeğin sırtında Hoca’nın bir ayağı sağ, bir ayağı sol tarafta. Hoca’nın bir ayağı sağ, bir ayağı sol tarafta. Hoca’nın bir ayağı sağ, bir ayağı sol tarafta. Hoca’nın bir ayağı sağ, bir ayağı sol tarafta. Hoca’nın bir ayağı sağ, bir ayağı sol tarafta. Hoca’nın bir ayağı sağ, bir ayağı sol tarafta. Hoca’nın bir ayağı sağ, bir ayağı sol tarafta. Hoca’nın bir ayağı sağ, bir ayağı sol tarafta. Hoca’nın bir ayağı sağ, bir ayağı sol tarafta. Hoca’nın bir ayağı sağ, bir aya",
+  "tokens": 160
+ },
+ {
+  "id": "baskent",
+  "setting": "card_sampling",
+  "prompt": "Türkiye'nin başkenti",
+  "output": " Ankara, 12 Kasım'da bir dizi saldırıya sahne oldu. Saldırılar sonucu iki polis ve üç terörist hayatını kaybetti.\n\nİlk saldırıda Gazi Mahallesi'nde bulunan Emniyet Müdürlüğü önündeki yol kenarında bekleyen emekli asker Selçuk Bayraktar (65), PKK/KCK mensubu olan ve \"Elazığlı\" lakabıyla bilinen Ömer Çelik tarafından kurşunlandı. Bayraktar olay yerinde yaşamını yitirdi.\n\nSaldırıdan sonra şehit edilen polislere ait araçlar takip edilerek yakalanan çevik kuvvet timi üyesi Atilla Erol öldürüldü. Bu arada takibe uğray",
+  "tokens": 160
+ },
+ {
+  "id": "ataturk",
+  "setting": "card_sampling",
+  "prompt": "Mustafa Kemal Atatürk, 1881 yılında Selanik'te doğdu. Askeri eğitimini",
+  "output": " tamamladıktan sonra çeşitli görevlerde bulundu ve I. Dünya Savaşı sırasında Türk ordusunda önemli bir rol oynadı. Mustafa Kemal, savaşın ardından Türkiye'de başlayan Kurtuluş Savaşı'na liderlik etti ve bu süreçte ülkeyi bağımsızlığını kazandırdı.\n\nAtatürk, yeni kurulan Türkiye Cumhuriyeti'nin ilk cumhurbaşkanı olarak seçildi ve devletin temelini attı. Amacı, çağdaş bir devlet kurmak ve modernleşme sağlamaktı. Bu amaçla, birçok reform yaptı ve ülkenin eğitim, sağlık, kadın hakları gibi alanlarda gelişmesini sağladı. Ayrıca, laikliğe dayalı bir devlet modeli benimsedi ve dini inançların kişisel alanda kalmasını teşvik",
+  "tokens": 160
+ },
+ {
+  "id": "atasozu1",
+  "setting": "card_sampling",
+  "prompt": "Atasözü: Damlaya damlaya",
+  "output": " göl olur.\n\nBu atasözünün anlamı, küçük şeyler bile toplanınca büyük sonuçlar doğurabilir demektir. Bu nedenle, her zaman en iyiyi yapmak ve kendimizi geliştirmek için çaba göstermeliyiz. Küçük adımlar atarak hedeflerimize ulaşabilir ve başarılı bir gelecek oluşturabiliriz.",
+  "tokens": 73
+ },
+ {
+  "id": "atasozu2",
+  "setting": "card_sampling",
+  "prompt": "Atasözü: Ayağını yorganına göre",
+  "output": " uzat\n\nBu atasözünün anlamı, kişinin gücüne ve imkanlarına uygun hareket etmesi gerektiğidir. Kişinin kendisine ait olan şeyleri değerlendirmesi ve ihtiyaçları doğrultusunda davranması önemlidir. Bu söz özellikle maddi açıdan zengin veya güçlü kişilere yöneliktir. Çünkü bu tür insanlar genellikle kendi güçlerinin farkında olmadan gereksiz yere gösteriş yaparlar ve başkalarının hayatını etkileyebilirler. Buna bağlı olarak da sorunlara neden olabilirler. Dolayısıyla “ayağını yorganına göre uzat” sözü, insanların kendi durumlarını göz önünde bulundurarak karar vermelerini tavsiye eder.",
+  "tokens": 148
+ },
+ {
+  "id": "deyim",
+  "setting": "card_sampling",
+  "prompt": "\"Etekleri zil çalmak\" deyimi, Türkçede",
+  "output": " bir kişi veya grubun eylemlerinin dikkat çekici ve gürültülü olduğu anlamına gelir. Bu ifade genellikle olumsuz bir şekilde kullanılır ve kişinin ya da grubun çok fazla ilgi odağı haline geldiği durumları tanımlamak için kullanılır.\n\nÖrneğin: \"O partide herkesin gözünü üzerlerine çekecek kadar eğlenceliydiler. Etekleri gerçekten zilleri çalıyordu.\"",
+  "tokens": 89
+ },
+ {
+  "id": "morfoloji",
+  "setting": "card_sampling",
+  "prompt": "\"Gelemeyeceklermiş\" kelimesini eklerine ayırırsak:",
+  "output": "\n\n- \"gelem-\" fiil köküdür.\n\n- \"-e-\" çekim eki, 3. şahıs tekil zamirdir.\n\n- \"-me-\" olumsuzluk eki, iyelik eki anlamında kullanılmıştır.\n\n- \"y-\" yansıtma ekesidir.\n\n- \"-a-\" yer kipi ekesidir.\n\n- \"cak-\" zorunluluk kipi ekesidir.\n\n- \"l-\" lük sıfat yapım eki, birinci dereceden sıfatlaştırmıştır.\n\n- \"er-\" er ekinin kısaltılmış halidir.\n\nÖrneğin;\n\n<strong>Gelir</strong> (fiil) + -mek (olumlu yardımcı fiil) = Gelecek\n\n",
+  "tokens": 160
+ },
+ {
+  "id": "matematik",
+  "setting": "card_sampling",
+  "prompt": "Soru: Bir manav 3 kilogram elmayı 45 liraya satıyor. 7 kilogram elma kaç liradır?\nCevap:",
+  "output": " Öncelikle elmanın bir kilosunu bulmalıyız ki bunu da toplam parayı kilo sayısına bölersek bulabiliriz.\n\nBu durumda bizde şu formülü kullanacağız;\n<strong>Bir Kilo Elma = Toplam Para / Kilo Sayısı</strong>\nEğer bize bunun tersi sorulsa, yani bizden bilinen bilgilerle yeni bilgileri nasıl elde edeceğimizi gösterirse (tersten düşünme) o zaman yukarıdaki formülün tersini kullanacağız. Yani artık elimizde ne kadar para olduğunu ve her kiloya ne kadar ödediğimizi biliyoruz. O halde;\n<strong>Toplam Paraya Ne Kadar Elma Alınır? = Toplam Para x Kilo Sayısı</strong>",
+  "tokens": 153
+ },
+ {
+  "id": "tarif",
+  "setting": "card_sampling",
+  "prompt": "Menemen tarifi:\nMalzemeler:",
+  "output": "\n2 adet domates rendelenmiş, 1 adet soğan ince ince doğranmış, tuz ve karabiber isteğe göre, tereyağı veya sıvı yağ\n\nYapılışı: Tereyağını bir tencerede eritin. Soğanları ilave edip pembeleşene kadar kavurun. Domatesleri ilave edin ve iyice pişirin. Bir çay kaşığı toz biber ekleyin. Tuzunu ayarlayın. Üzerine sıcak su ekleyerek kaynatın. İstediğiniz kıvama gelinceye kadar haşlayıp ocaktan alın. Servis tabağına alarak üzerine taze maydanoz koyun. Afiyet olsun!",
+  "tokens": 148
+ },
+ {
+  "id": "haber",
+  "setting": "card_sampling",
+  "prompt": "Meteoroloji Genel Müdürlüğü'nün yaptığı açıklamaya göre, yarın Karadeniz bölgesinde",
+  "output": " yağış bekleniyor.\n\n<strong>İstanbul için de yerel meteoroloji tahminlerine göre;</strong> İstanbul genelinde sabah ve akşam saatlerinde sis ve yoğun sis görülecek. Gündüz saatlerinde ise az bulutlu geçecek. Sıcaklıklar 24-31 derece arasında seyredecek. Rüzgar güneyli hafif olacak.",
+  "tokens": 79
+ },
+ {
+  "id": "hukuk",
+  "setting": "card_sampling",
+  "prompt": "Türk Medeni Kanunu'na göre, ergin olmak için",
+  "output": " yaş sınırı 18'dir. Ergenlik çağı ise 15-18 arasıdır ve bu dönemde çocuğun kendine ait bir hukuki kişiliği vardır. Bu nedenle çocukların ebeveynlerin izni olmadan sözleşme yapabilmeleri mümkün değildir.\n\n<h3><strong>Erkek Çocuğa Sözleşme Yapma Yetkisi Ne Zaman Verilir?</strong></h3>\n\nMedeni Kanun’a göre erkek çocuklar da kız çocukları gibi yetkinliğe ulaşana kadar evlenemiyor. Ancak; maddi durumlarını idare edecek düzeye geldikleri taktirde mahkemeden izin alarak evlenebilirler. Yani eğer ki aile bütçesini yönetebiliyorsa ya da gelirlerini",
+  "tokens": 160
+ },
+ {
+  "id": "cografya",
+  "setting": "card_sampling",
+  "prompt": "Türkiye'nin en yüksek dağı olan Ağrı Dağı,",
+  "output": " Türkiye'de birinci sırada yer alıyor. 5137 metre ile dünyanın da 240'ıncı en yüksek dağıdır.\n\n<strong>AĞRI DAĞI NEREDE?</strong>\nErzurum ve Ağrı şehirleri arasında bulunan bu dağın iki zirvesi vardır; Büyük Taht-ı Süleyman (5137 m) ve Küçük Taht-i Süleyman (4858 m).\n\nBüyük Taht-i Süleyman, Anadolu'nun doğu kesiminde Erzurum ilinin doğusunda Ağrı ilçesi sınırları içerisinde bulunur.",
+  "tokens": 132
+ },
+ {
+  "id": "edebiyat",
+  "setting": "card_sampling",
+  "prompt": "Orhan Pamuk'un Nobel Edebiyat Ödülü'nü kazandığı yıl ve en bilinen romanları:",
+  "output": " Kara Kitap, Beyaz Kale, Karadeniz, Masumiyet Müzesi.\n\n<strong>KARAKITAP</strong>\n1982 yılında yayınlanan kara kitap Orhan Pamuk’un ilk romanıdır. Bu romanla birlikte yazarın edebiyattaki başarısı ortaya çıkmıştır. Romanın baş kahramanı kimliği belirsiz bir adamdır. Kimliğinin bilinmemesi, anlatının güvenilirliğini de sorgulamaktadır. Anlatıcının anlattıkları günümüzün Türkiye’sini yansıtırken geçmişten gelen olaylar da vardır. İnsanların hayatlarında yaşanan değişiklikler ile değişen dünyaya bakış açıları ele alınmıştır. Güncel sorunlara değinilmiş olsa da bu sorunların çözümü için bir yol",
+  "tokens": 160
+ },
+ {
+  "id": "ceviri",
+  "setting": "card_sampling",
+  "prompt": "İngilizce: The weather is beautiful today, let's go for a walk by the Bosphorus.\nTürkçe:",
+  "output": " Bugün hava güzel, Boğaz’da bir yürüyüşe gidelim.\n\nEnglish : Let me give you an example of how to use it in practice.\nTurkish : Bir örnek vereyim, nasıl kullanıldığını anlayabilirsiniz.\n\nİngilizce: I am very sorry about your health problem, but we will get through this together!\nTürkçe: Sağlığınızla ilgili çok üzgünüm ama bu sorunu birlikte aşacağız!",
+  "tokens": 95
+ },
+ {
+  "id": "kod",
+  "setting": "card_sampling",
+  "prompt": "# Python ile bir listedeki çift sayıların toplamını bulan fonksiyon\ndef",
+  "output": " sum_even(numbers):\n    sum = 0\n    for number in numbers:\n        if number % 2 == 0:\n            sum += number\n    return sum\n\n\nliste = [1, 2, 3, 4, 5]\n\nresult = sum_even(liste)\nprint(result)\n",
+  "tokens": 73
+ },
+ {
+  "id": "kultur",
+  "setting": "card_sampling",
+  "prompt": "Nasreddin Hoca fıkrası: Bir gün Hoca eşeğine ters binmiş.",
+  "output": " Eşek de o kadar isteksiz ve tepeden tırnağa terliyordu ki, “Hocam! Burada durun biraz dinlenin!” dedi.\n\n“Ne için?” diye sordu Nasreddin Hoca.\n\nEşek; “Benimle bu şekilde yolculuk etmek çok zor. Üstelik sırtımda ağır yük var.” diyerek cevap verdi.\n\nHoca da şöyle bir baktı eşekine, ardından gülümseyerek ona dönüp şunu söyledi: “Sen bana sorma! Ben de senin gibi durumdayım.”\n\n* * *",
+  "tokens": 124
+ }
+]

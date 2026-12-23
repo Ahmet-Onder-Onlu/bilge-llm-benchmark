@@ -1,0 +1,116 @@
+\section{Deney düzeni}
+\label{sec:yontem}
+
+\subsection{Karşılaştırılan modeller}
+Bilge'nin 9B temel modeli ve 27B çeviri modeli kendi sınıflarında, parametre sayısı eşleşen Qwen ve
+Gemma modelleriyle ve bunların Türkçeye özelleştirilmiş türevleriyle karşılaştırılmıştır
+(Tablo~\ref{tab:modeller}). Qwen3.5-9B-Base, Mergen-TR'nin temel modeli olarak yalnızca mimari ve
+tokenizer karşılaştırmasına dahil edilmiştir; hesaplama bütçesi içinde tüm görevleri tamamlanamadığından
+doğruluk ve hız tablolarında yer almaz.
+Seçim ilkeleri: (i)~parametre sayısı $\pm$\%35 içinde; (ii)~her aileden hem \emph{genel} (vanilya)
+hem \emph{Türkçe-özel} bir model; (iii)~BİLGEM'in kendi kıyas tablosundaki modellerin dahil edilmesi
+(Gemma-2-9B, Qwen3-8B-Base; çeviri için Gemma-3-27B-it), böylece
+resmî tablo yeniden üretilebilir.
+
+\begin{table}[H]
+\centering\small
+\caption{Değerlendirilen modeller. Hepsi BF16, nicemlemesiz (quantization yok) çalıştırılmıştır.}
+\label{tab:modeller}
+\begin{tabularx}{\linewidth}{l l l X}
+\toprule
+Kol & Model & Param. & Rol \\
+\midrule
+\multirow{5}{*}{LM (9B)} & \textbf{Bilge-9B-base} & 9.03B & incelenen model (sıfırdan, Türkçe öncelikli) \\
+ & Qwen3-8B-Base & 8.19B & BİLGEM'in kıyasladığı Qwen \\
+ & Gemma-2-9B & 9.24B & Gemma eşi, BİLGEM'in kıyasladığı Gemma \\
+ & Turkish-Gemma-9B-v0.1 & 9.24B & Türkçe Gemma (YTÜ Cosmos; Gemma-2-9B + Türkçe CPT/SFT/DPO) \\
+ & Mergen-TR-Qwen3.5-9B & 9.41B & Türkçe Qwen (Qwen3.5-9B + Türkçe son eğitim) \\
+\midrule
+\multirow{2}{*}{MT (27B)} & \textbf{Bilge-gemma3-27b-translate} & 27.4B & incelenen model \\
+ & Gemma-3-27B-it & 27.4B & doğrudan ata (aynı mimari) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Talimat ayarlı Türkçe modeller (Turkish-Gemma, Mergen) base modellerle aynı few-shot, şablonsuz
+istemlerle değerlendirilmiştir; bu, lm-evaluation-harness'ın ve Open LLM Leaderboard'un
+yaklaşımıdır ve tüm modellerin \emph{aynı girdiyi} görmesini sağlar.
+
+\subsection{Donanım ve yazılım}
+Tüm doğruluk ve hız deneyleri İTÜ UHeM Altay kümesinde, \emph{tek} bir NVIDIA A100 80GB PCIe GPU üzerinde
+(sürücü 555.42, CUDA 12.5 uyumluluk katmanı) yürütülmüştür. Çıkarım motoru vLLM~0.32.0 (cu129
+derlemesi); ağırlıklar ve hesaplama \texttt{bfloat16}, nicemleme yoktur. Tüm modeller için
+\texttt{max\_model\_len}=8192 (doğruluk) ve 4096 (hız), \texttt{gpu\_memory\_utilization}=0.90,
+doğruluk ölçümlerinde tohum 1234 kullanılmıştır (çeviri ve hız: 0). Yalnızca ağırlık benzerliği analizi (Bölüm~\ref{sec:koken}) bir NVIDIA H200 NVL üzerinde yapılmıştır.
+
+\subsection{Görevler ve protokol}
+\label{sec:protokol}
+\paragraph{Çoktan seçmeli görevler (log-olabilirlik).} Puanlama lm-evaluation-harness ile birebir aynı
+kurallarla, kendi yazdığımız şeffaf bir vLLM değerlendiricisiyle yapılmıştır: bağlam ve devam metni
+$\mathrm{enc}(c)$ ve $\mathrm{enc}(c\Vert x)[|\mathrm{enc}(c)|:]$ olarak tokenleştirilir, bağlamın
+sonundaki boşluk devam metnine taşınır, tokenizer'ın BOS tokenı varsa başa eklenir.
+\texttt{acc} toplam log-olasılığın, \texttt{acc\_norm} karakter uzunluğuna bölünmüş log-olasılığın
+argmax'ıdır. Few-shot örnekleri sabit tohumla bir kez seçilir ve tüm modellerde aynıdır.
+Görevler: BİLGEM setleri ARC-C-TR (25-shot, acc\_norm), HellaSwag-TR (10-shot, acc\_norm),
+PIQA-TR (0-shot, acc\_norm); bağımsız setler TurkishMMLU \cite{turkishmmlu} (5-shot, aynı dersten
+dev örnekleri, harf puanlama), Belebele-TR \cite{belebele} (5-shot, harf puanlama), XCOPA-TR \cite{xcopa}
+(0-shot, harness bağlaçları ``çünkü / bu yüzden''), XNLI-TR \cite{xnli} (0-shot, harness şablonu
+``\emph{öncül}, doğru? Evet/Ayrıca/Hayır, \emph{hipotez}''), Winogrande-TR \cite{winogrande} (0-shot, kısmi puanlama),
+MMLU-TR \cite{mmlu} (57 ders, 13\,522 soru, 5-shot aynı dersten; çeviride 8 dersin dev bölümünde yalnızca
+4 örnek kaldığından bu derslerde 4-shot), BBH-TR \cite{bbh} (13 görev, 4\,067 soru, aynı görevden 3 örnek,
+``(X)'' seçenek harfi puanlama) ve TruthfulQA-TR \cite{truthfulqa} (MC1, 0-shot).
+Ayrıca shot duyarlılığı için ARC 0-shot, HellaSwag 0-shot, PIQA 5-shot, TurkishMMLU 0-shot.
+
+\paragraph{Üretimsel görevler (matematik).} GSM8K-TR ve İngilizce aslı GSM8K \cite{gsm8k}: eğitim
+bölümünden sabit 5 örnek, greedy çözümleme, en fazla 512 token, ``Soru:''/``Question:'' durdurma dizgisi;
+cevap \texttt{\#\#\#\# N} kalıbından, yoksa son sayıdan çıkarılır (Türkçe binlik ayıracı dikkate
+alınır, göreli tolerans $10^{-4}$). BİLGEM'in yayımladığı Bilge-Tiny-MathQs \cite{tinymath} setinin
+310 Türkçe problemi için ayrı eğitim bölümü bulunmadığından sabit 3 örnek ayrılmış, kalan 307 problem
+``Soru:/Çözüm:'' biçimiyle aynı kurallarla değerlendirilmiştir.
+
+\paragraph{Yetenek grupları.} Matematik: GSM8K-TR, TinyMath-TR, MMLU-TR matematik dersleri (soyut cebir,
+üniversite matematiği, temel matematik, lise matematiği, lise istatistiği) ve TurkishMMLU Matematik.
+Mantık/akıl yürütme: BBH-TR mantık görevleri (mantıksal çıkarım, nesne takibi, tablo okuma, tarih ve
+zaman sıralaması, renkli nesneler, geometrik şekiller), MMLU-TR formel mantık ve mantık hataları,
+XCOPA, Winogrande, XNLI, ARC. Türkçe bilgi: TurkishMMLU, MMLU-TR, TruthfulQA-TR. Türkçe anlama:
+Belebele, HellaSwag, PIQA ve BBH-TR dil görevleri. Grup skoru bileşenlerin makro ortalamasıdır.
+
+\paragraph{Türkçe-İngilizce farkı.} ARC-C, GSM8K ve Belebele'nin İngilizce ve Türkçe sürümleri
+\emph{aynı sorular} olduğundan, modelin Türkçeye geçişte kaybettiği doğruluk doğrudan ölçülür.
+
+\paragraph{Tokenizer'dan bağımsız dil modelleme kalitesi.} Farklı tokenizer'lara sahip modellerin
+perplexity'leri karşılaştırılamaz; bu nedenle Belebele'nin 488 tekil Türkçe paragrafı üzerinde
+\emph{karakter başına bit} (BPC) ve bayt başına bit hesaplanmıştır.
+
+\paragraph{Çeviri.} WMT18 newstest2018 \cite{wmt18} (3\,000 cümle, EN$\rightarrow$TR ve TR$\rightarrow$EN;
+Bilge-translate kartındaki COMET değerlerinin raporlandığı set; FLORES+ erişimi bu çalışma sırasında
+onaylanmadığından kullanılamamıştır) ve
+EA-MT-1375 (varlık-farkındalıklı, EN$\rightarrow$TR). Tüm modellere Bilge-translate kartındaki
+istem verilmiştir (sistem: ``You are a helpful assistant.'', kullanıcı: ``Translate the following segment
+into Turkish, without additional explanation.'' + kaynak), her iki model de kendi sohbet şablonuyla.
+Greedy, en fazla 512 token. Metrikler: BLEU ve chrF++ (sacreBLEU) ile M-ETA (referans varlık
+adının çeviride geçme oranı).
+
+\subsection{Hız, enerji ve maliyet}
+Her model, doğruluk ölçümünden sonra aynı GPU tipinde \texttt{vllm serve} ile ayağa kaldırılır
+(önek önbelleği kapalı). Yük: Belebele'den Türkçe paragraf + soru (ortalama $\sim$100 kelime) ve
+\emph{tam 256 çıkış tokenı} (\texttt{ignore\_eos}, \texttt{min\_tokens}); eşzamanlılık 1, 4, 16, 64, 128.
+Ölçülenler: TTFT (ilk token gecikmesi), TPOT (token başına süre), çıkış token/s, \emph{çıkış Türkçe
+kelime/s}, ortalama GPU gücü (\texttt{nvidia-smi}, 0.5 s) ve buradan enerji. Token düzeyinde iş
+miktarı eşit tutulduğundan, kelime/s ölçütü tokenizer verimliliğinin kullanıcıya yansıyan etkisini
+gösterir. Maliyet, A100 80GB için saatlik fiyat $P$ ile
+$\$/1\text{M kelime} = P / (3600 \cdot \text{kelime/s}) \cdot 10^6$ olarak hesaplanır (varsayılan
+$P=\$2.00$; farklı fiyatlar için ölçeklenir).
+
+\subsection{Adillik ilkeleri}
+\begin{itemize}
+  \item Tüm modeller aynı GPU tipinde, aynı vLLM sürümünde, BF16 ve nicemlemesiz çalıştırılmıştır.
+  \item Tüm modeller bayt-bayt aynı istemleri ve aynı few-shot örneklerini görür; istem şablonları
+  Bilge'ye göre ayarlanmamış, standart harness şablonlarının Türkçesidir.
+  \item BİLGEM'in hazırladığı (ve Bilge'nin raporlandığı) dört setin yanında sekiz \emph{bağımsız} Türkçe set
+  ayrı ortalanmıştır; tüm modeller 13 görevin tamamında değerlendirilmiştir.
+  \item Her görev için öğe düzeyinde tahminler kaydedilmiş; Bilge ile her rakip arasında eşleştirilmiş
+  kesin McNemar testi raporlanmıştır (Bilge için bootstrap güven aralıkları depodaki \texttt{lm\_significance.csv} dosyasındadır).
+  \item Hız ölçümlerinde önek önbelleği kapatılmış, ısınma turu ölçülmemiş, her eşzamanlılık düzeyi
+  ayrı tohumlu istemlerle çalıştırılmıştır.
+\end{itemize}

@@ -1,0 +1,19 @@
+(EngineCore pid=14132) INFO 12-15 05:34:27 [model_runner.py:424] Model loading took 15.27 GiB memory and 228.819233 seconds
+(EngineCore pid=14132) INFO 12-15 05:34:29 [utils.py:347] Using LBNHC KV cache layout.
+(EngineCore pid=14132) INFO 12-15 05:36:42 [gpu_worker.py:759] Available KV cache memory: 54.12 GiB
+(EngineCore pid=14132) INFO 12-15 05:36:42 [gpu_worker.py:774] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.9000 is equivalent to --gpu-memory-utilization=0.8941 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9059. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.
+(EngineCore pid=14132) INFO 12-15 05:36:42 [kv_cache_utils.py:2327] GPU KV cache size: 394,112 tokens, Maximum concurrency for 4,096 tokens per request: 96.22x
+(APIServer pid=13914) INFO 12-15 05:37:37 [loggers.py:335] Engine 000: Avg prompt throughput: 297.9 tokens/s, Avg generation throughput: 84.9 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%
+(APIServer pid=13914) INFO 12-15 05:37:47 [loggers.py:335] Engine 000: Avg prompt throughput: 83.8 tokens/s, Avg generation throughput: 87.1 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%
+(APIServer pid=13914) INFO 12-15 05:37:57 [loggers.py:335] Engine 000: Avg prompt throughput: 48.4 tokens/s, Avg generation throughput: 87.1 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%
+(APIServer pid=13914) INFO 12-15 05:38:07 [loggers.py:335] Engine 000: Avg prompt throughput: 88.0 tokens/s, Avg generation throughput: 86.7 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%
+(APIServer pid=13914) INFO 12-15 05:38:17 [loggers.py:335] Engine 000: Avg prompt throughput: 58.0 tokens/s, Avg generation throughput: 81.6 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%
+(APIServer pid=13914) INFO 12-15 05:38:27 [loggers.py:335] Engine 000: Avg prompt throughput: 254.7 tokens/s, Avg generation throughput: 303.7 tokens/s, Running: 4 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.5%
+(APIServer pid=13914) INFO 12-15 05:38:37 [loggers.py:335] Engine 000: Avg prompt throughput: 800.9 tokens/s, Avg generation throughput: 721.9 tokens/s, Running: 16 reqs, Waiting: 0 reqs, GPU KV cache usage: 1.4%
+(APIServer pid=13914) INFO 12-15 05:38:47 [loggers.py:335] Engine 000: Avg prompt throughput: 670.5 tokens/s, Avg generation throughput: 1021.6 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%
+(APIServer pid=13914) INFO 12-15 05:38:57 [loggers.py:335] Engine 000: Avg prompt throughput: 3105.7 tokens/s, Avg generation throughput: 3276.8 tokens/s, Running: 39 reqs, Waiting: 6 reqs, GPU KV cache usage: 3.4%
+(APIServer pid=13914) INFO 12-15 05:39:07 [loggers.py:335] Engine 000: Avg prompt throughput: 2561.0 tokens/s, Avg generation throughput: 3277.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%
+(APIServer pid=13914) INFO 12-15 05:39:17 [loggers.py:335] Engine 000: Avg prompt throughput: 4389.2 tokens/s, Avg generation throughput: 3316.0 tokens/s, Running: 100 reqs, Waiting: 0 reqs, GPU KV cache usage: 7.9%
+(APIServer pid=13914) INFO 12-15 05:39:27 [loggers.py:335] Engine 000: Avg prompt throughput: 2864.8 tokens/s, Avg generation throughput: 4359.5 tokens/s, Running: 82 reqs, Waiting: 0 reqs, GPU KV cache usage: 7.4%
+(APIServer pid=13914) INFO 12-15 05:39:37 [loggers.py:335] Engine 000: Avg prompt throughput: 3745.1 tokens/s, Avg generation throughput: 4085.6 tokens/s, Running: 100 reqs, Waiting: 0 reqs, GPU KV cache usage: 9.7%
+(APIServer pid=13914) INFO 12-15 05:39:47 [loggers.py:335] Engine 000: Avg prompt throughput: 264.1 tokens/s, Avg generation throughput: 1343.4 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%

@@ -1,0 +1,585 @@
+{
+ "tiktoken:cl100k_base": {
+  "vocab_size": 100277,
+  "corpora": {
+   "belebele_tr": {
+    "tokens": 90727,
+    "words": 30741,
+    "chars": 238652,
+    "tokens_per_word": 2.951335350183794,
+    "chars_per_token": 2.6304407728680546
+   },
+   "belebele_en": {
+    "tokens": 47400,
+    "words": 38331,
+    "chars": 232049,
+    "tokens_per_word": 1.236597010252798,
+    "chars_per_token": 4.8955485232067515
+   },
+   "gsm8k_tr_q": {
+    "tokens": 122855,
+    "words": 47212,
+    "chars": 311811,
+    "tokens_per_word": 2.6021985935779037,
+    "chars_per_token": 2.5380407797810425
+   },
+   "gsm8k_en_q": {
+    "tokens": 77791,
+    "words": 61005,
+    "chars": 316390,
+    "tokens_per_word": 1.2751577739529547,
+    "chars_per_token": 4.067180007970074
+   },
+   "hellaswag_tr": {
+    "tokens": 153144,
+    "words": 52601,
+    "chars": 383043,
+    "tokens_per_word": 2.9114275394003917,
+    "chars_per_token": 2.501194953769002
+   },
+   "turkish_mmlu": {
+    "tokens": 123742,
+    "words": 30628,
+    "chars": 260462,
+    "tokens_per_word": 4.040159331330808,
+    "chars_per_token": 2.1048795073620923
+   },
+   "xnli_tr_premise": {
+    "tokens": 201717,
+    "words": 70521,
+    "chars": 525510,
+    "tokens_per_word": 2.8603820138682097,
+    "chars_per_token": 2.605184491143533
+   }
+  },
+  "examples": {
+   "Çekoslovakyalılaştıramadıklarımızdanmışsınız": [
+    "Ç",
+    "ek",
+    "os",
+    "lovak",
+    "yal",
+    "ı",
+    "la",
+    "şt",
+    "ı",
+    "ram",
+    "ad",
+    "ıkl",
+    "ar",
+    "ım",
+    "ız",
+    "dan",
+    "m",
+    "ış",
+    "s",
+    "ını",
+    "z"
+   ],
+   "gidebileceklerdi": [
+    "g",
+    "ide",
+    "b",
+    "ile",
+    "cek",
+    "ler",
+    "di"
+   ],
+   "İstanbul'dakilerin": [
+    "İ",
+    "stanbul",
+    "'d",
+    "ak",
+    "iler",
+    "in"
+   ],
+   "öğretmenlerimizden": [
+    "ö",
+    "ğ",
+    "ret",
+    "men",
+    "ler",
+    "im",
+    "iz",
+    "den"
+   ],
+   "Afyonkarahisarlılaştıramadıklarımızdan": [
+    "Af",
+    "yon",
+    "kar",
+    "ah",
+    "is",
+    "ar",
+    "lı",
+    "la",
+    "şt",
+    "ı",
+    "ram",
+    "ad",
+    "ıkl",
+    "ar",
+    "ım",
+    "ız",
+    "dan"
+   ],
+   "kitaplarımızdakilerden": [
+    "kit",
+    "ap",
+    "lar",
+    "ım",
+    "ız",
+    "d",
+    "ak",
+    "iler",
+    "den"
+   ],
+   "yapamayacaklarımızdan": [
+    "y",
+    "ap",
+    "am",
+    "ay",
+    "acak",
+    "lar",
+    "ım",
+    "ız",
+    "dan"
+   ],
+   "Türkiye'nin": [
+    "T",
+    "ür",
+    "kiye",
+    "'n",
+    "in"
+   ],
+   "güzelleştirilmiş": [
+    "g",
+    "üz",
+    "elle",
+    "ştir",
+    "il",
+    "mi",
+    "ş"
+   ],
+   "çalışkanlığından": [
+    "ç",
+    "alış",
+    "kan",
+    "lı",
+    "ğı",
+    "nd",
+    "an"
+   ],
+   "anlayamadığımız": [
+    "an",
+    "lay",
+    "am",
+    "ad",
+    "ığ",
+    "ım",
+    "ız"
+   ],
+   "değerlendirilebilecek": [
+    "de",
+    "ğer",
+    "l",
+    "endir",
+    "ile",
+    "b",
+    "ile",
+    "cek"
+   ],
+   "egemenlik": [
+    "eg",
+    "emen",
+    "lik"
+   ],
+   "yapay zekâ": [
+    "y",
+    "ap",
+    "ay",
+    " z",
+    "ek",
+    "â"
+   ],
+   "Kıbrıs": [
+    "K",
+    "ı",
+    "br",
+    "ıs"
+   ]
+  },
+  "vocab_with_turkish_chars": 258,
+  "vocab_with_turkish_chars_frac": 0.0025728731413983265
+ },
+ "tiktoken:o200k_base": {
+  "vocab_size": 200019,
+  "corpora": {
+   "belebele_tr": {
+    "tokens": 66703,
+    "words": 30741,
+    "chars": 238652,
+    "tokens_per_word": 2.1698383266647148,
+    "chars_per_token": 3.5778300826049803
+   },
+   "belebele_en": {
+    "tokens": 46922,
+    "words": 38331,
+    "chars": 232049,
+    "tokens_per_word": 1.2241266859721895,
+    "chars_per_token": 4.945420058821022
+   },
+   "gsm8k_tr_q": {
+    "tokens": 95466,
+    "words": 47212,
+    "chars": 311811,
+    "tokens_per_word": 2.0220706600016944,
+    "chars_per_token": 3.2661994846332725
+   },
+   "gsm8k_en_q": {
+    "tokens": 77109,
+    "words": 61005,
+    "chars": 316390,
+    "tokens_per_word": 1.263978362429309,
+    "chars_per_token": 4.103152679972506
+   },
+   "hellaswag_tr": {
+    "tokens": 119243,
+    "words": 52601,
+    "chars": 383043,
+    "tokens_per_word": 2.266934088705538,
+    "chars_per_token": 3.212289190979764
+   },
+   "turkish_mmlu": {
+    "tokens": 94685,
+    "words": 30628,
+    "chars": 260462,
+    "tokens_per_word": 3.0914522659004833,
+    "chars_per_token": 2.7508264244600515
+   },
+   "xnli_tr_premise": {
+    "tokens": 150405,
+    "words": 70521,
+    "chars": 525510,
+    "tokens_per_word": 2.132768962436721,
+    "chars_per_token": 3.4939662910142615
+   }
+  },
+  "examples": {
+   "Çekoslovakyalılaştıramadıklarımızdanmışsınız": [
+    "Ç",
+    "ek",
+    "os",
+    "lov",
+    "ak",
+    "yal",
+    "ı",
+    "la",
+    "şt",
+    "ı",
+    "ram",
+    "ad",
+    "ık",
+    "larımız",
+    "dan",
+    "mış",
+    "s",
+    "ınız"
+   ],
+   "gidebileceklerdi": [
+    "gide",
+    "b",
+    "ilecek",
+    "ler",
+    "di"
+   ],
+   "İstanbul'dakilerin": [
+    "İ",
+    "stanbul",
+    "'d",
+    "ak",
+    "ilerin"
+   ],
+   "öğretmenlerimizden": [
+    "ö",
+    "ğ",
+    "ret",
+    "men",
+    "ler",
+    "imiz",
+    "den"
+   ],
+   "Afyonkarahisarlılaştıramadıklarımızdan": [
+    "Af",
+    "yon",
+    "kar",
+    "ah",
+    "is",
+    "arlı",
+    "la",
+    "şt",
+    "ı",
+    "ram",
+    "ad",
+    "ık",
+    "larımız",
+    "dan"
+   ],
+   "kitaplarımızdakilerden": [
+    "kit",
+    "ap",
+    "larımız",
+    "dak",
+    "iler",
+    "den"
+   ],
+   "yapamayacaklarımızdan": [
+    "y",
+    "ap",
+    "amay",
+    "acak",
+    "larımız",
+    "dan"
+   ],
+   "Türkiye'nin": [
+    "Türkiye",
+    "'nin"
+   ],
+   "güzelleştirilmiş": [
+    "g",
+    "üz",
+    "elle",
+    "şt",
+    "iril",
+    "miş"
+   ],
+   "çalışkanlığından": [
+    "ç",
+    "alış",
+    "kan",
+    "lığ",
+    "ından"
+   ],
+   "anlayamadığımız": [
+    "an",
+    "lay",
+    "amad",
+    "ığımız"
+   ],
+   "değerlendirilebilecek": [
+    "de",
+    "ğ",
+    "erl",
+    "endir",
+    "ile",
+    "b",
+    "ilecek"
+   ],
+   "egemenlik": [
+    "eg",
+    "emen",
+    "lik"
+   ],
+   "yapay zekâ": [
+    "y",
+    "apay",
+    " zek",
+    "â"
+   ],
+   "Kıbrıs": [
+    "K",
+    "ı",
+    "br",
+    "ıs"
+   ]
+  },
+  "vocab_with_turkish_chars": 2103,
+  "vocab_with_turkish_chars_frac": 0.01051400116988886
+ },
+ "BILGEM-AI/Bilge-9B-base": {
+  "class": "TokenizersBackend",
+  "vocab_size": 144000,
+  "bos": "<|im_start|>",
+  "eos": "<|im_end|>",
+  "pad": "<|pad|>",
+  "model_max_length": null,
+  "has_chat_template": false,
+  "vocab_with_turkish_chars": 31758,
+  "vocab_with_turkish_chars_frac": 0.22054166666666666,
+  "longest_turkish_tokens": [
+   " gerçekleştirebilirsiniz",
+   " değerlendirebilirsiniz",
+   " gerçekleştirilmektedir",
+   " gerçekleştirilmesinde",
+   " değerlendirilebilecek",
+   " gerçekleştirdiklerini",
+   " gerçekleştirilecektir",
+   " değerlendirilmektedir",
+   " görüntüleyebilirsiniz",
+   " değerlendirilmesinin",
+   " değerlendirilmelidir",
+   " gerçekleştirilmiştir",
+   " değerlendiriyorsunuz",
+   " Dokunulmazlıklarının",
+   " karşılaştırıldığında",
+   " ilişkilendirilmiştir",
+   " karşılaştırılmasında",
+   " gerçekleştirmektedir",
+   " değerlendirildiğinde",
+   " değerlendirilmesinde",
+   " gerçekleştirilmesini",
+   " gerçekleştirilmesine",
+   " gerçekleştirilebilir",
+   " değerlendirilecektir",
+   " gerçekleştirildiğini",
+   " kullanılabilmektedir",
+   " karşılaştırılabilir",
+   " değerlendirilebilir",
+   " değerlendirmelerine",
+   " kullanılabileceğini",
+   " kararlaştırılmıştır",
+   " değerlendirildiğini",
+   " cevaplandırılmasını",
+   " görevlendirilmiştir",
+   " karşılaşabilirsiniz",
+   " değerlendirilmesini",
+   " görevlendirilebilir",
+   " değerlendirilmesine",
+   " değerlendirmelerini",
+   " gerçekleştirileceği"
+  ],
+  "corpora": {
+   "belebele_tr": {
+    "tokens": 43126,
+    "words": 30741,
+    "chars": 238652,
+    "tokens_per_word": 1.402882144367457,
+    "chars_per_token": 5.5338310995687054
+   },
+   "belebele_en": {
+    "tokens": 46777,
+    "words": 38331,
+    "chars": 232049,
+    "tokens_per_word": 1.220343847016775,
+    "chars_per_token": 4.960749941210424
+   },
+   "gsm8k_tr_q": {
+    "tokens": 68419,
+    "words": 47212,
+    "chars": 311811,
+    "tokens_per_word": 1.4491866474625095,
+    "chars_per_token": 4.557374413540098
+   },
+   "gsm8k_en_q": {
+    "tokens": 77558,
+    "words": 61005,
+    "chars": 316390,
+    "tokens_per_word": 1.2713384148840259,
+    "chars_per_token": 4.079398643595761
+   },
+   "hellaswag_tr": {
+    "tokens": 79577,
+    "words": 52601,
+    "chars": 383043,
+    "tokens_per_word": 1.5128419611794452,
+    "chars_per_token": 4.813488822147103
+   },
+   "turkish_mmlu": {
+    "tokens": 91756,
+    "words": 30628,
+    "chars": 260462,
+    "tokens_per_word": 2.9958208175525662,
+    "chars_per_token": 2.8386372553293517
+   },
+   "xnli_tr_premise": {
+    "tokens": 98859,
+    "words": 70521,
+    "chars": 525510,
+    "tokens_per_word": 1.4018377504573105,
+    "chars_per_token": 5.3157527387491275
+   }
+  },
+  "examples": {
+   "Çekoslovakyalılaştıramadıklarımızdanmışsınız": [
+    "Çek",
+    "oslov",
+    "ak",
+    "yal",
+    "ılaştır",
+    "amadık",
+    "larımızdan",
+    "mış",
+    "sınız"
+   ],
+   "gidebileceklerdi": [
+    "gide",
+    "bilecek",
+    "lerdi"
+   ],
+   "İstanbul'dakilerin": [
+    "İstanbul",
+    "'d",
+    "ak",
+    "ilerin"
+   ],
+   "öğretmenlerimizden": [
+    "öğretmen",
+    "lerimizden"
+   ],
+   "Afyonkarahisarlılaştıramadıklarımızdan": [
+    "Afyon",
+    "kar",
+    "ahis",
+    "arl",
+    "ılaştır",
+    "amadık",
+    "larımızdan"
+   ],
+   "kitaplarımızdakilerden": [
+    "kitap",
+    "larımız",
+    "dakilerden"
+   ],
+   "yapamayacaklarımızdan": [
+    "yap",
+    "amayacak",
+    "larımızdan"
+   ],
+   "Türkiye'nin": [
+    "Türkiye",
+    "'nin"
+   ],
+   "güzelleştirilmiş": [
+    "güzel",
+    "leştirilmiş"
+   ],
+   "çalışkanlığından": [
+    "çalış",
+    "kan",
+    "lığından"
+   ],
+   "anlayamadığımız": [
+    "an",
+    "lay",
+    "amadığımız"
+   ],
+   "değerlendirilebilecek": [
+    "değer",
+    "lendir",
+    "ilebilecek"
+   ],
+   "egemenlik": [
+    "eg",
+    "emen",
+    "lik"
+   ],
+   "yapay zekâ": [
+    "yap",
+    "ay",
+    " zekâ"
+   ],
+   "Kıbrıs": [
+    "Kıbrıs"
+   ]
+  }
+ }
+}

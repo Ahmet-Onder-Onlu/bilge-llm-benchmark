@@ -1,0 +1,100 @@
+\section{İstem örnekleri}
+\label{app:istemler}
+
+Aşağıdaki istemler değerlendiricinin kendisi tarafından üretilmiştir ve tüm modellere bayt-bayt aynı biçimde
+verilir. Çoktan seçmeli görevlerde \emph{bağlam} ile her \emph{devam} seçeneğinin log-olasılığı karşılaştırılır.
+Uzun satırlar yalnızca baskı için bölünmüştür.
+
+\paragraph{XCOPA-TR (0-shot, ``sonuç'' sorusu).}
+\begin{Verbatim}[fontsize=\scriptsize,frame=single]
+Bağlam : Ürün balonlu naylonla paketlenmişti bu yüzden
+Devam 1: " kırılgandı."   (doğru)
+Devam 2: " küçüktü."
+\end{Verbatim}
+
+\paragraph{XNLI-TR (0-shot, harness şablonu; boş bağlam, tüm cümle puanlanır).}
+\begin{Verbatim}[fontsize=\scriptsize,frame=single]
+"Pekala, bunu hiç düşünmemiştim ancak kafam çok karıştı ve onunla tekrar konuşmadım., doğru?
+ {Evet | Ayrıca | Hayır}, Onunla bir daha konuşmadım."            (doğru: Hayır)
+\end{Verbatim}
+
+\paragraph{PIQA-TR (0-shot).}
+\begin{Verbatim}[fontsize=\scriptsize,frame=single]
+Soru: Kobay kafesini yeni sakinleri için nasıl hazırlamalıyım?
+Cevap: Kobayın bulunduğu kafesi birkaç santimetre yüksekliğinde, yırtılmış kağıt şeritlerinden
+       yapılmış bir altlıkla doldurun; ayrıca ona bir su şişesi ve bir mama kabı sağlamalısınız.
+       (doğru; diğer seçenekte "yırtık kot kumaşından")
+\end{Verbatim}
+
+\paragraph{BBH-TR (3-shot, nesne takibi; yalnızca soru kısmı, seçenek harfi puanlanır).}
+\begin{Verbatim}[fontsize=\scriptsize,frame=single]
+... Şarkı boyunca, dansçılar sık sık partner değiştiriyorlar. İlk olarak, Dave ve Claire partner
+değiştiriyor. Sonra Alice ve Eve partner değiştiriyor. ... Son olarak, Dave ve Alice partner
+değiştiriyor. Dansın sonunda, Dave şu kişiyle dans ediyor
+Seçenekler:
+(A) Ophelia
+(B) Melissa
+...
+(G) Karl
+Cevap: (A) | (B) | ... | (G)
+\end{Verbatim}
+
+\paragraph{TinyMath-TR (3-shot; örneklerden biri).}
+\begin{Verbatim}[fontsize=\scriptsize,frame=single]
+Soru: Bir araştırma laboratuvarının planlama toplantısında, 48 adet biyolojik numunenin iki farklı
+analiz yöntemine göre dağıtılmasına karar verilmiştir. İlk yöntemde numuneler altışarlı gruplara,
+ikinci yöntemde ise sekizerli gruplara ayrılarak cihazlara yerleştirilecektir. Buna göre, numunelerin
+altışarlı gruplandırıldığı durumda toplam grup sayısı, sekizerli gruplandırıldığı durumdaki grup
+sayısından kaç fazladır?
+Çözüm: Numunelerin altışarlı gruplandırıldığı durumdaki grup sayısı: 48 ÷ 6 = 8 grup.
+Numunelerin sekizerli gruplandırıldığı durumdaki grup sayısı: 48 ÷ 8 = 6 grup.
+İki durum arasındaki fark: 8 - 6 = 2.
+#### 2
+\end{Verbatim}
+
+\paragraph{Çeviri (tüm modeller, Bilge-translate kartındaki istem).}
+\begin{Verbatim}[fontsize=\scriptsize,frame=single]
+[system] You are a helpful assistant.
+[user]   Translate the following segment into Turkish, without additional explanation.
+         <kaynak cümle>
+\end{Verbatim}
+
+\section{TurkishMMLU ders bazında sonuçlar}
+\label{app:tmmlu}
+
+\begin{table}[H]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{TurkishMMLU (5-shot) ders bazında doğruluk (\%, ders başına 100 soru, 5 seçenek).}
+\label{tab:tmmlu}
+\begin{tabular}{lrrrrr}
+\toprule
+Ders & Bilge-9B & Qwen3-8B & Gemma-2-9B & Turkish-Gemma & Mergen-TR \\
+\midrule
+\rows{tables/tmmlu_by_subject.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+Bilge'nin TurkishMMLU'daki açığı tek bir derse değil, fen (biyoloji, kimya, fizik) ve sosyal bilimlerin
+(coğrafya, tarih, din kültürü) geneline yayılmıştır. Matematikte ise (34) Gemma tabanlı modellerin (23--25)
+ve Mergen'in (33) önünde, Qwen3-8B'nin (46) gerisindedir. Türk Dili ve Edebiyatı dersinde (41) Qwen3-8B (45)
+ve Gemma-2 (44) ile benzer düzeydedir; bu derste en yüksek skor Turkish-Gemma'nındır (49).
+
+\section{Yeniden üretilebilirlik}
+\label{app:repro}
+
+\begin{itemize}
+  \item \textbf{Donanım:} İTÜ UHeM Altay, \texttt{a100q} bölümü, düğüm başına 1$\times$ NVIDIA A100 80GB PCIe,
+  16 CPU çekirdeği; her model ayrı Slurm işlerinde koşulmuştur. Ağırlık benzerliği analizi: \texttt{h200q} bölümü, NVIDIA H200 NVL.
+  \item \textbf{Yazılım:} Python 3.12, PyTorch 2.13.0+cu129, vLLM 0.32.0+cu129, Transformers 5.19.0,
+  sacreBLEU.
+  \item \textbf{Ağırlıklar:} Hugging Face'teki resmî depolar, iş başında düğümün RAM diskine indirilmiş ve
+  iş sonunda silinmiştir; tüm modeller \texttt{bfloat16} ile yüklenmiştir (Gemma-2-9B'nin deposundaki
+  FP32 ağırlıklar dahil).
+  \item \textbf{Rastgelelik:} Few-shot seçimleri ve doğruluk ölçümlerinde tohum 1234, çeviri ve hızda 0; puanlanan tüm üretimler greedy'dir.
+  \item \textbf{Kod ve çıktılar:} Değerlendirici (\texttt{eval\_lm.py}, \texttt{eval\_mt.py}), hız ölçümü (\texttt{bench\_speed.py}), mimari ve tokenizer analizi
+  (\texttt{param\_breakdown.py}, \texttt{tokenizer\_stats.py}), analiz ve tablo üretimi (\texttt{analyze.py})
+  ile her görev için öğe düzeyinde tahmin dosyaları (\texttt{results/<model>/lm/*.preds.jsonl}) çalışmanın
+  deposunda yer alır: \url{https://github.com/Ahmet-Onder-Onlu/bilge-llm-benchmark}. Lisans nedeniyle veri setleri ve model ağırlıkları depoya konmamıştır.
+\end{itemize}

@@ -1,0 +1,33 @@
+{
+ "BİLGEM ort.": [
+  "ARC-C-TR (25)",
+  "GSM8K-TR (5)",
+  "HellaSwag-TR (10)",
+  "PIQA-TR (0)"
+ ],
+ "Bağımsız ort.": [
+  "TurkishMMLU (5)",
+  "Belebele-TR (5)",
+  "XCOPA-TR (0)",
+  "XNLI-TR (0)",
+  "Winogrande-TR (0)",
+  "MMLU-TR (5)",
+  "BBH-TR (3)",
+  "TruthfulQA-TR (0)"
+ ],
+ "Genel ort.": [
+  "ARC-C-TR (25)",
+  "HellaSwag-TR (10)",
+  "PIQA-TR (0)",
+  "GSM8K-TR (5)",
+  "TurkishMMLU (5)",
+  "Belebele-TR (5)",
+  "XCOPA-TR (0)",
+  "XNLI-TR (0)",
+  "Winogrande-TR (0)",
+  "MMLU-TR (5)",
+  "BBH-TR (3)",
+  "TinyMath-TR (3)",
+  "TruthfulQA-TR (0)"
+ ]
+}

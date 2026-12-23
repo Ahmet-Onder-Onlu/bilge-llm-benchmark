@@ -1,0 +1,246 @@
+{
+ "BILGEM-AI/Bilge-9B-base": {
+  "config": {
+   "architectures": [
+    "Qwen3ForCausalLM"
+   ],
+   "model_type": "qwen3",
+   "hidden_size": 4096,
+   "intermediate_size": 14336,
+   "num_hidden_layers": 36,
+   "num_attention_heads": 32,
+   "num_key_value_heads": 8,
+   "head_dim": 128,
+   "hidden_act": "silu",
+   "max_position_embeddings": 40960,
+   "rms_norm_eps": 1e-06,
+   "vocab_size": 144000,
+   "tie_word_embeddings": false,
+   "sliding_window": null,
+   "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+   ],
+   "attention_bias": false,
+   "dtype": "bfloat16",
+   "bos_token_id": 0,
+   "eos_token_id": 1,
+   "pad_token_id": 2,
+   "use_sliding_window": false,
+   "max_window_layers": 36,
+   "attention_dropout": 0.0,
+   "initializer_range": 0.02,
+   "transformers_version": "5.5.4"
+  },
+  "raw_config": {
+   "architectures": [
+    "Qwen3ForCausalLM"
+   ],
+   "attention_bias": false,
+   "attention_dropout": 0.0,
+   "bos_token_id": 0,
+   "dtype": "bfloat16",
+   "eos_token_id": 1,
+   "head_dim": 128,
+   "hidden_act": "silu",
+   "hidden_size": 4096,
+   "initializer_range": 0.02,
+   "intermediate_size": 14336,
+   "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+   ],
+   "max_position_embeddings": 40960,
+   "max_window_layers": 36,
+   "model_type": "qwen3",
+   "num_attention_heads": 32,
+   "num_hidden_layers": 36,
+   "num_key_value_heads": 8,
+   "pad_token_id": 2,
+   "rms_norm_eps": 1e-06,
+   "rope_parameters": {
+    "rope_theta": 1000000,
+    "rope_type": "default"
+   },
+   "sliding_window": null,
+   "tie_word_embeddings": false,
+   "transformers_version": "5.5.4",
+   "use_cache": true,
+   "use_sliding_window": false,
+   "vocab_size": 144000
+  },
+  "total_params": 9031693312,
+  "by_category": {
+   "lm_head": 589824000,
+   "embedding": 589824000,
+   "norm": 299008,
+   "mlp": 6341787648,
+   "attention": 1509958656
+  },
+  "dtype_params": {
+   "BF16": 9031693312
+  },
+  "params_per_layer": {
+   "0": 218112256,
+   "1": 218112256,
+   "2": 218112256,
+   "3": 218112256,
+   "4": 218112256,
+   "5": 218112256,
+   "6": 218112256,
+   "7": 218112256,
+   "8": 218112256,
+   "9": 218112256,
+   "10": 218112256,
+   "11": 218112256,
+   "12": 218112256,
+   "13": 218112256,
+   "14": 218112256,
+   "15": 218112256,
+   "16": 218112256,
+   "17": 218112256,
+   "18": 218112256,
+   "19": 218112256,
+   "20": 218112256,
+   "21": 218112256,
+   "22": 218112256,
+   "23": 218112256,
+   "24": 218112256,
+   "25": 218112256,
+   "26": 218112256,
+   "27": 218112256,
+   "28": 218112256,
+   "29": 218112256,
+   "30": 218112256,
+   "31": 218112256,
+   "32": 218112256,
+   "33": 218112256,
+   "34": 218112256,
+   "35": 218112256
+  },
+  "layer0_and_global_shapes": {
+   "lm_head.weight": [
+    144000,
+    4096
+   ],
+   "model.embed_tokens.weight": [
+    144000,
+    4096
+   ],
+   "model.layers.0.input_layernorm.weight": [
+    4096
+   ],
+   "model.layers.0.mlp.down_proj.weight": [
+    4096,
+    14336
+   ],
+   "model.layers.0.mlp.gate_proj.weight": [
+    14336,
+    4096
+   ],
+   "model.layers.0.mlp.up_proj.weight": [
+    14336,
+    4096
+   ],
+   "model.layers.0.post_attention_layernorm.weight": [
+    4096
+   ],
+   "model.layers.0.self_attn.k_norm.weight": [
+    128
+   ],
+   "model.layers.0.self_attn.k_proj.weight": [
+    1024,
+    4096
+   ],
+   "model.layers.0.self_attn.o_proj.weight": [
+    4096,
+    4096
+   ],
+   "model.layers.0.self_attn.q_norm.weight": [
+    128
+   ],
+   "model.layers.0.self_attn.q_proj.weight": [
+    4096,
+    4096
+   ],
+   "model.layers.0.self_attn.v_proj.weight": [
+    1024,
+    4096
+   ],
+   "model.norm.weight": [
+    4096
+   ]
+  },
+  "kv_bytes_per_token_bf16_full_layers": 147456,
+  "kv_note": "all layers full attention",
+  "non_embedding_params": 7852045312
+ }
+}

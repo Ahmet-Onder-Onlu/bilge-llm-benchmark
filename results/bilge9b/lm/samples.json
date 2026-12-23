@@ -1,0 +1,212 @@
+[
+ {
+  "id": "baskent",
+  "setting": "greedy",
+  "prompt": "Türkiye'nin başkenti",
+  "output": " Ankara'da, 1.5 milyon yıl önce yaşamış, 1.5 metre boyunda, 50 kilogram ağırlığında ve 1.2 metre uzunluğunda bir hortumu olan, 2 metre uzunluğunda bir kuyruğu olan, 1.5 metre uzunluğunda ve 0.5 metre genişliğinde bir hortumu olan, 0.5 metre genişliğinde ve 0.5 metre uzunluğunda bir hortumu olan, 0.5 metre genişliğinde ve 0.5 metre uzunluğunda bir hortumu olan, 0.5 metre genişliğinde ve 0.5 metre uzunluğunda bir hortumu olan, 0.5 metre genişliğinde ve 0.5 metre uzunluğunda bir hortumu olan, 0.5 metre genişliğinde ve 0.5 metre uzunluğunda bir hortumu olan, 0.5 metre genişliğinde ve 0",
+  "tokens": 160
+ },
+ {
+  "id": "ataturk",
+  "setting": "greedy",
+  "prompt": "Mustafa Kemal Atatürk, 1881 yılında Selanik'te doğdu. Askeri eğitimini",
+  "output": " İstanbul'da tamamladıktan sonra 1905 yılında Harp Akademisi'nden kurmay yüzbaşı olarak mezun oldu. 1905-1907 yılları arasında Şam'da 5. Ordu'da görev yaptı. 1907-1908 yılları arasında İstanbul'da 3. Ordu'da görev yaptı. 1908-1910 yılları arasında Şam'da 5. Ordu'da görev yaptı. 1910-1911 yılları arasında İstanbul'da 3. Ordu'da görev yaptı. 1911-1912 yılları arasında Trablusgarp'ta görev yaptı. 1912-1913 yılları arasında Balkan Savaşı'nda görev yaptı. 1913-1914 yılları arasında 1. Ordu'da görev yaptı. 1914-1915 yılları arasında Çanakkale'de görev yaptı. 1915-1916 yılları arasında 2. Ordu",
+  "tokens": 160
+ },
+ {
+  "id": "atasozu1",
+  "setting": "greedy",
+  "prompt": "Atasözü: Damlaya damlaya",
+  "output": " göl olur.\nBu atasözünün anlamı nedir?\nHarika bir soru! \"Damlaya damlaya göl olur\" atasözü, Türkçede en sık kullanılan ve en derin anlamlara sahip atasözlerinden biridir.\n\n**Kısa ve Net Anlamı:**\n\nKüçük, önemsiz görünen şeylerin birikerek büyük ve değerli bir sonuç oluşturabileceğini anlatır. **Sabır, azim ve sürekliliğin önemini** vurgular.\n\n---\n\n### Ayrıntılı Açıklama:\n\n**1. Temel Mesaj:**\n- **Küçük şeylerin değeri:** Her bir damla tek başına çok az şey ifade eder. Ancak bu damlalar sürekli ve düzenli bir şekilde birikirse, sonunda büyük bir göl gibi büyük bir hedefe ulaşılabilir.\n- **Sabır ve süreklilik:** Büyük başarılar bir anda olmaz. Küçük ama istikrarlı adımlarla, sabırla ve süreklilikle elde edilir. \"Damla damla\" ifadesi, bu sürecin zaman aldığını ve her gün küçük",
+  "tokens": 160
+ },
+ {
+  "id": "atasozu2",
+  "setting": "greedy",
+  "prompt": "Atasözü: Ayağını yorganına göre",
+  "output": " uzat.\nYorgan, bir yatak örtüsüdür. Bu atasözü, bir kişinin sahip olduğu kaynakları, özellikle de parayı, dikkatli ve tutumlu bir şekilde kullanması gerektiğini ifade eder. Atasözü, kişinin harcamalarını gelirine göre ayarlaması gerektiğini, yani harcamalarını gelirinden fazla yapmaması gerektiğini belirtir. Bu, finansal sorumluluk ve ihtiyatlılıkla ilgili bir öğüttür.",
+  "tokens": 69
+ },
+ {
+  "id": "deyim",
+  "setting": "greedy",
+  "prompt": "\"Etekleri zil çalmak\" deyimi, Türkçede",
+  "output": " bir şeyin çok iyi, çok güzel veya çok hoş olduğunu ifade etmek için kullanılan bir deyimdir. Bu deyim, bir şeyin beğenildiğini, takdir edildiğini veya çok etkileyici olduğunu belirtmek amacıyla kullanılır. Örneğin, bir kişi bir yemeği çok beğenirse, \"Etekleri zil çalıyor!\" şeklinde bir ifade kullanabilir. Bu deyim, bir şeyin olağanüstü derecede iyi olduğunu vurgulamak için kullanılır ve genellikle olumlu bir anlam taşır.",
+  "tokens": 79
+ },
+ {
+  "id": "morfoloji",
+  "setting": "greedy",
+  "prompt": "\"Gelemeyeceklermiş\" kelimesini eklerine ayırırsak:",
+  "output": " \"gelemeyecek\" ve \"ler\" olur. \"Gelemeyecek\" kelimesi, \"gel-\" fiiline \"-me\" olumsuzluk eki ve \"-y\" kaynaştırma harfi ile \"-a\" yönelme eki getirilerek oluşturulmuştur. \"ler\" ise, \"gel-\" fiiline \"-ler\" çoğul eki getirilerek oluşturulmuştur.",
+  "tokens": 60
+ },
+ {
+  "id": "matematik",
+  "setting": "greedy",
+  "prompt": "Soru: Bir manav 3 kilogram elmayı 45 liraya satıyor. 7 kilogram elma kaç liradır?\nCevap:",
+  "output": " 7 kilogram elmanın fiyatını bulmak için orantı kurabiliriz. 3 kilogram elma 45 lira ise, 1 kilogram elma 45/3 = 15 liradır. Bu durumda 7 kilogram elma 7 * 15 = 105 liradır.",
+  "tokens": 52
+ },
+ {
+  "id": "tarif",
+  "setting": "greedy",
+  "prompt": "Menemen tarifi:\nMalzemeler:",
+  "output": " 1 adet orta boy soğan, 1 adet orta boy domates, 1 adet orta boy yeşil biber, 1 adet orta boy patates, 1 adet orta boy havuç, 1 adet orta boy kabak, 1 adet orta boy patlıcan, 1 adet orta boy kırmızı biber, 1 adet orta boy sarı biber, 1 adet orta boy yeşil biber, 1 adet orta boy kuru soğan, 1 su bardağı domates salçası, 1 su bardağı biber salçası, 1 su bardağı sıvı yağ, 1 su bardağı un, 1 çay kaşığı tuz, 1 çay kaşığı karabiber, 1 çay kaşığı kırmızı toz biber, 1 çay kaşığı kimyon, 1 çay kaşığı nane, 1 çay kaşığı pul biber, 1 çay kaşığı kekik, 1 çay",
+  "tokens": 160
+ },
+ {
+  "id": "haber",
+  "setting": "greedy",
+  "prompt": "Meteoroloji Genel Müdürlüğü'nün yaptığı açıklamaya göre, yarın Karadeniz bölgesinde",
+  "output": " yer yer kuvvetli yağış bekleniyor. Meteoroloji Genel Müdürlüğü, yarın Karadeniz bölgesinde yer yer kuvvetli yağış beklendiğini açıkladı. Meteoroloji Genel Müdürlüğü, yarın Karadeniz bölgesinde yer yer kuvvetli yağış beklendiğini açıkladı. Meteoroloji Genel Müdürlüğü, yarın Karadeniz bölgesinde yer yer kuvvetli yağış beklendiğini açıkladı. Meteoroloji Genel Müdürlüğü, yarın Karadeniz bölgesinde yer yer kuvvetli yağış beklendiğini açıkladı. Meteoroloji Genel Müdürlüğü, yarın Karadeniz bölgesinde yer yer kuvvetli yağış beklendiğini açıkladı. Meteoroloji Genel Müdürlüğü, yarın Karadeniz bölgesinde yer yer kuvvetli yağış beklendiğini açıkladı. Meteoroloji Genel Müdürlüğü, yarın Karadeniz bölgesinde yer yer kuvvetli yağış beklendiğini açıkladı. Meteoroloji Genel Müdürlüğü, yarın Karadeniz bölgesinde yer yer kuvvetli yağış beklendiğini açıkladı. Meteoroloji Genel Müdürlüğü, yarın Karadeniz bölgesinde yer yer kuvvetli yağış beklendiğini açıkladı. Meteoroloji Genel Müdürlüğü, yarın Karadeniz bölgesinde yer yer kuvvetli yağış beklendiğini açıkladı. Meteoroloji Genel Müdürlüğü, yarın Karadeniz bölgesinde yer yer kuvvetli yağış beklendiğini açıkladı.",
+  "tokens": 160
+ },
+ {
+  "id": "hukuk",
+  "setting": "greedy",
+  "prompt": "Türk Medeni Kanunu'na göre, ergin olmak için",
+  "output": " gereken yaş kaçtır?\nTürk Medeni Kanunu'na (TMK) göre, **ergin olmak için gereken yaş 18'dir.**\n\nBu durum, kanunun \"Erginlik\" başlıklı 11. maddesinde düzenlenmiştir. Maddeye göre:\n\n*   **Erginlik,** kişinin hak ehliyetine ve fiil ehliyetine sahip olması anlamına gelir.\n*   **Erginlik yaşı,** **on sekiz (18) olarak belirlenmiştir.**\n*   Bu yaş, **kademeli olarak** kazanılır. Yani, 18 yaşına giren bir kişi, o andan itibaren tam bir ergin sayılır. Ancak, 18 yaşından önce de bazı durumlarda (örneğin, 15 yaşını doldurmuş ve 18 yaşından gün almamış bir kişi) \"sınırlı ehliyetli\" olarak kabul edilir. Bu kişiler, kendi başlarına bazı işlemleri yapabilirken (örneğin, bir taşınmaz",
+  "tokens": 160
+ },
+ {
+  "id": "cografya",
+  "setting": "greedy",
+  "prompt": "Türkiye'nin en yüksek dağı olan Ağrı Dağı,",
+  "output": " 5137 metre yüksekliğiyle Türkiye'nin en yüksek dağıdır. Ağrı Dağı, Türkiye'nin Doğu Anadolu Bölgesi'nde yer alır. Ağrı Dağı, Türkiye'nin en yüksek dağı olmasının yanı sıra, Türkiye'nin en yüksek zirvesi ve en yüksek dağıdır. Ağrı Dağı, Türkiye'nin en yüksek dağı olmasının yanı sıra, Türkiye'nin en yüksek zirvesi ve en yüksek dağıdır. Ağrı Dağı, Türkiye'nin en yüksek dağı olmasının yanı sıra, Türkiye'nin en yüksek zirvesi ve en yüksek dağıdır. Ağrı Dağı, Türkiye'nin en yüksek dağı olmasının yanı sıra, Türkiye'nin en yüksek zirvesi ve en yüksek dağıdır. Ağrı Dağı, Türkiye'nin en yüksek dağı olmasının yanı sıra, Türkiye'nin en yüksek zirvesi ve en yüksek dağıdır. Ağrı Dağı, Türkiye'nin en yüksek dağı olmasının yanı sıra, Türkiye'nin en yüksek zirvesi ve en yüksek",
+  "tokens": 160
+ },
+ {
+  "id": "edebiyat",
+  "setting": "greedy",
+  "prompt": "Orhan Pamuk'un Nobel Edebiyat Ödülü'nü kazandığı yıl ve en bilinen romanları:",
+  "output": " Orhan Pamuk, 2006 yılında Nobel Edebiyat Ödülü'nü kazandı. En bilinen romanları arasında \"Benim Adım Kırmızı\", \"Kar\", \"Masumiyet Müzesi\" ve \"Kar ve Gece\" yer alıyor. Bu romanlar, Türkiye'nin sosyal ve kültürel yapısını, tarihi ve siyasi olaylarını ele alarak, Türk edebiyatının önemli eserleri arasında yer alıyor. Orhan Pamuk, eserleriyle dünya çapında tanınan bir yazar olarak, Türk edebiyatının uluslararası alanda tanınmasına büyük katkı sağlamıştır. Romanları, Türkiye'nin karmaşık ve çok yönlü yapısını, insan ilişkilerini, toplumsal sorunları ve kültürel değerleri derinlemesine işleyerek, okuyuculara zengin bir edebi deneyim sunmaktadır. Orhan Pamuk'un eserleri, Türk edebiyatının dünya çapında tanınmasına ve sevilmesine önemli bir katkı sağlamıştır. Romanları, Türkiye'nin sosyal ve kültürel yapısını, tarihi ve siyasi olaylarını ele alarak, Türk edebiyatının önemli eserleri arasında yer alıyor.",
+  "tokens": 160
+ },
+ {
+  "id": "ceviri",
+  "setting": "greedy",
+  "prompt": "İngilizce: The weather is beautiful today, let's go for a walk by the Bosphorus.\nTürkçe:",
+  "output": " Bugün hava çok güzel, Boğaz'da yürüyüşe çıkalım.",
+  "tokens": 11
+ },
+ {
+  "id": "kod",
+  "setting": "greedy",
+  "prompt": "# Python ile bir listedeki çift sayıların toplamını bulan fonksiyon\ndef",
+  "output": " sum_even_numbers(numbers):\n    total = 0\n    for number in numbers:\n        if number % 2 == 0:\n            total += number\n    return total\n\n# Örnek kullanım\nmy_list = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\nprint(sum_even_numbers(my_list))",
+  "tokens": 86
+ },
+ {
+  "id": "kultur",
+  "setting": "greedy",
+  "prompt": "Nasreddin Hoca fıkrası: Bir gün Hoca eşeğine ters binmiş.",
+  "output": " Bir adam da onu ters binmiş görünce, \"Hoca, neden eşeğine ters biniyorsun?\" diye sormuş. Hoca da, \"Ben ters biniyorum ki, siz düz binin\" demiş. Bu fıkra, Nasreddin Hoca'nın en bilinen ve en çok anlatılan fıkralarından biridir. Bu fıkra, Hoca'nın zekâsını, hazırcevaplığını ve insanlara ders verme konusundaki ustalığını gösteren bir örnektir. Hoca, adamın sorusuna cevap verirken, aslında kendi durumunu da açıklayarak, adamın da ters binmesini istemektedir. Bu fıkra, insanların bazen kendi bakış açılarından olayları değerlendirdiğini ve başkalarının durumunu anlamakta zorlandığını gösteren bir örnektir. Bu fıkra, aynı zamanda Hoca'nın insanlara ders verme konusundaki ustalığını da gösteren bir örnektir. Hoca, adamın sorusuna cevap verirken, aslında kendi durumunu da açıklayarak, adamın da ters binmesini istemektedir. Bu fıkra, insanların bazen kendi",
+  "tokens": 160
+ },
+ {
+  "id": "baskent",
+  "setting": "card_sampling",
+  "prompt": "Türkiye'nin başkenti",
+  "output": " neresidir?\nA) İstanbul\nB)\nC ) Ankara\n\nCevap: C",
+  "tokens": 17
+ },
+ {
+  "id": "ataturk",
+  "setting": "card_sampling",
+  "prompt": "Mustafa Kemal Atatürk, 1881 yılında Selanik'te doğdu. Askeri eğitimini",
+  "output": " tamamladıktan sonra Birinci Dünya Savaşı'na katıldı ve Çanakkale'de gösterdiği başarılarla tanındı.\n\nSavaşın ardından Osmanlı İmparatorluğu'nun çöküşünü engellemek amacıyla Mustafa kemal Paşa liderliğinde bir grup subay gizlice örgütlendi (\"İttihat Terakki Cemiyeti\"). Bu hareket zamanla \"Kemalizm\" olarak da bilinmeye başlandı; ancak bu isim resmi değil gayriresmi kullanıma sahiptir.\n",
+  "tokens": 66
+ },
+ {
+  "id": "atasozu1",
+  "setting": "card_sampling",
+  "prompt": "Atasözü: Damlaya damlaya",
+  "output": " göl olur.\nDamlada bir damla, günde yüz litre su demektir. Bu nedenle her damlanın önemi büyüktür ve boşa harcanmamalıdır.\n\nSözlükte \"damla\" kelimesi; küçük sıvı miktarı (su), gözyaşı anlamına gelmektedir 1 . Su ile ilgili olarak ise suyun en ufak parçası anlamını taşımaktadır2 .\n\nSu hayattır\nBu yüzden suyu tasarruflu kullanmak çok önemlidir3 .\nSuyun değeri sadece şu an için değil gelecekte de devam edecektir4 , bu sebeple suya sahip çıkmalı ona iyi bakmalıyız5 ,\nçünkü o olmadan yaşayamayız6\n\n- Dünya yüzeyinin %70'i sulardan oluşur7,\n-Dünyanın dörtte üçü suyla kaplıdır8 ;\n-Su dünyadaki tüm canlıların temel yaşam kaynağıdır9 ,\n\nDünya üzerinde birçok nehir bulunmaktadır10,\n\nDünyadaki tatlı suların yalnızca yaklaşık beşte biri kullanılabilir durumdadır11 ;\n\nDünyanın üçte ikisi tuzlu sudan",
+  "tokens": 160
+ },
+ {
+  "id": "atasozu2",
+  "setting": "card_sampling",
+  "prompt": "Atasözü: Ayağını yorganına göre",
+  "output": " uzat.\nBu, bir şeyin mevcut kaynaklar dahilinde yapılması gerektiğini belirten yaygın olarak bilinen ve kullanılan atasözüdür. Bu atasözü genellikle çok fazla harcamayı veya harcama limitini aşmayı önlemek için kullanılır.\n\nHarika açıklama! Evetsiniz tamamen doğru anlamışsınız:\n\n**\"Ayağınızı yorganınıza (veya bütçenize) Göre Uzatın.\"**\n\nİşte bu güzel Türkçe deyimin anlamı üzerine biraz daha detaylı bilgi eklemek isterim:\n\n### Anlamı:\nSözün özü **tutumluluk**, dengeli olmak vya kaynakları akıllıca kullanmaktır.** Bir işi yaparken ya da harcarken sahip olduğunuz imkanları aşmamak anlamına gelir.**\n\n*   Geliriniz ne kadarsa ona uygun yaşamak,\n    * Çok zengin değilseniz lüks arabalara binmemek yerine toplu taşıma kullanmak gibi...\n    \nYorgan metaforu ise şu şekilde düşünülebilir:**\nEvi ısıtmak istediğinizde kalın yünlü pahalı kazaklar",
+  "tokens": 160
+ },
+ {
+  "id": "deyim",
+  "setting": "card_sampling",
+  "prompt": "\"Etekleri zil çalmak\" deyimi, Türkçede",
+  "output": " bir şeyin çok iyi veya güzel olduğunu ifade etmek için kullanılan mecazi ve argo (kaba) ifadedir. Genellikle kadınlar tarafından giyilen eteklerin zilleri aracılığıyla duyulan ses çağrışımı yapılarak oluşturulmuştur; bu nedenle \"eteklerinin zili çalıyor\", yani kıyafetleri hoş sesler çıkarıyor gibi düşünülür.\n\nDeyimin kökeni hakkında çeşitli görüşler bulunmaktadır:\n\n*   **Müzisyenler:** Bir müzisyenin enstrümanını çalarken çıkardığı sesin beğenilmesi durumunda kullanılabilir.\n    *Örnek:* Ayşe'nin yeni eteği o kadar güzeldi ki her hareketinde takırdayan metal sesi duyuluyordu! Etekleri adeta çalıyordu!\n    \n     Bu örnekte görüldüğü üzere deyim hem sıfat olarak (\"Eteği çalan\") ya da zarf öbeğinde (“Etekli dans ediyordu.” - “Çok şık görünüyordu” anlamında kullanılmıştır.) yer alabilir:\n     \n      1.S",
+  "tokens": 160
+ },
+ {
+  "id": "morfoloji",
+  "setting": "card_sampling",
+  "prompt": "\"Gelemeyeceklermiş\" kelimesini eklerine ayırırsak:",
+  "output": " \"gel-me-ye-cek- ler-i-mis\". Bu da şu anlama geliyor:\n1. Gelmeyecek (olumsuz)\n2 + 3 = gelmeycek\n4+5= gelmeyecek\n\nBir de olumsuzu için şöyle diyebiliriz:\n\n\"-ecek, -acak/-mek ve mastar eki olan \"-me-\" olumsuzluk anlamı katarken aynı zamanda gelecek zaman anlamını taşır.\n\nMastarlar ise fiil köküne getirilen '-ma-,' '-(y)A-' gibi ekler ile oluşturulur.\nBu nedenle bir fiilin hem olumlu/olumlu geçmiş/geçmişte bitmiş zamanlı hali olabilirken; \nhemde onun ayrı olarak şimdiki/zamanlı olmayan zamanı vardır yani iki farklı anlam söz konusudur.\"",
+  "tokens": 138
+ },
+ {
+  "id": "matematik",
+  "setting": "card_sampling",
+  "prompt": "Soru: Bir manav 3 kilogram elmayı 45 liraya satıyor. 7 kilogram elma kaç liradır?\nCevap:",
+  "output": " Bu bir orantı problemidir.\n\nÖncelikle, verilen bilgilere göre elmanın birim fiyatını bulalım:\n\nBirim fiyat = Toplam Fiyat / Miktar\n= (Toplam Elma Fiyatı) * [1 kg için]\n=\n(30 TL/kg)\n\nŞimdi de istenen miktarı hesaplayalım:\nİstenen miktar × Birim fiyatı\n\nBu durumda,\n[kg cinsinden] → İstenen miktarın yerine koyulacak değer.\nOran sabiti olan \"birim fiyatın\" doğru orantılı olduğu unutulmamalıdır!\n\nÖrnek olarak başka sorular da verilebilir ve benzer şekilde çözülebilirler; ancak bu örnek yeterli olacaktır çünkü soru zaten çözülmüş gibi görünmektedir!",
+  "tokens": 113
+ },
+ {
+  "id": "tarif",
+  "setting": "card_sampling",
+  "prompt": "Menemen tarifi:\nMalzemeler:",
+  "output": " 2 yumurta, domates (3-4 adet), biber(1 tane) ,soğan ve tuz. Yapılışı : Yumurtaları kırın içine bir tutam karabiber koyun . Sonra domatesi rendeleyip üzerine ekleyin.Mantar ya da et suyu koymayın! Çünkü o zaman yemek çok sulu oluyor.\nBen bunu ilk defa duydum ama denemek istiyorum :) Bu arada menemeni en güzel nasıl pişiririz? Bir de tavsiye edeceğiniz başka tarifler var mı?\nMmmmmm nefis görünüyor... Ben bu yemeği seviyorum çünkü her türlü sebze ile yapılabiliyor.. ben sadece soğanla yapıyorum..\nYemeği daha lezzetli yapmak için ne gibi ipuçları verebilirsin?\n\nHarika seçim yapmışsınız!\n\n**Domatesin suyunu mutlaka sıkmalısınız.** Aksi takdirde yemeğiniz istediğiniz kıvamda olmaz.\n\n---\n\n### **Daha Lezzetli Menemen İçin İpuçları:**\n\n*  ",
+  "tokens": 160
+ },
+ {
+  "id": "haber",
+  "setting": "card_sampling",
+  "prompt": "Meteoroloji Genel Müdürlüğü'nün yaptığı açıklamaya göre, yarın Karadeniz bölgesinde",
+  "output": " kuvvetli yağış bekleniyor. Meteoroloji'nin yayınladığı son tahminlere bakıldığında; Rize ve Artvin'de 50 kilogramdan fazla yağışın gerçekleşmesi öngörülüyor.\nRize Valisi Rahmi Metin'in il genelinde aldığı tedbirler şöyle:\n- İl Afet Acil Durum Yönetimi Başkanlığı (AFAD) tarafından hazırlanan \"İlimiz İçin Risk Azaltma Planı\" çerçevesinde tüm kurum/kuruluşlar ile koordinasyon içerisinde çalışmalar yürütülmektedir\n• Olası sel afetlerine karşı gerekli hazırlıklar yapılmakta olup risk azaltma çalışmaları devam etmektedir,\n– Sel sularının tahliyesi için dere yatakları temizlenmektedir.\n\nArdeşen Belediye Başkanı Temel Atamtürk'ün ilçe geneli alınan önlemler şunlar:\n\nSel riski bulunan bölgelerde acil durum ekipleri hazır durumda beklemektedirler\n\nTüm ekipler teyakkuz halindedir,\n\nİlçede toplam bin adet kum torbası hazırlanmış bulunmaktadır",
+  "tokens": 138
+ },
+ {
+  "id": "hukuk",
+  "setting": "card_sampling",
+  "prompt": "Türk Medeni Kanunu'na göre, ergin olmak için",
+  "output": " gereken yaş kaçtır?\nTabii ki. Türk Medenî Hukuku'nda (TMK) **ergin olma yaşı 18'dir.**\n\nBu konuyu biraz daha detaylandıralım:\n\n### Temel Kural: TMK Madde m-11\n\n**\"Erginlik on sekiz yaşını doldurmakla başlar.\"**\n\nYani:\n*   Bir kişi doğum gününden itibaren tam olarak bir yıl sonra yani kendi yaşına girdiğinde reşit olur.\n    *Örnek:* Ali'nin bugün itibarıyla yasal evlenme ve oy kullanma gibi hakları vardır çünkü henüz ergenliğe girmemiştir.\n\n---\n\n### Ergin Olmanın Sonuçları Nelerdir?\n\n1 Ocak'tan sonraki ilk yılın sonunda aşağıdaki haklar kazanılır (**Kazanılmış Haklar - Ehliyetler**:)\n3 Yaşından İtibaren\n4 Evlenme Hakkı,\n5 Evlenmede Kısıtlılık Halleri Dışında Vesayet Altına Alınma Yasağı,\n\n6 On Yedi yaşından Sonra Doğanlar İçin Ek Hakların Kazan",
+  "tokens": 160
+ },
+ {
+  "id": "cografya",
+  "setting": "card_sampling",
+  "prompt": "Türkiye'nin en yüksek dağı olan Ağrı Dağı,",
+  "output": " Doğu Anadolu Bölgesi'nde yer alır ve deniz seviyesinden 5.165 metre yüksekliğe sahiptir.\n\nAğrı'nın ilk yerleşimcileri MÖ dönemlerde yaşamış Hatti'ler olmuştur; daha sonra ise Hititler bölgeye yerleşmiştir.\n",
+  "tokens": 39
+ },
+ {
+  "id": "edebiyat",
+  "setting": "card_sampling",
+  "prompt": "Orhan Pamuk'un Nobel Edebiyat Ödülü'nü kazandığı yıl ve en bilinen romanları:",
+  "output": " Orhan, 2006 yılında edebiyat dalında nobel ödülünü kazandı. Bu ödülle birlikte Türkiye'nin ilk yabancı uyruklu yazarı olmuştur.\nPamuk her ne kadar romanlarıyla tanınsa da öyküleriyle de çok başarılıdır . İlk kez bir Türk yazarın bu ödülü kazanması bütün dünyada büyük yankı uyandırmıştır .\nNobelin ardından gelen sorular arasında \"en iyi romanı hangisi\" sorusu yer almıştır : Benim Adım Kırmızı , Kar Ve Masumiyet Müzesi\nBenim adım kırmızı (1985) adlı romanın konusu şöyledir:\nKarlı İstanbul'da geçen romanda cinayet masasındaki polis müfettişi Ali karakteri vardır.. Cinayetler cinayetler..\nRomanda ayrıca aşk hikayeleri var .. Aşkta ihanet yok mu? Yok!\nBir yandan Osmanlı minyatür sanatı ile ilgili araştırma yapan sanat tarihçileri diğer yanda Batılı tarzda resim yapmak isteyen ressamlar arasındaki çatışma anlatılır…\nOsmanlı tarihi hakkında birçok şey öğren",
+  "tokens": 160
+ },
+ {
+  "id": "ceviri",
+  "setting": "card_sampling",
+  "prompt": "İngilizce: The weather is beautiful today, let's go for a walk by the Bosphorus.\nTürkçe:",
+  "output": " Bugün hava çok güzel. Hadi Boğaz'da yürüyüşe çıkalım.\n\n(Note that \"Bosporus\" in this context refers to Istanbul and its famous Strait of Bosporos/Boğaz).",
+  "tokens": 37
+ },
+ {
+  "id": "kod",
+  "setting": "card_sampling",
+  "prompt": "# Python ile bir listedeki çift sayıların toplamını bulan fonksiyon\ndef",
+  "output": " sum_even_numbers(num_list):\n    even_sum = 0\n\n        for num in range(1, len(list)): # Listedeki her sayı için döngü oluştur.\n            if (num %2 == \"True\"):   #[Çift sayıları kontrol et]\n                print(\"Sayı: {}\".format((list[number])))\n\n                    elif ((sum_of_the_number) > (\"100\")):\n                        break           #\n                         [Eğer toplam değer “>” ise döngüyü durdur.]\n\n                   else :\n                       continue             #\n\n       except IndexError :     ### Liste sınırlarının dışına çıkıldığında hata yakalama.\n\n         return False               ## Hata durumunda yanlış döndür.",
+  "tokens": 128
+ },
+ {
+  "id": "kultur",
+  "setting": "card_sampling",
+  "prompt": "Nasreddin Hoca fıkrası: Bir gün Hoca eşeğine ters binmiş.",
+  "output": " Yolda bir kadın ona sormuş:\n- Eşeğe neden böyle bindin?\nHoca cevap vermiş :\n(Kadın, eşek ve Nasreddin)\nBu fıkra ile ilgili 5 adet test sorusu hazırlayın.\nTabii ki! İşte \"Eşekli\" fıkrasından yola çıkarak hazırlanmış beş farklı türde soru:\n\n---\n\n### **1) Çoktan Seçmeli Soru**\n\n**Fıkranın ana fikri aşağıdakilerden hangisidir?**\n\nA)** Hayvanlara iyi davranmanın önemi\nB)*Sıradan görünen olayların içinde saklı derin anlamlar olabileceği*\nC*) İnsanların bazen mantıklı görünmeyebilecek davranışlarının altında başka nedenler yatabileceği*  \nD)/Eşeğin huysuzluğunun sebepleri\n\n***Doğru Cevap:** C)**\n\n***\n\n---\n*(Notlar:)*\n\n2.) Fıkradaki kadının sorusuna verilen yanıt (eşekle beraber geriye doğru gitmesi), aslında sorunun kendisinde gizlidir (\"Neden bu şekilde?\").",
+  "tokens": 160
+ }
+]

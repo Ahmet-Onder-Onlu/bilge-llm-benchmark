@@ -1,0 +1,39 @@
+\section{Giriş}
+\label{sec:giris}
+
+Büyük dil modellerinin (BDM) çok dilli yetenekleri hızla gelişse de, eğitim verilerinin ezici
+çoğunluğu İngilizcedir ve Türkçe gibi eklemeli (aglütinatif) diller iki yapısal dezavantajla karşı
+karşıyadır. Birincisi \emph{tokenizasyon verimsizliğidir}: İngilizce ağırlıklı sözlüklerle Türkçe bir
+kelime ortalama 2--3 tokena bölünür; bu, aynı içerik için daha uzun diziler, daha yüksek gecikme, daha
+fazla KV-cache ve token başına fiyatlandırılan servislerde daha yüksek maliyet demektir. İkincisi
+\emph{veri temsilidir}: Türkçe web verisi küresel derlemlerin küçük bir kesridir ve kültürel/yerel bilgi
+(hukuk, coğrafya, edebiyat, deyimler) zayıf temsil edilir.
+
+TÜBİTAK BİLGEM'in Aralık 2026'da açık ağırlıklı olarak yayımladığı \bilge{} model ailesi bu iki soruna
+``Türkçe öncelikli'' bir yanıt olarak konumlanmaktadır \cite{bilgegov}. Ailenin 9B üyesi kendi
+tokenizer'ı ile sıfırdan eğitilmiş, 27B üyeleri ise Gemma~3 üzerine Türkçe devam eğitimiyle
+uyarlanmıştır. Ancak yayın, teknik rapor içermemekte; mimari ayrıntılar, eğitim bütçesi ve
+değerlendirme protokolü (few-shot sayısı, istem biçimi, araç) açıklanmamaktadır. Raporlanan skorlar da
+çoğunlukla BİLGEM'in kendi çevirdiği setlerden gelmektedir.
+
+Bu çalışma iki amaca hizmet eder:
+\begin{enumerate}
+  \item \textbf{Bilge'yi belgelemek:} model dosyalarından okunan mimari, parametre yerleşimi, tokenizer
+  yapısı ve token verimliliği; resmî kaynaklardan derlenen veri, eğitim, lisans ve erişim bilgileri;
+  kaynaklar arasındaki çelişkiler (Bölüm~\ref{sec:aile}--\ref{sec:ekosistem}).
+  \item \textbf{Bilge'yi adil biçimde sınamak:} Bilge'nin 9B temel ve 27B çeviri modellerini kendi sınıflarındaki eş
+  parametreli Qwen ve Gemma modelleriyle ve bunların Türkçeye özelleştirilmiş türevleriyle aynı donanım
+  (tek A100 80GB), aynı motor (vLLM), aynı hassasiyet (BF16, nicemlemesiz) ve bayt-bayt aynı istemlerle
+  karşılaştırmak; doğruluğu matematik, mantık/akıl yürütme, Türkçe bilgi ve Türkçe anlama eksenlerinde,
+  hızı ve maliyeti ise hem token hem de \emph{Türkçe kelime} başına ölçmek (Bölüm~\ref{sec:yontem}--\ref{sec:sonuclar}).
+\end{enumerate}
+
+\paragraph{Katkılar.}
+(i)~Bilge-9B-base'in Qwen3 iskeletini ve genişletilmiş FFN'ini, 144k'lık Türkçe öncelikli BPE sözlüğünü
+ve parametre dağılımını belgeleyen ilk bağımsız inceleme;
+(ii)~BİLGEM'in yayımladığı 9B tablosunun açık protokolle yeniden üretimi ve 13 Türkçe görevle
+genişletilmesi, öğe düzeyinde anlamlılık testleriyle;
+(iii)~tokenizer verimliliğinin gerçek servis hızına ve maliyetine (kelime/s, \$/1M kelime, Wh/1k kelime)
+yansımasının ölçülmesi;
+(iv)~27B çeviri modelinin atasıyla genel ve varlık-farkındalıklı çeviri setlerinde karşılaştırılması;
+(v)~tüm kod, istemler, öğe düzeyinde tahminler ve ham ölçümlerin yeniden üretilebilir biçimde paylaşılması.

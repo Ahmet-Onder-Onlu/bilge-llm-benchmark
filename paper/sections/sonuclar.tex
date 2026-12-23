@@ -1,0 +1,466 @@
+\section{Sonuçlar}
+\label{sec:sonuclar}
+
+Bu bölümde beş 9B modelin 13 Türkçe görevdeki doğruluğu, tokenizer ve mimari karşılaştırması, servis
+hızı ve maliyeti ile 27B çeviri sonuçları verilir. Tüm tablolardaki değerler aynı protokolle ölçülmüştür.
+
+\subsection{BİLGEM tablosunun yeniden üretimi}
+\label{sec:repro}
+
+\begin{table}[H]
+\centering\small
+\caption{Bilge-9B-base kartında raporlanan değerler ile açık protokolümüzle ölçülenler. Her iki taraf da
+aynı metriği (ARC/HellaSwag/PIQA için acc\_norm, GSM8K için tam eşleşme) kullanır.}
+\label{tab:repro}
+\begin{tabular}{llrrr}
+\toprule
+Model & Görev & BİLGEM & Bizim & Fark \\
+\midrule
+\rows{tables/lm_repro.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+ARC-C-TR ve PIQA-TR'de üç modelin tamamı için BİLGEM'in değerleri bir standart hatanın içinde
+($|\Delta|\le1.45$, ARC için s.h.\ $\approx1.46$, PIQA için $\approx1.04$) yeniden üretilmiştir.
+HellaSwag-TR'de ise skorlarımız \emph{üç modelde de} yaklaşık 10 puan yüksektir
+($+10.1$, $+9.6$, $+10.4$). Farkın modelden bağımsız ve neredeyse sabit olması, bunun bir model
+özelliği değil, BİLGEM'in açıklamadığı bir ön işleme farkı olduğunu gösterir. En olası aday, HellaSwag
+bağlamlarındaki ``[başlık]'' köşeli parantez işaretlerinin harness'ın standart \texttt{preprocess} adımıyla
+silinmemesidir. Sabit kayma sıralamayı değiştirmediği için karşılaştırmanın geçerliliğini etkilemez,
+ancak BİLGEM'in HellaSwag değerlerinin diğer çalışmalarla doğrudan kıyaslanamayacağı anlamına gelir.
+GSM8K-TR'de de benzer, daha küçük bir sistematik fark vardır: ölçtüğümüz değerler üç modelde de
+raporlanandan yüksektir (Bilge $+6.1$, Gemma-2 $+9.5$, Qwen3-8B $+10.6$). Bu fark, cevap çıkarma kuralındaki
+(son sayıyı esnek biçimde almak) ve few-shot örnek seçimindeki farklarla uyumludur. Fark modeller arasında sabit olmadığından sıralama da değişir: BİLGEM'in tablosunda Bilge, Gemma-2'nin
+0.5 puan önündeyken bizim ölçümümüzde 2.9 puan gerisindedir (bu fark istatistiksel olarak anlamlı değildir).
+Qwen3-8B iki protokolde de açık farkla öndedir.
+
+\subsection{Doğruluk: BİLGEM setleri ve bağımsız setler}
+\label{sec:dogruluk}
+
+\begin{table}[H]
+\centering\small
+\caption{BİLGEM'in Bilge'yi raporladığı dört set (doğruluk, \%). Ort.: dört setin ortalaması. Kalın: sütundaki en iyi.}
+\label{tab:bilgem}
+\begin{tabular}{lrrrrr}
+\toprule
+Model & ARC-C-TR (25) & GSM8K-TR (5) & HellaSwag-TR (10) & PIQA-TR (0) & Ort. \\
+\midrule
+\rows{tables/lm_bilgem.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\caption{Bağımsız Türkçe setler (BİLGEM dışı kaynaklar). TMMLU: TurkishMMLU; Bel.: Belebele-TR;
+Wino.: Winogrande-TR; TQA: TruthfulQA-TR (MC1). Bağımsız ort.: tablodaki sekiz bağımsız görevin ortalaması;
+Genel ort.: TinyMath-TR dahil 13 görevin tamamının ortalaması.}
+\label{tab:indep}
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+Model & TMMLU (5) & Bel. (5) & XCOPA (0) & XNLI (0) & Wino. (0) & MMLU-TR (5) & BBH-TR (3) & TQA (0) & Bağımsız ort. & Genel ort. \\
+\midrule
+\rows{tables/lm_indep.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{lm_bars.pdf}
+\caption{9B sınıfında görev bazında doğruluk (\%).}
+\label{fig:lmbars}
+\end{figure}
+
+13 görevin genel ortalamasında sıralama Turkish-Gemma-9B (65.8), Qwen3-8B-Base ve Mergen-TR-Qwen3.5-9B
+(60.9), Gemma-2-9B (57.8) ve Bilge-9B-base (55.8) şeklindedir. BİLGEM'in kendi dört setinde Bilge (63.0)
+Gemma-2 ve Qwen3-8B ile başa baştır (63.4); sekiz bağımsız sette ise fark açılır (50.7'ye karşı
+54.1--61.1). Ancak ortalamalar, Bilge'nin birbirine zıt iki profilini gizler:
+
+\begin{itemize}
+  \item \textbf{Güçlü olduğu alan: Türkçe sağduyu ve dil modelleme.} PIQA-TR'de Bilge, Turkish-Gemma ile
+  birlikte en iyi iki model arasındadır (72.9) ve Qwen3-8B'yi 8.9, Gemma-2'yi 3.6 puan geçer
+  (her ikisi $p<0.001$). HellaSwag-TR'de Bilge (68.5) yalnızca Turkish-Gemma'nın (72.1) gerisindedir ve
+  aynı iskeleti paylaştığı Qwen3-8B'den 7.7 puan iyidir. XCOPA-TR'de Turkish-Gemma'dan (75.4) sonra ikincidir (69.0).
+  \item \textbf{Zayıf olduğu alan: bilgi yoğun ve okuma-anlama görevleri.} TurkishMMLU'da Bilge 45.4 ile
+  en düşük skoru alır: Qwen3-8B'nin 19.6, Turkish-Gemma'nın 16.9, Gemma-2'nin 7.7 puan gerisindedir
+  (tümü $p<0.001$). Belebele-TR'de (74.7) Mergen hariç tüm rakiplerin 7.9--11.8 puan gerisindedir. XNLI-TR'de ise Gemma
+  ailesinin 6--8 puan gerisindedir. MMLU-TR'de (53.2) dört rakibin de 7.6--10.6 puan gerisindedir.
+\end{itemize}
+
+Bu profil, Bilge'nin ön-eğitim karışımının Türkçe metin akışkanlığını (sağduyu tamamlama, fiziksel akıl
+yürütme) iyi öğrettiğini, ancak sınav tarzı dünya bilgisini ve uzun paragrafa dayalı soru cevaplamayı
+eş ölçekli, çok daha büyük veriyle eğitilmiş modeller kadar kazandırmadığını düşündürmektedir
+(Bölüm~\ref{sec:tartisma}).
+
+\paragraph{Anlamlılık.} Tablo~\ref{tab:sig}, Bilge ile her rakip arasındaki farkı ve eşleştirilmiş kesin
+McNemar testinin \cite{mcnemar} sonucunu verir. 52 karşılaştırmanın 39'u $p<0.05$ düzeyinde anlamlıdır:
+8'i Bilge lehine, 31'i aleyhine. Bilge'nin anlamlı üstünlüklerinin altısı sağduyu görevlerindedir (HellaSwag,
+PIQA, XCOPA); diğer ikisi Gemma-2 karşısında TinyMath-TR ($+10.1$) ve TruthfulQA-TR'dedir ($+4.0$).
+Anlamlı geride kaldığı durumların çoğu bilgi, okuma-anlama, matematik ve mantık görevlerindedir
+(TurkishMMLU, Belebele, MMLU-TR, BBH-TR, GSM8K). Bilge, BBH-TR ve MMLU-TR'de dört rakibin dördünün de
+anlamlı biçimde gerisindedir.
+
+\begin{table}[H]
+\centering\small
+\caption{Bilge-9B-base eksi rakip (puan). Eşleştirilmiş kesin McNemar testi:
+$^{*}p<0.05$, $^{**}p<0.01$, $^{***}p<0.001$. Pozitif değer Bilge'nin önde olduğunu gösterir.}
+\label{tab:sig}
+\begin{tabular}{lrrrr}
+\toprule
+Görev & Qwen3-8B & Gemma-2-9B & Turkish-Gemma & Mergen-TR \\
+\midrule
+\rows{tables/lm_sig.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Aynı iskelet, farklı veri: Bilge-9B ve Qwen3-8B.} İki model aynı mimari sınıfını, katman
+sayısını, dikkat düzenini ve KV boyutunu paylaşır; farklar FFN genişliği (+\%17), sözlük ve eğitim
+verisidir (Bölüm~\ref{sec:mimari}). Bu nedenle aralarındaki fark büyük ölçüde \emph{veri ve tokenizer}
+etkisidir. Bilge, Türkçe sağduyu görevlerinde (HellaSwag +7.7, PIQA +8.9, XCOPA +4.0) Qwen3-8B'yi
+geçer; bilgi ve okuma-anlama görevlerinde (TurkishMMLU $-19.6$, Belebele $-7.9$) geride kalır. BİLGEM'in
+dört setinde iki model başa baştır (63.0'a karşı 63.4), ancak diğer görevler farkı açar: Qwen3-8B
+matematikte (GSM8K-TR $-19.3$, TinyMath-TR $-19.2$), MMLU-TR'de ($-10.6$) ve BBH-TR'de ($-11.9$) Bilge'nin
+belirgin biçimde önündedir; Bilge ise Türkçe BPC'de (0.920'ye karşı 1.059) ve Türkçe kelime hızında
+(1.70 kat) üstündür. Aynı iskelet üzerinde Bilge'nin verisi dil modellemeyi, Qwen3'ün verisi ise bilgi
+ve akıl yürütmeyi öne çıkarmıştır.
+
+\subsection{Matematik ve mantık}
+\label{sec:matmantik}
+
+\begin{table}[H]
+\centering\small
+\caption{Yetenek grupları (makro ortalama, \%). Yalnızca tüm bileşenleri tamamlanmış modeller için verilir;
+bileşenler Bölüm~\ref{sec:protokol}'de tanımlıdır.}
+\label{tab:caps}
+\begin{tabular}{lrrrr}
+\toprule
+Model & Matematik & Mantık/Akıl yürütme & Türkçe bilgi & Türkçe anlama \\
+\midrule
+\rows{tables/lm_caps.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Matematik ve mantık bileşenleri (\%). TMMLU mat.: TurkishMMLU Matematik dersi (5 seçenekli, şans
+düzeyi \%20, 100 soru).}
+\label{tab:capsdetail}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Model & GSM8K-TR & TinyMath-TR & MMLU-TR mat. & TMMLU mat. & BBH-TR mantık & MMLU-TR mantık & BBH-TR dil \\
+\midrule
+\rows{tables/lm_caps_detail.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Matematik.} Bilge-9B, GSM8K-TR'de 57.6 ve TinyMath-TR'de 67.8 alır; matematik grubu
+ortalaması (49.8) Gemma-2-9B'nin (46.0) üstünde, diğer üç modelin altındadır. Aynı iskeleti paylaştığı
+Qwen3-8B matematikte açık farkla en iyi temel modeldir (GSM8K-TR 77.0, TinyMath-TR 87.0; grup ort.\ 67.5) ve
+Bilge'yi her iki görevde yaklaşık 19 puan geçer. Bu fark, Qwen3'ün ön-eğitiminde yoğun biçimde kullanılan
+sentetik matematik verisinin etkisiyle uyumludur. Türkçe ince ayarın matematiğe etkisi de belirgindir:
+Turkish-Gemma-9B, temel aldığı Gemma-2-9B'yi GSM8K-TR'de 18.3, TinyMath-TR'de 21.5 puan geçer; Mergen
+(Qwen3.5 tabanlı) GSM8K-TR'de en yüksek skoru alır (82.7). Bilge, GSM8K'da Türkçe skoru İngilizce skorunun altına düşmeyen tek modeldir (57.6'ya karşı 55.1;
+Bölüm~\ref{sec:gap}); ancak bu 2.5 puanlık fark istatistiksel olarak anlamlı değildir (eşleştirilmiş kesin McNemar, $p=0.10$). Çoktan seçmeli matematik (MMLU-TR ve TurkishMMLU matematik) üretimsel matematikten
+çok daha zordur: TurkishMMLU matematik dersinde skorlar şans düzeyine (\%20) yakındır (23--46).
+
+\paragraph{Mantık.} Bilge'nin en zayıf alanı çok adımlı akıl yürütmedir. BBH-TR'de 34.6 ile en düşük skoru
+alır ve dört rakibinin 8.7--16.2 puan gerisindedir (tümü $p<0.001$). Görev bazında
+(Tablo~\ref{tab:bbh}) zamansal sıralamada (19.2; şans \%25.0) şans düzeyinin altında, çeviri hatası tespitinde (21.4; şans \%16.7)
+şans düzeyine yakın kalır; geometrik şekillerde (19.6; şans \%9.8) şansın üzerindedir ama rakiplerin
+gerisindedir. Rakipler bu üç görevde 33--60 alır. Buna karşılık dil ağırlıklı
+görevlerde (snarks, disambiguation, film önerisi, tarih anlama; 52--58) rakiplerine daha yakındır ve snarks'ta
+Qwen3-8B, Gemma-2 ve Mergen'i geçer. Nesne takibi (\emph{tracking shuffled objects}) ise tüm modellerde şans düzeyine (\%22.5) yakındır (22--26). Mantık grubunda Turkish-Gemma önde (60.4), Bilge (50.0) sonuncudur.
+
+\begin{table}[H]
+\centering\small
+\caption{BBH-TR görev bazında doğruluk (\%, 3-shot).}
+\label{tab:bbh}
+\begin{tabular}{lrrrrr}
+\toprule
+Görev & Bilge-9B & Qwen3-8B & Gemma-2-9B & Turkish-Gemma & Mergen-TR \\
+\midrule
+\rows{tables/bbh_by_task.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Türkçe--İngilizce farkı ve few-shot duyarlılığı}
+\label{sec:gap}
+
+\begin{table}[H]
+\centering\small
+\caption{Aynı soruların Türkçe ve İngilizce sürümlerinde doğruluk (\%). Ort. TR$-$EN: üç çiftin ortalama
+farkı (GSM8K gerektirir).}
+\label{tab:gap}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Model & ARC TR & ARC EN & GSM8K TR & GSM8K EN & Bel. TR & Bel. EN & Ort. TR$-$EN \\
+\midrule
+\rows{tables/lm_gap.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+Bilge, Türkçe ile İngilizce arasında en küçük farka sahip modeldir: ARC'de $-1.7$, Belebele'de $-3.3$ puan,
+GSM8K'da ise $+2.5$ (Türkçe lehine); üç çiftin ortalaması $-0.8$'dir. Diğer modellerde bu ortalama
+$-7.4$ ile $-12.0$, ARC farkı $-7.9$ ile $-16.5$, Belebele farkı $-6.8$ ile $-10.8$ arasındadır. Ancak bu,
+Bilge'nin Türkçesinin güçlü olmasından çok İngilizcesinin rakiplerinden belirgin biçimde zayıf olmasından
+kaynaklanır (ARC-EN 54.6'ya karşı 68.3--73.5). Başka bir deyişle Bilge, Türkçe öncelikli eğitimin beklenen
+sonucunu verir: iki dilde \emph{dengeli}, ancak mutlak düzeyi rakiplerin Türkçe düzeyiyle sınırlı bir model.
+
+\begin{table}[H]
+\centering\small
+\caption{Few-shot duyarlılığı (\%). HS: HellaSwag-TR; TMMLU: TurkishMMLU.}
+\label{tab:shots}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Model & ARC 0 & ARC 25 & HS 0 & HS 10 & PIQA 0 & PIQA 5 & TMMLU 0 & TMMLU 5 \\
+\midrule
+\rows{tables/lm_shots.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+Bilge, TurkishMMLU'da örneklerden en çok yararlanan modeldir (0-shot 35.4 $\rightarrow$ 5-shot 45.4, +10.0);
+bu, bilginin modelde bulunduğu ancak sınav formatının (harfli seçenek) ön-eğitimde az görüldüğü yorumuyla
+uyumludur. Mergen-TR-Qwen3.5-9B'de ise tersi gözlenir: TurkishMMLU 5-shot (46.7) 0-shot'tan (67.4) 20.7 puan
+düşüktür ve Belebele'de (71.9) diğer tüm modellerin gerisindedir. Talimat ayarlı bu modelin
+şablonsuz uzun few-shot istemlerde harf puanlamasını bozduğu anlaşılmaktadır; bu, base ve talimat ayarlı
+modellerin aynı istemle karşılaştırılmasının bilinen bir sınırlılığıdır (Bölüm~\ref{sec:sinirliliklar}).
+
+\subsection{Tokenizer verimliliği ve dil modelleme kalitesi}
+\label{sec:tokenizer_res}\label{sec:tokenizer}
+
+\begin{table}[H]
+\centering\small
+\caption{Belebele'nin 488 paralel paragrafında kelime başına token (tok/kelime). TR/EN: aynı içeriğin
+Türkçe token sayısının İngilizce token sayısına oranı. Son sütun: sözlükte Türkçeye özgü harf
+(ç, ğ, ı, ö, ş, ü, İ) içeren tokenların payı.}
+\label{tab:tokenizers}
+\begin{tabular}{lrrrrr}
+\toprule
+Tokenizer & Sözlük & TR tok/kelime & EN tok/kelime & TR/EN & TR-harfli token \% \\
+\midrule
+\rows{tables/tokenizers.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\linewidth]{fertility.pdf}
+\caption{Türkçe kelime başına token sayısı (Belebele-TR). Bilge mavi.}
+\label{fig:fertility}
+\end{figure}
+
+Bilge'nin 144k'lık sözlüğü Türkçe metni kelime başına 1.40 tokenla temsil eder; bu Gemma-2/3'ün 256k--262k'lık
+sözlüklerinden (2.10--2.15) \%35, Qwen3.5'ten (2.22) \%37, Qwen3'ten (2.53) \%45 ve GPT-4'ün cl100k
+sözlüğünden (2.95) \%53 daha azdır. Çarpıcı biçimde Bilge, aynı içeriğin \emph{Türkçesini İngilizcesinden
+daha az tokenla} kodlayan tek tokenizer'dır (TR/EN = 0.92); diğer tüm tokenizer'larda Türkçe \%36--\%91 daha
+pahalıdır. Bu, BİLGEM'in ``kelime başına 1.4 token'' iddiasını bağımsız olarak doğrular. Sözlüğün \%22'si
+Türkçeye özgü harf içerir; bu oran diğer tokenizer'larda \%0.3--1.1 arasındadır. Tablo~\ref{tab:tokexamples} tipik bölütlemeleri
+gösterir: Bilge, eklemeli yapıyı büyük ölçüde biçimbirim sınırlarına yakın böler
+(\texttt{gide|bilecek|lerdi}), diğerleri ise kökü ve ekleri harf gruplarına ayırır.
+
+\begin{table}[H]
+\centering\small
+\caption{Örnek Türkçe kelimelerin bölütlenmesi (n: token sayısı).}
+\label{tab:tokexamples}
+\begin{tabular}{lrl}
+\toprule
+Tokenizer & n & Bölütleme \\
+\midrule
+\rows{tables/tok_examples.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Karakter başına bit.} Tokenizer'dan bağımsız dil modelleme kalitesinde (BPC, Tablo~\ref{tab:bpc})
+Bilge açık farkla en iyi modeldir: 0.920 BPC, Gemma tabanlı modellerden (0.994--0.997) \%7.5, aynı iskeletli
+Qwen3-8B'den (1.059) \%13 ve Mergen'den (1.140) \%19 düşüktür. BPC karakter başına normalize edildiği için
+bu sonuç tokenizer avantajından değil, modelin Türkçe metni gerçekten daha iyi tahmin etmesinden kaynaklanır.
+Bilge'nin HellaSwag ve PIQA gibi tamamlama olasılığına dayalı görevlerdeki güçlü sonuçları bu bulguyla
+tutarlıdır: Bilge Türkçe \emph{dilini} eşlerinden iyi modeller; geride kaldığı yer dil değil bilgi ve
+akıl yürütmedir.
+
+\begin{table}[H]
+\centering\small
+\caption{Belebele-TR paragraflarında karakter başına bit (BPC, düşük = iyi) ve modelin kendi tokenizer'ıyla
+kelime başına token.}
+\label{tab:bpc}
+\begin{tabular}{lrr}
+\toprule
+Model & BPC (TR) & tok/kelime \\
+\midrule
+\rows{tables/lm_bpc.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Mimari ve parametre karşılaştırması}
+\label{sec:archcmp}
+
+\begin{table}[H]
+\centering\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\caption{Tüm modellerin mimarisi ve parametre dağılımı (milyar). Değerler her modelin \texttt{config.json} ve
+safetensors başlıklarından okunmuştur. Gömme: giriş gömmesi + çıkış katmanı (bağlı değilse). Dikkat: Qwen3.5
+için doğrusal dikkat (Gated DeltaNet) katmanlarını da içerir. KV: tam dikkat katmanlarının BF16 KV önbelleği,
+KiB/token.}
+\label{tab:archcmp}
+\begin{tabular}{lrrrrrrrrrrrrr}
+\toprule
+Model & Toplam & Görsel & Gömme & Dikkat & MLP & $L$ & $d$ & FFN & Q/KV & Baş & Sözlük & Bağlı & KV \\
+\midrule
+\rows{tables/arch_compare.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+Bilge-9B, toplam parametrede eşlerine yakındır (9.03B'ye karşı 8.19--9.65B), ancak bütçeyi farklı dağıtır:
+küçük sözlüğü sayesinde gömme+çıkış katmanına 1.18B ayırır (Qwen3.5: 2.03B), bu tasarrufu FFN'e aktarır
+(MLP 6.34B; Qwen3-8B 5.44B, Qwen3.5 4.98B). Token başına KV önbelleği (144 KiB) Qwen3-8B ile aynı,
+Gemma-2'nin (336 KiB) yarısından azdır; Qwen3.5 ise 32 katmanının yalnızca 8'inde tam dikkat tuttuğu için
+32 KiB ile en küçük KV'ye sahiptir. Qwen3.5-9B'nin 9.65B'sinin 0.46B'si metin görevlerinde kullanılmayan
+görsel kodlayıcıdır.
+
+\subsection{Köken analizi: Bilge-9B sıfırdan mı eğitildi?}
+\label{sec:koken}
+
+Bilge-9B'nin katman iskeleti Qwen3-8B ile aynı, FFN genişliği ise Llama-3-8B ile aynıdır. Bu nedenle
+modelin açık bir kontrol noktasından türetilip türetilmediği ağırlıklar üzerinden doğrudan sınanmıştır.
+Bilge, katman boyutları uyuşan üç açık modelle karşılaştırılmıştır: Qwen3-8B-Base, onun DeepSeek
+tarafından ince ayarlanmış türevi DeepSeek-R1-0528-Qwen3-8B ve Llama-3.1-8B tabanlı DeepSeek-R1-Distill-Llama-8B.
+Dört test uygulanmıştır: (i)~aynı biçimli dikkat matrisleri (q/k/v/o) arasında, her katman için en iyi
+eşleşen katmana göre kosinüs benzerliği (katman ekleme ya da çıkarmaya karşı dayanıklı); (ii)~q, gate ve up
+matrislerinin satırları için, karşı modelin tüm satırları arasında en yüksek $|\cos|$ (dikkat başlarının ve
+FFN nöronlarının yeniden sıralanmasına ve FFN genişletmeye karşı dayanıklı); (iii)~RMSNorm ağırlıklarının
+Pearson korelasyonu; (iv)~iki sözlükte aynı yüzey biçimine sahip token'ların gömme ve çıkış satırlarının
+kosinüsü (eski bir kontrol noktasına yeni tokenizer nakline karşı). Qwen3-8B-Base ile DeepSeek-R1-Qwen3
+çifti, türev ilişkisinin nasıl göründüğünü gösteren pozitif kontroldür.
+
+\begin{table}[H]
+\centering\small
+\setlength{\tabcolsep}{3.5pt}
+\caption{Ağırlık benzerliği. Dikkat kos.: q/k/v/o matrislerinin katman başına en iyi eşleşme kosinüsünün
+ortalaması. Satır eşl.: q\_proj satırlarının en yüksek $|\cos|$ ortalaması (parantezde rastgele taban çizgisi).
+Norm $r$: giriş RMSNorm ağırlıklarının Pearson korelasyonu. Ortak token: iki sözlükte ortak token'ların gömme
+kosinüsü (n: ortak token sayısı).}
+\label{tab:koken}
+\begin{tabular}{lrrrr}
+\toprule
+Karşılaştırma & Dikkat kos. & Satır eşl. & Norm $r$ & Ortak token kos. (n) \\
+\midrule
+Bilge -- Qwen3-8B-Base & 0.0009 & 0.060 (0.059) & $-0.009$ & 0.0005 (60\,781) \\
+Bilge -- DeepSeek-R1-Qwen3-8B & 0.0009 & 0.060 (0.060) & $-0.009$ & 0.0005 (60\,781) \\
+Bilge -- DeepSeek-R1-Llama-8B & 0.0009 & 0.060 (0.059) & 0.016 & $-0.0005$ (63\,856) \\
+Qwen3-8B-Base -- DeepSeek-R1-Llama-8B & 0.0009 & 0.060 (0.060) & 0.001 & $-0.0001$ (109\,566) \\
+\midrule
+\emph{Pozitif kontrol:} Qwen3-8B-Base -- DeepSeek-R1-Qwen3-8B & \textbf{0.994} & \textbf{0.990} (0.060) & \textbf{0.990} & \textbf{0.997} (151\,643) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Sonuçlar Tablo~\ref{tab:koken}'dedir. Pozitif kontrolde tüm ölçütler yaklaşık 0.99'dur: bu çiftte ince ayar ağırlıkları çok az değiştirmiştir. Bilge'nin üç modelle karşılaştırmasında ise tüm ölçütler,
+birbirinden bağımsız eğitildiği bilinen Qwen3 ve Llama çiftiyle aynı, rastgele düzeydedir. Satır eşleştirme
+değerleri bağımsız rastgele vektörlerin taban çizgisinden ayırt edilemez; dolayısıyla Bilge'nin dikkat
+başları ya da FFN nöronları yeniden sıralanmış veya genişletilmiş bir Qwen3/Llama kontrol noktası değildir.
+Ortak token'ların gömmeleri de ilişkisizdir; bu modellerden birine yeni tokenizer nakledildiğine dair bir iz yoktur. Tek istisna QK-norm
+ağırlıklarıdır (Bilge ile Qwen3 arasında $r\approx0.33$--$0.36$). Bu vektörler yalnızca 128 boyutludur ve
+RoPE frekans konumuna bağlı benzer bir yapı öğrenmeleri beklenir; diğer tüm matrisler ilişkisiz olduğundan bu korelasyonu ortak kökene yormuyoruz. Bulgular, Bilge-9B'nin
+\emph{sıfırdan eğitildiği} yönündeki resmî açıklamayla tutarlıdır. Test yalnızca bu üç kontrol noktasını
+kapsar; başka modelleri ya da gizli uzayın döndürüldüğü bir dönüşümü dışlamaz. Bu analiz tek bir NVIDIA H200 NVL
+üzerinde yapılmıştır; doğruluk ve hız ölçümlerinin tamamı A100'dedir.
+
+\paragraph{Sentetik veri ve öğretmen model.} Farklı sözlükler nedeniyle klasik logit damıtması doğrudan uygulanamaz (sözlükler arası yöntemler vardır, ancak
+kayıplıdır); öğretmen etkisinin en doğal yolu dizi düzeyinde, yani öğretmenin ürettiği metinle eğitimdir. BİLGEM'in yayımladığı üç sentetik derlem (Math, Stories, Web) kartlarında ``27B parametreli
+bir model'' ile Cosmopedia yöntemine göre üretildiği belirtilir; model adı verilmez. Parametre sayısı Gemma-3-27B ya da Qwen3.5-27B gibi modellerle uyumludur, ancak tek başına üreticiyi
+belirlemez (örneğin DeepSeek-VL2'nin büyük sürümü de 27B ölçeğindedir). Bilge-Tiny-MathQs
+kartında ise üretici açıkça \texttt{google/gemma-4-31B-it} olarak verilmiştir. Üç derlemden birer parça
+(toplam 313\,842 belge) taranmış; ``DeepSeek'' hiçbir belgede geçmemektedir. ChatGPT, OpenAI ve Gemini'nin her biri belgelerin \%0.06'sından azında geçer; baktığımız örnekler konu içi anmalardır (örneğin Transformer modellerini anlatan metinler). Üretici modelin izi yer yer görülür: bazı belgeler ``\emph{Disclaimer: Ben bir
+yapay zeka modeliyim}'' notuyla ya da üretim istemine dair İngilizce açıklamalarla biter. Öte yandan
+BİLGEM'in değerlendirme setlerinin çevirisinde \texttt{deepseek-v4-pro} kullanıldığı kayıtlardan
+görülmektedir (Bölüm~\ref{sec:veri}); DeepSeek'in BİLGEM'in veri hattında yer aldığı, ancak taranan sentetik veri örnekleminde adının geçmediği söylenebilir. Bu, üretici modelin kimliğini kanıtlamaz.
+
+\subsection{Hız, enerji ve maliyet}
+\label{sec:hiz}
+
+\begin{table}[H]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Servis performansı (tek A100 80GB, BF16, 256 çıkış tokenı, önek önbelleği kapalı). c1: tek istek;
+maks.: en yüksek verim (128 eşzamanlı istek). Maliyet A100 için \$2.00/saat varsayımıyla, maks.\ verimde.}
+\label{tab:speed}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Model & c1 TTFT (ms) & c1 TPOT (ms) & c1 kelime/s & maks.\ tok/s & maks.\ kelime/s & \$/1M tok & \$/1M kelime & Wh/1k kelime \\
+\midrule
+\rows{tables/speed.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{throughput.pdf}
+\caption{Eşzamanlılığa göre çıkış verimi: token/s (sol) ve Türkçe kelime/s (sağ). Token cinsinden Bilge,
+Qwen3-8B ile başa baştır; kelime cinsinden açık farkla öndedir.}
+\label{fig:throughput}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{latency.pdf}
+\caption{Eşzamanlılığa göre medyan ilk token gecikmesi (TTFT, sol) ve token başına süre (TPOT, sağ).}
+\label{fig:latency}
+\end{figure}
+
+\paragraph{Token hızı.} Token cinsinden en yüksek verim Qwen3-8B (3\,820 tok/s) ve Bilge-9B'dedir
+(3\,701 tok/s); ikisi aynı dikkat iskeletini ve aynı KV boyutunu (144 KiB/token) paylaşır. Hibrit
+mimarili Mergen-TR-Qwen3.5-9B 3\,405 tok/s ile üçüncüdür; Gemma-2 tabanlı iki model (2\,314--2\,366 tok/s)
+yüksek eşzamanlılıkta geride kalır; token başına 336 KiB'lık daha büyük KV önbellekleri bunun olası bir nedenidir.
+Tek istekte TPOT Qwen3-8B'de 11.4\,ms, Mergen'de 11.6\,ms, Bilge'de 12.6\,ms, Gemma-2'de 14.7\,ms'dir.
+
+\paragraph{Kelime hızı ve maliyet.} Kullanıcı için anlamlı ölçü, saniyede üretilen \emph{Türkçe kelime}
+sayısıdır ve burada tablo tamamen değişir. Bilge'nin ürettiği 256 token ortalama 175.8 Türkçe kelimeye
+karşılık gelir; diğer modellerde bu sayı 103--121'dir. Sonuç olarak Bilge, 128 eşzamanlı istekte
+\textbf{2\,550 kelime/s} ile tüm modellerin en hızlısıdır: Qwen3-8B (1\,501) ve Mergen'in (1\,518) 1.68--1.70
+katı, Gemma-2 (1\,016) ve Turkish-Gemma'nın (1\,053) 2.4--2.5 katı. Tek istekte de en hızlıdır (54.0
+kelime/s; diğer 9B modeller 28.6--38.5). 1M Türkçe kelimenin maliyeti Bilge'de \$0.22'dir (Qwen3/Mergen \$0.37,
+Gemma ailesi \$0.53--0.55); enerji tüketimi 1\,000 kelime başına 0.03\,Wh ile en düşüktür. Mimari ve
+tokenizer verilerinden beklenen $\approx$1.7 kat kelime hızı avantajı
+($1.40$'a karşı $2.22$--$2.53$ tok/kelime) ölçümle doğrulanmıştır.
+
+\subsection{Çeviri (27B)}
+\label{sec:mt}
+
+\begin{table}[H]
+\centering\small
+\caption{Çeviri sonuçları. WMT18: newstest2018 (3\,000 cümle). EA-MT: varlık-farkındalıklı EN$\rightarrow$TR
+(1\,375 cümle, çok referanslı chrF++). M-ETA: referanstaki varlık adının çeviride doğru geçme oranı (\%).}
+\label{tab:mt}
+\begin{tabular}{lrrrrr}
+\toprule
+ & \multicolumn{2}{c}{WMT18 EN$\rightarrow$TR} & WMT18 TR$\rightarrow$EN & \multicolumn{2}{c}{EA-MT EN$\rightarrow$TR} \\
+\cmidrule(lr){2-3}\cmidrule(lr){5-6}
+Model & BLEU & chrF++ & BLEU & chrF++ & M-ETA \\
+\midrule
+\rows{tables/mt.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+Bilge-gemma3-27b-translate, doğrudan atası olan Gemma-3-27B-it'i tüm ölçütlerde geçer: WMT18 EN$\rightarrow$TR'de
++1.5 BLEU / +0.9 chrF++, TR$\rightarrow$EN'de +2.6 BLEU. En büyük kazanç varlık adlarının çevirisindedir:
+EA-MT'de M-ETA 34.0'dan 43.9'a (+9.9 puan, göreli \%29) ve chrF++ 66.6'dan 70.3'e çıkar. Bu, Bilge-translate'in
+Türkçeye özgü kişi, yer ve kurum adlarını Gemma-3'e göre belirgin biçimde daha doğru aktardığını gösterir.
+İki model aynı mimariye sahip olduğundan hızları da aynıdır (Tablo~\ref{tab:speed}: 26.4 tok/s tek istekte,
+$\approx$990 tok/s 128 istekte); dolayısıyla çeviri kalitesindeki kazanç ek çıkarım maliyeti olmadan
+elde edilmektedir.

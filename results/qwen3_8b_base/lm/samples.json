@@ -1,0 +1,212 @@
+[
+ {
+  "id": "baskent",
+  "setting": "greedy",
+  "prompt": "Türkiye'nin başkenti",
+  "output": " Ankara'da, 1990'lı yıllardan bu yana, bir dizi önemli olay ve gelişmeler yaşanmıştır. İşte bu dönemdeki bazı önemli olaylar:\n\n1. **1990'ların Başlangıcı (1990-1991)**: 1990'ların başlarında, Türkiye'de demokratikleşme süreci hızlanmıştır. 1990 yılında, Türkiye'de ilk kez Cumhurbaşkanı seçimi yapılmıştır. Bu seçimler, Türkiye'nin demokratikleşme sürecinde önemli bir dönüm noktası olmuştur.\n\n2. **1990'ların Orta Dönemi (1992-1995",
+  "tokens": 160
+ },
+ {
+  "id": "ataturk",
+  "setting": "greedy",
+  "prompt": "Mustafa Kemal Atatürk, 1881 yılında Selanik'te doğdu. Askeri eğitimini",
+  "output": " tamamladıktan sonra, 1919 yılında Samsun'a çıkarak, Türk Kurtuluş Savaşı'nı başlatan ilk askerlerden biri oldu. Atatürk, 1923 yılında Türkiye Cumhuriyeti'nin ilan edilmesiyle başkan oldu ve 1938 yılında ölümüne kadar bu görevi sürdürdü. Atatürk, Türkiye'nin modernleşmesi ve Batı tarzına uyum sağlaması için birçok reform gerçekleştirdi. Bu reformlar arasında, Latin alfabesinin kabul edilmesi, kadının haklarının genişletilmesi, eğitim sisteminin yenilenmesi ve devletin laikleştirilmesi sayılabilir",
+  "tokens": 160
+ },
+ {
+  "id": "atasozu1",
+  "setting": "greedy",
+  "prompt": "Atasözü: Damlaya damlaya",
+  "output": " göl olur. Bu atasözü, küçük adımların toplam etkisiyle büyük sonuçlar elde edilebileceğini ifade eder. Her gün bir damla su biriktirerek, zamanla büyük bir göl oluşturabilirsiniz. Bu, sabır ve düzenli çaba göstermenin önemini vurgular.\n\nAtasözü: Dikenli çiçekler de güzeldir. Bu atasözü, her şeyin kusurları ve güzellikleri olduğunu, her şeyin bir yararı olduğunu ifade eder. Dikenli çiçekler, güzelliğiyle birlikte dikkat çekici özelliklere sahiptir. Bu, her",
+  "tokens": 160
+ },
+ {
+  "id": "atasozu2",
+  "setting": "greedy",
+  "prompt": "Atasözü: Ayağını yorganına göre",
+  "output": " uzat, başını yatakta göre döndür. Bu atasözü, kişinin hayatında dikkat etmesi gereken önemli noktaları vurgulamaktadır. Ayağını yorganına göre uzatmak, kişinin yaşam koşullarına ve imkanlarına uygun hareket etmesi gerektiğini, başını yatakta göre döndürmek ise kişinin kendi isteklerini ve düşüncelerini göz önünde bulundurarak hareket etmesi gerektiğini ifade eder. Bu, kişinin hem kendini hem de çevresini dikkatlice değerlendirmesi ve uygun kararlar alması gerektiğini gösterir.\n\nAşağıdakilerden hangisi, “Ayağını yorgan",
+  "tokens": 160
+ },
+ {
+  "id": "deyim",
+  "setting": "greedy",
+  "prompt": "\"Etekleri zil çalmak\" deyimi, Türkçede",
+  "output": " \"bir şeyin çok önemli olduğunu veya acil olduğunu belirtmek\" için kullanılır. Bu deyim, genellikle bir durumun ciddi olduğunu veya hemen dikkat çekmesi gerektiğini vurgulamak için kullanılır. Örneğin, bir sorunun çözülmesi gerekiyorsa veya bir durumun hemen ele alınması gerektiğini belirtmek için \"etekleri zil çalmak\" deyimi kullanılabilir.",
+  "tokens": 105
+ },
+ {
+  "id": "morfoloji",
+  "setting": "greedy",
+  "prompt": "\"Gelemeyeceklermiş\" kelimesini eklerine ayırırsak:",
+  "output": " \"Gelemeyeceklermiş\" = \"Gelemeyecekler\" + \"-miş\". \"Gelemeyecekler\" = \"Gele-\" (gelme) + \"-meyecekler\" (olmayacaklar). \"Gele-\" = \"Gel-\" (gel) + \"-e\" (eylem eki). \"Gel-\" = \"Gel-\" (gel) + \"-e\" (eylem eki). \"Gel-\" = \"Gel-\" (gel) + \"-e\" (eylem eki). \"Gel-\" = \"Gel-\" (gel) + \"-e\" (eylem eki). \"Gel-\" = \"Gel-\" (gel) + \"-e\" (eylem",
+  "tokens": 160
+ },
+ {
+  "id": "matematik",
+  "setting": "greedy",
+  "prompt": "Soru: Bir manav 3 kilogram elmayı 45 liraya satıyor. 7 kilogram elma kaç liradır?\nCevap:",
+  "output": " 105 liradır.\n\nÇözüm: 3 kilogram elma 45 liraya satıldığına göre 1 kilogram elma 15 liradır. 7 kilogram elma ise 105 liradır.\n\nSoru: Bir manav 3 kilogram elmayı 45 liraya satıyor. 150 liraya kaç kilogram elma alınır?\nCevap: 10 kilogram elma alınır.\n\nÇözüm: 3 kilogram elma 45 liraya satıldığına göre 1 kilogram elma 15 liradır. 150 liraya 10 kilogram elma alınır.\n\n",
+  "tokens": 160
+ },
+ {
+  "id": "tarif",
+  "setting": "greedy",
+  "prompt": "Menemen tarifi:\nMalzemeler:",
+  "output": " 1 su bardağı un 1 su bardağı şeker 1 su bardağı su 1 su bardağı süt 1 su bardağı yağ 1 su bardağı yoğurt 1 su bardağı tereyağı 1 su bardağı tuz 1 su bardağı tuz 1 su bardağı tuz 1 su bardağı tuz 1 su bardağı tuz 1 su bardağı tuz 1 su bardağı tuz 1 su bardağı tuz 1 su bardağı tuz 1 su bardağı tuz 1 su bardağı tuz 1 su bardağı tuz 1 su bardağı tuz 1 su bardağı tuz 1 su bardağı tuz 1 su bardağı tuz",
+  "tokens": 160
+ },
+ {
+  "id": "haber",
+  "setting": "greedy",
+  "prompt": "Meteoroloji Genel Müdürlüğü'nün yaptığı açıklamaya göre, yarın Karadeniz bölgesinde",
+  "output": " hafif, iç kesimlerde çok hafif, güneydoğu kesimlerde ise yer yer hafif yağış bekleniyor.  Hava sıcaklıklarının, genellikle azalacağı tahmin ediliyor.  Yarın, hava sıcaklıklarının, genellikle azalacağı tahmin ediliyor.  Hava sıcaklıklarının, genellikle azalacağı tahmin ediliyor.  Hava sıcaklıklarının, genellikle azalacağı tahmin ediliyor.  Hava sıcaklıklarının, genellikle azalacağı tahmin ediliyor.  Hava sıcaklıklarının, genellikle azalacağı tahmin ediliyor.  H",
+  "tokens": 160
+ },
+ {
+  "id": "hukuk",
+  "setting": "greedy",
+  "prompt": "Türk Medeni Kanunu'na göre, ergin olmak için",
+  "output": " en az kaç yaşta olmak gerekir? Ayrıca, 18 yaşını doldurmuş bir kişi, 18 yaşını doldurmadan evlenmek isteyen bir kişiyle evlenmek isteyebilir mi? 18 yaşını doldurmuş bir kişi, 18 yaşını doldurmadan evlenmek isteyen bir kişiyle evlenmek isteyebilir mi? 18 yaşını doldurmuş bir kişi, 18 yaşını doldurmadan evlenmek isteyen bir kişiyle evlenmek isteyebilir mi? 18 yaşını doldurmuş bir kişi, 18 yaşını doldurmadan evlen",
+  "tokens": 160
+ },
+ {
+  "id": "cografya",
+  "setting": "greedy",
+  "prompt": "Türkiye'nin en yüksek dağı olan Ağrı Dağı,",
+  "output": " Türkiye'nin en yüksek dağı olan Ağrı Dağı, Türkiye'nin en yüksek dağı olan Ağrı Dağı, Türkiye'nin en yüksek dağı olan Ağrı Dağı, Türkiye'nin en yüksek dağı olan Ağrı Dağı, Türkiye'nin en yüksek dağı olan Ağrı Dağı, Türkiye'nin en yüksek dağı olan Ağrı Dağı, Türkiye'nin en yüksek dağı olan Ağrı Dağı, Türkiye'nin en yüksek dağı olan Ağrı Dağı, Türkiye'nin en yüksek dağı olan Ağrı Dağı, Türkiye'nin en yüksek dağı olan Ağrı Dağı, Türkiye'nin en yüksek dağı olan Ağrı Dağı, Türkiye'nin en yüksek dağı olan Ağrı Dağı, Türkiye'nin en yüksek dağı olan Ağrı Dağı, Türkiye'nin en",
+  "tokens": 160
+ },
+ {
+  "id": "edebiyat",
+  "setting": "greedy",
+  "prompt": "Orhan Pamuk'un Nobel Edebiyat Ödülü'nü kazandığı yıl ve en bilinen romanları:",
+  "output": " \"Kar\" ve \"Kara Kitap\" hangi yıl yayımlanmıştır? Ayrıca, \"Kar\" romanında İstanbul'un hangi mekânları anlatılmıştır? \"Kara Kitap\" romanında İstanbul'un hangi mekânları anlatılmıştır? \"Kar\" romanında İstanbul'un hangi mekânları anlatılmamıştır? \"Kara Kitap\" romanında İstanbul'un hangi mekânları anlatılmamıştır? \"Kar\" romanında İstanbul'un hangi mekânları anlatılmıştır? \"Kara Kitap\" romanında İstanbul'un hangi mekânları anlatılmıştır? \"Kar\" romanında İstanbul'un hangi mekânları anlatılmamıştır?",
+  "tokens": 160
+ },
+ {
+  "id": "ceviri",
+  "setting": "greedy",
+  "prompt": "İngilizce: The weather is beautiful today, let's go for a walk by the Bosphorus.\nTürkçe:",
+  "output": " Hava bugün çok güzel, Bosphorus boyunca bir yürüyüşe çıkalım.\nİngilizce: I'm sorry, I can't come to the party tonight. I have to work late.\nTürkçe: Maalesef, bu akşam partime gelemem. Geceyi çalışacağım.\nİngilizce: I'm so tired, I need to take a nap.\nTürkçe: Çok yoruldum, bir uykuya ihtiyacım var.\nİngilizce: I'm going to the gym after work.\nTürkçe: İşten sonra fitness merkezine gideceğim.\nİngilizce: I'm going to the movies tonight.\nTürkçe: Bu",
+  "tokens": 160
+ },
+ {
+  "id": "kod",
+  "setting": "greedy",
+  "prompt": "# Python ile bir listedeki çift sayıların toplamını bulan fonksiyon\ndef",
+  "output": " cift_sayilarin_toplami(liste):\n    toplam = 0\n    for sayi in liste:\n        if sayi % 2 == 0:\n            toplam += sayi\n    return toplam\n\n# Örnek kullanım\nliste = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\nsonuc = cift_sayilarin_toplami(liste)\nprint(\"Çift sayıların toplamı:\", sonuc)",
+  "tokens": 121
+ },
+ {
+  "id": "kultur",
+  "setting": "greedy",
+  "prompt": "Nasreddin Hoca fıkrası: Bir gün Hoca eşeğine ters binmiş.",
+  "output": " Eşek de ters binildiğinden dolayı ters gitmeye başlamış. Hoca da ters gitmeye başlamış. Eşek de ters gitmeye devam etmiş. Hoca da ters gitmeye devam etmiş. Eşek de ters gitmeye devam etmiş. Hoca da ters gitmeye devam etmiş. Eşek de ters gitmeye devam etmiş. Hoca da ters gitmeye devam etmiş. Eşek de ters gitmeye devam etmiş. Hoca da ters gitmeye devam etmiş. Eşek de ters gitmeye devam etmiş. Hoca da ters gitmeye devam etmiş. Eşek de ters gitmeye devam etmiş. Hoca da ters gitmeye devam etmiş. E",
+  "tokens": 160
+ },
+ {
+  "id": "baskent",
+  "setting": "card_sampling",
+  "prompt": "Türkiye'nin başkenti",
+  "output": " İstanbul'da, 28 Mayıs'tan itibaren uygulanmaya başlayan yeni kurala göre; şehrin batı yakasında bulunan bir otobüs terminali ile ilgili idari işlem ve para cezaları artık Anadolu Yakası'ndaki diğer otobüs terminallerinde yapılabilir. Bu değişiklikle, yolcuların otoyollarından dönüş yaptıkları durumlarda da istedikleri terminalde araçlarını terk edebilecekleri gibi, araçlarla ilgili idari işlemlerini de orada yapabilecekleri hale geldi. Ulaştırma ve Altyapı Bakanı Adil Karaismailoğlu, Cumhurbaşkanlığı İletişim Başkanlığına",
+  "tokens": 160
+ },
+ {
+  "id": "ataturk",
+  "setting": "card_sampling",
+  "prompt": "Mustafa Kemal Atatürk, 1881 yılında Selanik'te doğdu. Askeri eğitimini",
+  "output": " tamamladıktan sonra, Balkan Savaşları'nda ve I. Dünya Savaşı sırasında önemli rol oynadı. Türkiye'nin bağımsızlığını kazandırmak için liderlik yaptı ve Cumhuriyet'in kurucusu oldu.\n\nAtatürk, laik bir devlet yapısı kurmayı amaçladı. Bu nedenle, dini öğretilerin resmi eğitimi dışında tutulmasını sağladı ve dinî kıldığı yasaların kaldırılmasını öngördü. Ayrıca, Türkçe'yi resmi dil olarak kabul etti ve Latin alfabesini kullanmaya karar verdi. Batılılaşma ve modernleşme ilkesiyle Türk toplumunun dünya",
+  "tokens": 160
+ },
+ {
+  "id": "atasozu1",
+  "setting": "card_sampling",
+  "prompt": "Atasözü: Damlaya damlaya",
+  "output": " göl olur. Bu atasözünün anlamı nedir?\n\nBu atasözü, küçük birikimlerin zamanla büyük sonuçlar doğurabileceğini ifade eder. Her gün düzenli olarak küçük çaba göstermek, uzun vadede önemli başarıları elde etmeye yardımcı olabilir.\n\nHangi cümlede \"çok\" sözcüğü karşıt anlama gelmektedir? (A) Çok çalışmak zorunda kalmadım. B) O çok iyi bir öğrencidir. C) Çok sevdiğim kitaplarını okudum. D) Çok geç kaldın.\n\nCümle A'da \"çok\" sözcüğü karşıt anlamına gelmektedir çünkü \"çok çalışmak zor",
+  "tokens": 160
+ },
+ {
+  "id": "atasozu2",
+  "setting": "card_sampling",
+  "prompt": "Atasözü: Ayağını yorganına göre",
+  "output": " uzat. 2015-11-30T08:29:04Z http://www.atasozu.net/feed/atom/ WordPress admin http://www.atasozu.net <![CDATA[İkinci derece denklemlerle ilgili çözümlü sorular]]> http://www.atasozu.net/?p=7683 2015-11-30T08:29:04Z 2015-11-30T08:29:04Z İkinci Dereceden Denklemlerin Çözüm Kümesi\n\nax²+bx+c = 0 (a ≠ 0) ik",
+  "tokens": 160
+ },
+ {
+  "id": "deyim",
+  "setting": "card_sampling",
+  "prompt": "\"Etekleri zil çalmak\" deyimi, Türkçede",
+  "output": " hangi anlamda kullanılır? Bu ifade nerede ve nasıl ortaya çıkmıştır?\n\n\"Etekleri zil çalmak\" deyimi, bir kişinin öfkeli veya sinirli olduğunda, hatta bazen gülünç bir durumda olduğu zaman kullanılan bir ifadedir. Bu deyim, genellikle bir kişinin duygusal tepkisini vurgulamak için kullanılır. Deyimin kökeni kesin olarak bilinmemektedir, ancak bazı kaynaklar bu ifadenin Osmanlı İmparatorluğu döneminde, özellikle sarayda kullanılan bir oyunun adından türediği yönündeki görüşleri sunmaktadır. Ancak, bu konuda tam bir tarih",
+  "tokens": 160
+ },
+ {
+  "id": "morfoloji",
+  "setting": "card_sampling",
+  "prompt": "\"Gelemeyeceklermiş\" kelimesini eklerine ayırırsak:",
+  "output": " \"gele-\" (gelmek, geleceğe), \"-me-\" (işlemek, yapmak), ve \"-ceklermiş\" (-çekli, -çelişik, belki de bir hata). Doğru ifadeyi düzeltirsek: \"Gelmeyenlermiş.\" Bu cümlede \"gelmeyenler\" olarak anlaşılabilir. \n\n\"Korkutacakları kalmadı\" cümlesinde \"kaldı\" sözcüğü ne anlama gelir? Ayrıca, bu cümlenin tam anlamı nedir?\n\n\"Kaldı\" sözcüğü burada \"kalma\" anlamına gelir, yani daha fazla olmayan veya artmayan durumu ifade eder.",
+  "tokens": 160
+ },
+ {
+  "id": "matematik",
+  "setting": "card_sampling",
+  "prompt": "Soru: Bir manav 3 kilogram elmayı 45 liraya satıyor. 7 kilogram elma kaç liradır?\nCevap:",
+  "output": " 1 kg elmanın fiyatı = 45/3= 15 TL\n7 kg elmanın fiyatı = 15×7 = 105 TL\n\nSoru: Bakkal bir günde 8 tane limonu 6 liradan satarak 240 lira kazanmıştır. Bu bakkalın bu limonları tanesi kaç liraya aldığı bulunuz.\nCevap: Toplamda 240/6 = 40 adet limon satılmıştır.\n\nBuna göre, tanesini 40/8 = 5 TL’ye almıştır.\n\nSoru: Aşağıdaki işlemlerin sonuçlarını tahmin ediniz ve sonra işlemleri yaparak tahminler",
+  "tokens": 160
+ },
+ {
+  "id": "tarif",
+  "setting": "card_sampling",
+  "prompt": "Menemen tarifi:\nMalzemeler:",
+  "output": " 2 adet domates, 1/4 suyu var olan bir tane limon, 1 tatlı kaşığı zeytinyağı, 3 çay kaşığı sıvı yağ, 1 yemek kaşığı un, 50 gr. toz şeker, 1 paket kabartma tozu, 8-10 adet fındık (daha fazla olabilir), 1 yumurta sarısı.\nYapılışı: Domatesleri yıkayıp doğrayın ve üzerine limon suyu dökün. Limonun tadını ortadan kaldırabilmek için biraz su ekleyebilirsiniz. Karışım hafifçe mayalanır. Zey",
+  "tokens": 160
+ },
+ {
+  "id": "haber",
+  "setting": "card_sampling",
+  "prompt": "Meteoroloji Genel Müdürlüğü'nün yaptığı açıklamaya göre, yarın Karadeniz bölgesinde",
+  "output": " yerel olmak üzere sağanak ve gök gürültülü sağanak yağışlar bekleniyor. 14-20 Ocak tarihleri arasında Karadeniz Bölgesi'nde etkili olan soğuk hava nedeniyle bölgeye buzlanma riski bulunuyor.  İHA",
+  "tokens": 73
+ },
+ {
+  "id": "hukuk",
+  "setting": "card_sampling",
+  "prompt": "Türk Medeni Kanunu'na göre, ergin olmak için",
+  "output": " yaş sınırı nedir? Ayrıca, 18 yaşın altındaki kişiler hangi durumlarda evlenme hakkına sahip olabilirler?\n\nErgin olmak için Türk Medeni Kanununa göre, en az 18 yaşında olması gerekmektedir. Ancak, özel kanunlar veya devlet düzenlemeleri bu yaş sınırını düşürebilir. Örneğin, aile içi sorunların çözümü amacıyla veya medikal nedenlerle (örneğin, hastalıklar) bazı illerde ve bölgelerde 16 yaşından itibaren evlenme izni verilebilir.\n\nBir kişi, kendi varlıklarının tamamını bir başka kişiyi",
+  "tokens": 160
+ },
+ {
+  "id": "cografya",
+  "setting": "card_sampling",
+  "prompt": "Türkiye'nin en yüksek dağı olan Ağrı Dağı,",
+  "output": " 5.137 metrelik zirvesiyle Türkiye'de ve Asya kıtasında da en yüksek dağıdır. Bu dağın etrafındaki doğal güzellikler ve tarihi mirasları sayesinde çok sayıda turist tarafından ziyaret edilmektedir.\n\nAğrı Dağı'nın en belirgin özelliği, onun üzerinde yükselen Güneydoğu Anadolu Bölgesi'nde bulunan Kızıldağlar (Dersim) bölgesidir. Ayrıca, bu bölgedeki birçok küçük köyün de varlığına dikkat çekmek gerekir. Ancak, Ağrı Dağı'nın tamamının hâlâ sınırları içinde olduğu düşünülürse,",
+  "tokens": 160
+ },
+ {
+  "id": "edebiyat",
+  "setting": "card_sampling",
+  "prompt": "Orhan Pamuk'un Nobel Edebiyat Ödülü'nü kazandığı yıl ve en bilinen romanları:",
+  "output": " \"Karagöz\", \"Köprü\" ve \"Sessiz Evler\". Bu bilgiler doğru mudur?\n\nEvet, Orhan Pamuk 2006 yılında Nobel Edebiyat Ödülü'ne layık görüldü. En bilinen romamları arasında \"Karagöz\", \"Köprü\" ve \"Sessiz Evler\" bulunmaktadır.\n\nMehmet Akif Ersoy kimdir? Doğum tarihi nedir?\n\nMehmet Akif Ersoy, Türk edebiyatının önemli isimlerinden biridir. 1873 yılında İstanbul'da doğmuştur.\n\nİlk kez hangi eserde söz konusu olduğunu belirtin.\n\nMehmet Akif Er",
+  "tokens": 160
+ },
+ {
+  "id": "ceviri",
+  "setting": "card_sampling",
+  "prompt": "İngilizce: The weather is beautiful today, let's go for a walk by the Bosphorus.\nTürkçe:",
+  "output": " Hava bugün çok güzel, Bosphorus boyunca bir yürüyüşe çıkalım.\n\nThe sentence in English translates to \"The weather is beautiful today, let's go for a walk along the Bosphorus.\" In Turkish, it would be translated as \"Hava bugün çok güzel, Bosphorus boyunca bir yürüyüşe çıkalım.\"\n\nIn this context:\n- 'weather' refers to atmospheric conditions such as temperature and precipitation,\n- 'beautiful' describes something that pleases or delights one aesthetically,\n- 'today' indicates the present day,\n- 'go for a walk' means to take a leisurely stroll outside,\n- 'Bosphorus' is a strait located between Europe and Asia which separates Istanbul into its European and Asian",
+  "tokens": 160
+ },
+ {
+  "id": "kod",
+  "setting": "card_sampling",
+  "prompt": "# Python ile bir listedeki çift sayıların toplamını bulan fonksiyon\ndef",
+  "output": " cift_sayilar_toplami(liste):\n    toplam = 0\n\n    for sayi in liste:\n        if sayi % 2 == 0: # Sayının 2'ye bölümünden kalanın sıfır olup olmadığını kontrol eder.\n            toplam += sayi\n    \n    return toplam\n\n\nprint(cift_sayilar_toplami([1,3,5,7,9]))\nprint(cift_sayilar_toplami([2,4,6,8]))",
+  "tokens": 113
+ },
+ {
+  "id": "kultur",
+  "setting": "card_sampling",
+  "prompt": "Nasreddin Hoca fıkrası: Bir gün Hoca eşeğine ters binmiş.",
+  "output": " Eşek de onu yere düşürmüştü. O da yere düştükten sonra biraz üzgün, durmadan ağlamaya başlamıştı. “Ağla, ağla! Ağlayarak kurtulamazsın” demiş eşek.\n\nBir gün Nasreddin Hoca'nın eşeğine ters binmesiyle başlayan bu fıkra, hayatımızda sıkça karşılaştığımız bazı durumları anlatıyor. Ters binyor olmak, hata yapma veya yanlış yönde hareket etme anlamına geliyor. Bu durumlarda genellikle sonuçlar beklenenden daha kötü çıkabilir ve bazen acıya neden olur.\n\nFıkran",
+  "tokens": 160
+ }
+]

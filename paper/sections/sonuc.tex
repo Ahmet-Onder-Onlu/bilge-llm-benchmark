@@ -1,0 +1,30 @@
+\section{Sonuç}
+\label{sec:sonuc}
+
+Bu çalışmada TÜBİTAK BİLGEM'in açık ağırlıklı Bilge model ailesini, teknik rapor bulunmadığı için doğrudan
+model dosyalarından belgeledik. Ardından aynı donanım ve aynı protokolle eş ölçekli Qwen ve Gemma modelleriyle
+ve bunların Türkçe türevleriyle karşılaştırdık. Başlıca bulgular:
+
+\begin{enumerate}
+  \item \textbf{Mimari:} Bilge-9B-base, Qwen3-8B'nin iskeletini (36 katman, $d=4096$, GQA 32/8, QK-norm) kullanır.
+  Küçük sözlükle (144k) kazanılan parametreyi daha geniş bir FFN'e (14\,336) aktarır; toplam 9.03B parametre
+  içerir ve token başına KV önbelleği Qwen3-8B ile aynıdır (144 KiB). Ağırlık karşılaştırmasında, sınanan üç Qwen3/Llama tabanlı kontrol noktasıyla (ikisi DeepSeek türevi) ilişki bulunmamıştır; bu, sıfırdan eğitim beyanıyla tutarlıdır.
+  \item \textbf{Tokenizer:} Bilge, Türkçeyi kelime başına 1.40 tokenla kodlar. Bu, eşlerinden \%35--45,
+  GPT-4 tokenizer'ından \%53 daha verimlidir ve Türkçeyi İngilizceden daha ucuza kodlayan tek tokenizer'dır.
+  \item \textbf{Doğruluk:} BİLGEM'in ARC ve PIQA değerleri yeniden üretilmiştir. Bilge Türkçe sağduyu görevlerinde
+  (HellaSwag, PIQA, XCOPA) güçlüdür, ancak bilgi yoğun ve okuma-anlama görevlerinde (TurkishMMLU, Belebele)
+  eşlerinin belirgin biçimde gerisindedir. Matematikte orta (GSM8K-TR 57.6), çok adımlı akıl yürütmede
+  (BBH-TR 34.6) en zayıf modeldir. Türkçe BPC'de (0.920) ise tüm eşlerinden iyidir: Bilge Türkçe dilini iyi
+  modeller, eksiği bilgi ve muhakemededir. 13 görevlik ortalamada en iyi model Gemma-2 üzerine Türkçe uyarlanmış
+  Turkish-Gemma-9B'dir (65.8; Bilge 55.8).
+  \item \textbf{Hız ve maliyet:} Token cinsinden Bilge, aynı iskeletli Qwen3-8B ile başa baştır (3\,701 ve
+  3\,820 tok/s). Tokenizer verimliliği sayesinde ise Türkçe kelime hızında açık farkla en hızlı modeldir:
+  2\,550 kelime/s, Qwen3-8B ve Mergen'in 1.7, Gemma-2 modellerinin 2.5 katı; 1M Türkçe kelime \$0.22.
+  \item \textbf{Çeviri:} Bilge-gemma3-27b-translate atası Gemma-3-27B'yi aynı maliyetle tüm ölçütlerde geçer.
+  En büyük kazanç varlık adı doğruluğundadır (+9.9 puan).
+\end{enumerate}
+
+Genel olarak Bilge, Türkçe için \emph{verimli} ve dilde akıcı bir temel model sunmaktadır; ancak bilgi ve
+muhakeme yeteneğinde, güçlü çok dilli tabanlar üzerine kurulan Türkçe uyarlamaların gerisindedir. Ailenin daha
+büyük üyelerinin ve talimat ayarlı sürümlerinin açılması, sıfırdan eğitilmiş verimli tokenizer'ın bilgi
+açığını kapatıp kapatamayacağını gösterecektir.

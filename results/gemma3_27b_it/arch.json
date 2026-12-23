@@ -1,0 +1,284 @@
+{
+ "google/gemma-3-27b-it": {
+  "config": {
+   "architectures": [
+    "Gemma3ForConditionalGeneration"
+   ],
+   "model_type": "gemma3_text",
+   "hidden_size": 5376,
+   "intermediate_size": 21504,
+   "num_hidden_layers": 62,
+   "num_attention_heads": 32,
+   "num_key_value_heads": 16,
+   "head_dim": 128,
+   "rope_scaling": {
+    "factor": 8.0,
+    "rope_type": "linear"
+   },
+   "sliding_window": 1024,
+   "torch_dtype": "bfloat16",
+   "eos_token_id": [
+    1,
+    106
+   ],
+   "query_pre_attn_scalar": 168,
+   "initializer_range": 0.02,
+   "transformers_version": "4.50.0.dev0"
+  },
+  "raw_config": {
+   "architectures": [
+    "Gemma3ForConditionalGeneration"
+   ],
+   "boi_token_index": 255999,
+   "eoi_token_index": 256000,
+   "eos_token_id": [
+    1,
+    106
+   ],
+   "image_token_index": 262144,
+   "initializer_range": 0.02,
+   "mm_tokens_per_image": 256,
+   "model_type": "gemma3",
+   "text_config": {
+    "head_dim": 128,
+    "hidden_size": 5376,
+    "intermediate_size": 21504,
+    "model_type": "gemma3_text",
+    "num_attention_heads": 32,
+    "num_hidden_layers": 62,
+    "num_key_value_heads": 16,
+    "query_pre_attn_scalar": 168,
+    "rope_scaling": {
+     "factor": 8.0,
+     "rope_type": "linear"
+    },
+    "sliding_window": 1024
+   },
+   "torch_dtype": "bfloat16",
+   "transformers_version": "4.50.0.dev0",
+   "vision_config": {
+    "hidden_size": 1152,
+    "image_size": 896,
+    "intermediate_size": 4304,
+    "model_type": "siglip_vision_model",
+    "num_attention_heads": 16,
+    "num_hidden_layers": 27,
+    "patch_size": 14,
+    "vision_use_head": false
+   }
+  },
+  "total_params": 27432406640,
+  "by_category": {
+   "embedding": 1409630208,
+   "norm": 1338624,
+   "mlp": 21502623744,
+   "attention": 4095753728,
+   "vision": 423060336
+  },
+  "dtype_params": {
+   "BF16": 27432406640
+  },
+  "params_per_layer": {
+   "0": 428138064,
+   "1": 428138064,
+   "2": 428138064,
+   "3": 428138064,
+   "4": 428138064,
+   "5": 428138064,
+   "6": 428138064,
+   "7": 428138064,
+   "8": 428138064,
+   "9": 428138064,
+   "10": 428138064,
+   "11": 428138064,
+   "12": 428138064,
+   "13": 428138064,
+   "14": 428138064,
+   "15": 428138064,
+   "16": 428138064,
+   "17": 428138064,
+   "18": 428138064,
+   "19": 428138064,
+   "20": 428138064,
+   "21": 428138064,
+   "22": 428138064,
+   "23": 428138064,
+   "24": 428138064,
+   "25": 428138064,
+   "26": 428138064,
+   "27": 412898560,
+   "28": 412898560,
+   "29": 412898560,
+   "30": 412898560,
+   "31": 412898560,
+   "32": 412898560,
+   "33": 412898560,
+   "34": 412898560,
+   "35": 412898560,
+   "36": 412898560,
+   "37": 412898560,
+   "38": 412898560,
+   "39": 412898560,
+   "40": 412898560,
+   "41": 412898560,
+   "42": 412898560,
+   "43": 412898560,
+   "44": 412898560,
+   "45": 412898560,
+   "46": 412898560,
+   "47": 412898560,
+   "48": 412898560,
+   "49": 412898560,
+   "50": 412898560,
+   "51": 412898560,
+   "52": 412898560,
+   "53": 412898560,
+   "54": 412898560,
+   "55": 412898560,
+   "56": 412898560,
+   "57": 412898560,
+   "58": 412898560,
+   "59": 412898560,
+   "60": 412898560,
+   "61": 412898560
+  },
+  "layer0_and_global_shapes": {
+   "language_model.model.embed_tokens.weight": [
+    262208,
+    5376
+   ],
+   "language_model.model.layers.0.input_layernorm.weight": [
+    5376
+   ],
+   "language_model.model.layers.0.mlp.down_proj.weight": [
+    5376,
+    21504
+   ],
+   "language_model.model.layers.0.mlp.gate_proj.weight": [
+    21504,
+    5376
+   ],
+   "language_model.model.layers.0.mlp.up_proj.weight": [
+    21504,
+    5376
+   ],
+   "language_model.model.layers.0.post_attention_layernorm.weight": [
+    5376
+   ],
+   "language_model.model.layers.0.post_feedforward_layernorm.weight": [
+    5376
+   ],
+   "language_model.model.layers.0.pre_feedforward_layernorm.weight": [
+    5376
+   ],
+   "language_model.model.layers.0.self_attn.k_norm.weight": [
+    128
+   ],
+   "language_model.model.layers.0.self_attn.k_proj.weight": [
+    2048,
+    5376
+   ],
+   "language_model.model.layers.0.self_attn.o_proj.weight": [
+    5376,
+    4096
+   ],
+   "language_model.model.layers.0.self_attn.q_norm.weight": [
+    128
+   ],
+   "language_model.model.layers.0.self_attn.q_proj.weight": [
+    4096,
+    5376
+   ],
+   "language_model.model.layers.0.self_attn.v_proj.weight": [
+    2048,
+    5376
+   ],
+   "multi_modal_projector.mm_input_projection_weight": [
+    1152,
+    5376
+   ],
+   "multi_modal_projector.mm_soft_emb_norm.weight": [
+    1152
+   ],
+   "vision_tower.vision_model.embeddings.patch_embedding.bias": [
+    1152
+   ],
+   "vision_tower.vision_model.embeddings.patch_embedding.weight": [
+    1152,
+    3,
+    14,
+    14
+   ],
+   "vision_tower.vision_model.embeddings.position_embedding.weight": [
+    4096,
+    1152
+   ],
+   "vision_tower.vision_model.encoder.layers.0.layer_norm1.bias": [
+    1152
+   ],
+   "vision_tower.vision_model.encoder.layers.0.layer_norm1.weight": [
+    1152
+   ],
+   "vision_tower.vision_model.encoder.layers.0.layer_norm2.bias": [
+    1152
+   ],
+   "vision_tower.vision_model.encoder.layers.0.layer_norm2.weight": [
+    1152
+   ],
+   "vision_tower.vision_model.encoder.layers.0.mlp.fc1.bias": [
+    4304
+   ],
+   "vision_tower.vision_model.encoder.layers.0.mlp.fc1.weight": [
+    4304,
+    1152
+   ],
+   "vision_tower.vision_model.encoder.layers.0.mlp.fc2.bias": [
+    1152
+   ],
+   "vision_tower.vision_model.encoder.layers.0.mlp.fc2.weight": [
+    1152,
+    4304
+   ],
+   "vision_tower.vision_model.encoder.layers.0.self_attn.k_proj.bias": [
+    1152
+   ],
+   "vision_tower.vision_model.encoder.layers.0.self_attn.k_proj.weight": [
+    1152,
+    1152
+   ],
+   "vision_tower.vision_model.encoder.layers.0.self_attn.out_proj.bias": [
+    1152
+   ],
+   "vision_tower.vision_model.encoder.layers.0.self_attn.out_proj.weight": [
+    1152,
+    1152
+   ],
+   "vision_tower.vision_model.encoder.layers.0.self_attn.q_proj.bias": [
+    1152
+   ],
+   "vision_tower.vision_model.encoder.layers.0.self_attn.q_proj.weight": [
+    1152,
+    1152
+   ],
+   "vision_tower.vision_model.encoder.layers.0.self_attn.v_proj.bias": [
+    1152
+   ],
+   "vision_tower.vision_model.encoder.layers.0.self_attn.v_proj.weight": [
+    1152,
+    1152
+   ],
+   "vision_tower.vision_model.post_layernorm.bias": [
+    1152
+   ],
+   "vision_tower.vision_model.post_layernorm.weight": [
+    1152
+   ],
+   "language_model.model.norm.weight": [
+    5376
+   ]
+  },
+  "kv_bytes_per_token_bf16_full_layers": 507904,
+  "kv_note": "all layers full attention",
+  "non_embedding_params": 25599716096
+ }
+}

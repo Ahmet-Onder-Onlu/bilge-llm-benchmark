@@ -1,0 +1,212 @@
+[
+ {
+  "id": "baskent",
+  "setting": "greedy",
+  "prompt": "Türkiye'nin başkenti",
+  "output": " Ankara'da bulunan ve 1924 yılında kurulan Ankara Üniversitesi, Türkiye'nin en köklü ve saygın üniversitelerinden biridir. Üniversite, 17 fakülte, 10 enstitü, 3 yüksekokul, 1 konservatuvar ve 1 meslek yüksekokulu ile geniş bir akademik yelpaze sunmaktadır.\n\nAnkara Üniversitesi, eğitim kalitesi, araştırma faaliyetleri ve uluslararası iş birlikleri ile öne çıkmaktadır. Üniversite, Türkiye'nin bilimsel ve teknolojik gelişimine önemli katkılar sağlamaktadır. Ayrıca, öğrencilere geniş bir sosyal ve kültürel ortam sunmaktadır.\n\nAnkara Üniversitesi'nin kampüsü, şehrin merkezinde yer almaktadır ve ulaş",
+  "tokens": 160
+ },
+ {
+  "id": "ataturk",
+  "setting": "greedy",
+  "prompt": "Mustafa Kemal Atatürk, 1881 yılında Selanik'te doğdu. Askeri eğitimini",
+  "output": " tamamladıktan sonra Osmanlı ordusunda çeşitli görevlerde bulundu. I. Dünya Savaşı sırasında gösterdiği başarılar nedeniyle \"Mustafa Kemal\" ünvanını aldı.\n\n1919 yılında Samsun'a çıkarak Kurtuluş Savaşı'nı başlattı. Türk ordusunu örgütleyerek Yunan işgal güçlerini ve diğer düşman kuvvetlerini ülkeden çıkardı. 1923 yılında Türkiye Cumhuriyeti'ni kurdu ve ilk cumhurbaşkanı oldu.\n\nAtatürk, modern Türkiye'nin kurucusu ve lideridir. Laiklik, cumhuriyetçilik, milliyetçilik ve halkçılık ilkelerini benimseyerek ülkeyi çağdaş bir devlet haline getirdi. Eğitim, kadın hak",
+  "tokens": 160
+ },
+ {
+  "id": "atasozu1",
+  "setting": "greedy",
+  "prompt": "Atasözü: Damlaya damlaya",
+  "output": " göl olur.\n\nAnlamı: Küçük ve önemsiz görünen çabalar, zamanla büyük sonuçlar doğurur.\n\nÖrnek Cümle: \"Damlaya damlaya göl olur\" derler ya, işte sen de her gün biraz çalışarak büyük başarılar elde edebilirsin.\n\n**Açıklama:** Bu atasözü, sabır ve azmin önemini vurgular. Küçük adımların bile zamanla büyük bir etki yaratabileceğini anlatır. Tıpkı damlaların birleşerek bir göl oluşturması gibi, küçük çabaların birleşmesiyle büyük hedeflere ulaşmak mümkündür.",
+  "tokens": 141
+ },
+ {
+  "id": "atasozu2",
+  "setting": "greedy",
+  "prompt": "Atasözü: Ayağını yorganına göre",
+  "output": " uzat.\n\n**Anlamı:**\n\nBir kişinin imkanlarına, gücüne ve durumuna göre hareket etmesi gerektiğini ifade eder. Harcamalarını, hedeflerini ve beklentilerini kendi olanaklarıyla sınırlaması gerektiğini vurgular.\n\n**Örnek Kullanım:**\n\n* \"Ayağını yorganına göre uzat, borçlanarak lüks bir hayat yaşayamazsın.\"\n* \"Yeni bir iş kurmadan önce ayağını yorganına göre uzat, tüm birikimini riske atma.\"\n* \"Bu proje için yeterli kaynağımız yok, ayağını yorganına göre uzatıp daha küçük bir ölçekte başlamalıyız.\"\n\n**Benzer Atasözleri:**\n\n*",
+  "tokens": 160
+ },
+ {
+  "id": "deyim",
+  "setting": "greedy",
+  "prompt": "\"Etekleri zil çalmak\" deyimi, Türkçede",
+  "output": " bir kişinin dikkat çekmek, ilgi odağı olmak veya gösteriş yapmak için abartılı ve gereksiz hareketler yapması anlamında kullanılır. Bu deyim, genellikle olumsuz bir anlam taşır ve kişinin davranışlarının yapay, yapmacık veya gereksiz olduğu vurgulanır.\n\n**Örnek Kullanım:**\n\n* \"Partide sürekli etekleri zil çalarak dans eden o kız, herkesin dikkatini çekmeyi başardı.\"\n* \"Toplantıda sürekli etekleri zil çalarak konuşan adam, meseleyi ciddiye almayan biri izlenimi yarattı.\"\n\n**Kökeni:**\n\nBu deyimin kökeni, geçmişte kadınların eteklerinin uzun ve geniş olması nedeniyle hareket ederken eteklerin s",
+  "tokens": 160
+ },
+ {
+  "id": "morfoloji",
+  "setting": "greedy",
+  "prompt": "\"Gelemeyeceklermiş\" kelimesini eklerine ayırırsak:",
+  "output": "\n\n**Gelemeyeceklermiş**\n\n* **Gele** (fiil kökü)\n* **-me** (fiil eki, olumsuzluk)\n* **-ye** (fiil eki, gelecek zaman)\n* **-cek** (fiil eki, gelecek zaman)\n* **-ler** (kişi eki, 1. çoğul)\n* **-miş** (fiil eki, geçmiş zaman)\n\n**Açıklama:**\n\n* **Gele** : Fiilin köküdür.\n* **-me** : Olumsuzluk eki.\n* **-ye** : Gelecek zaman eki.\n* **-cek** : Gelecek zaman eki.\n* **-ler** : 1",
+  "tokens": 160
+ },
+ {
+  "id": "matematik",
+  "setting": "greedy",
+  "prompt": "Soru: Bir manav 3 kilogram elmayı 45 liraya satıyor. 7 kilogram elma kaç liradır?\nCevap:",
+  "output": " \n1. **Elmanın kilogram fiyatını bulalım:**\n   45 lira / 3 kilogram = 15 lira/kilogram\n\n2. **7 kilogram elmanın fiyatını hesaplayalım:**\n   15 lira/kilogram * 7 kilogram = 105 lira\n\n**Cevap:** 7 kilogram elma **105 liradır**.",
+  "tokens": 80
+ },
+ {
+  "id": "tarif",
+  "setting": "greedy",
+  "prompt": "Menemen tarifi:\nMalzemeler:",
+  "output": "\n- 2 adet orta boy domates\n- 1 adet yeşil biber\n- 1 adet soğan\n- 4 adet yumurta\n- 1 yemek kaşığı tereyağı\n- 1 çay kaşığı tuz\n- 1/2 çay kaşığı karabiber\n- 1/4 çay kaşığı pul biber (isteğe bağlı)\n- 1/2 demet maydanoz (ince kıyılmış)\n\nYapılışı:\n1. Domatesleri küp küp doğrayın. Yeşil biberi ve soğanı ince ince doğrayın.\n2. Tereyağını bir tavada eritin. Soğanı ve yeşil biberi ekleyip pembeleşene kadar kav",
+  "tokens": 160
+ },
+ {
+  "id": "haber",
+  "setting": "greedy",
+  "prompt": "Meteoroloji Genel Müdürlüğü'nün yaptığı açıklamaya göre, yarın Karadeniz bölgesinde",
+  "output": " sağanak ve gök gürültülü sağanak yağış bekleniyor.\n\n**İşte detaylar:**\n\n- **Karadeniz Bölgesi:** Yarın (11 Ekim Çarşamba) bölgenin genelinde sağanak ve gök gürültülü sağanak yağışlar görülecek. Yağışların, Doğu Karadeniz'de yerel olarak kuvvetli olması bekleniyor.\n\n- **Diğer Bölgeler:** Marmara, Ege, Akdeniz ve İç Anadolu'da parçalı bulutlu hava hakim olacak. Doğu Anadolu'da ise az bulutlu ve açık hava tahmin ediliyor.\n\n- **Hava Sıcaklığı:** İç ve Doğu Anadolu'da mevsim normallerinin",
+  "tokens": 160
+ },
+ {
+  "id": "hukuk",
+  "setting": "greedy",
+  "prompt": "Türk Medeni Kanunu'na göre, ergin olmak için",
+  "output": " 18 yaşını doldurmak gerekir. Ancak, bazı durumlarda mahkeme kararıyla 16 yaşından itibaren erginlik kazanılabilir. Bu durumlar şunlardır:\n\n1. **Evlenme:** 16 yaşını dolduranlar, mahkeme kararıyla evlenebilirler. Evlenme, erginlik kazanmanın bir yolu olarak kabul edilir.\n\n2. **Askerlik:** 16 yaşını dolduranlar, mahkeme kararıyla askerlik hizmetine çağrılabilirler. Askerlik hizmeti, erginlik kazanmanın bir yolu olarak kabul edilir.\n\n3. **İş Sözleşmesi:** 16 yaşını dolduranlar, mahkeme kararıyla iş sözleşmesi",
+  "tokens": 160
+ },
+ {
+  "id": "cografya",
+  "setting": "greedy",
+  "prompt": "Türkiye'nin en yüksek dağı olan Ağrı Dağı,",
+  "output": " 5.137 metre yüksekliğiyle hem yerli hem de yabancı dağcıların ilgisini çekiyor. Ancak bu zirveye ulaşmak kolay değil. Ağrı Dağı tırmanışı, yüksek irtifa, zorlu hava koşulları ve teknik beceri gerektiren bir macera.\n\nAğrı Dağı tırmanışı için hazırlık süreci oldukça önemlidir. Tırmanış öncesinde fiziksel ve zihinsel olarak hazırlanmak, gerekli ekipmanları temin etmek ve tecrübeli rehberlerle çalışmak hayati önem taşır.\n\n**Fiziksel Hazırlık:**\n\nAğrı Dağı tırmanışı, yüksek irtifa ve uzun mesafe gerektirir. Bu nedenle",
+  "tokens": 160
+ },
+ {
+  "id": "edebiyat",
+  "setting": "greedy",
+  "prompt": "Orhan Pamuk'un Nobel Edebiyat Ödülü'nü kazandığı yıl ve en bilinen romanları:",
+  "output": "\n\nOrhan Pamuk Nobel Edebiyat Ödülü'nü **2006** yılında kazandı. \n\nEn bilinen romanları arasında şunlar yer alır:\n\n* **Kara Kitap (1990)**\n* **Beyaz Kale (1985)**\n* **Benim Adım Kırmızı (1998)**\n* **Masumiyet Müzesi (2008)**\n* **Kar (2002)**\n* **Yeni Hayat (2016)**\n\nBu romanlar, Pamuk'un İstanbul'un kültürel ve sosyal dokusunu, tarihle modernite arasındaki çatışmaları, kimlik arayışlarını ve bireyin toplumsal baskılarla mücadelesini",
+  "tokens": 160
+ },
+ {
+  "id": "ceviri",
+  "setting": "greedy",
+  "prompt": "İngilizce: The weather is beautiful today, let's go for a walk by the Bosphorus.\nTürkçe:",
+  "output": " Hava bugün çok güzel, Boğaz'da bir yürüyüşe çıkalım.\n\n**Açıklama:**\n\n- **The weather is beautiful today:** \"Hava bugün çok güzel\" anlamına gelir.\n- **let's go for a walk:** \"bir yürüyüşe çıkalım\" anlamına gelir.\n- **by the Bosphorus:** \"Boğaz'da\" anlamına gelir.\n\nBu cümle, güzel bir havada Boğaz kıyısında yürüyüşe çıkma önerisini ifade eder.",
+  "tokens": 115
+ },
+ {
+  "id": "kod",
+  "setting": "greedy",
+  "prompt": "# Python ile bir listedeki çift sayıların toplamını bulan fonksiyon\ndef",
+  "output": " çift_sayı_toplamı(liste):\n    toplam = 0\n    for sayı in liste:\n        if sayı % 2 == 0:\n            toplam += sayı\n    return toplam\n\n# Örnek kullanım\nsayılar = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\ntoplam = çift_sayı_toplamı(sayılar)\nprint(f\"Listedeki çift sayıların toplamı: {toplam}\")\n",
+  "tokens": 128
+ },
+ {
+  "id": "kultur",
+  "setting": "greedy",
+  "prompt": "Nasreddin Hoca fıkrası: Bir gün Hoca eşeğine ters binmiş.",
+  "output": " Görenler şaşırdı ve \"Hoca, neden eşeğe ters binmişsin?\" diye sordular. Hoca cevap verdi: \"Bu sefer de aşağıdan bakayım dedim.\"\n\nBu fıkranın anlamı:\n\nNasreddin Hoca, her zaman farklı ve beklenmedik davranışlarıyla bilinen bir karakterdir. Bu fıkrada da, alışılmışın dışında bir hareket yaparak, insanların dikkatini çekiyor ve onlara farklı bir bakış açısı sunuyor. \n\nHoca'nın eşeğe ters binmesi, aslında hayatı farklı açılardan görmenin önemini vurguluyor. Aynı olaylara farklı bakış açılarıyla yaklaşmak, yeni perspektifler kazandırabilir ve hayatı",
+  "tokens": 160
+ },
+ {
+  "id": "baskent",
+  "setting": "card_sampling",
+  "prompt": "Türkiye'nin başkenti",
+  "output": " Ankara, tarihi zenginlikleriyle bilinen bir şehir. Bu tarihi dokuyu yansıtan pek çok müze ve anıt bulunuyor. Şehirde gezilecek en önemli yerlerden biri **Anıtkabir**. Mustafa Kemal Atatürk'ün anıt mezarının bulunduğu bu görkemli yapı, Türk tarihine ve ulusal kimliğe derin bir anlam taşıyor. Anıtkabir'in mimarisi ve bahçeleri ziyaretçilere unutulmaz bir deneyim sunuyor.\n\nAnkara'da tarihe yolculuk yapmak isteyenler için **Ankara Kalesi** mutlaka görülmesi gereken bir diğer nokta. Kale, Hitit dönemine kadar uzanan köklü bir geçmişe sahip. Kalenin içinde bulunan dar",
+  "tokens": 160
+ },
+ {
+  "id": "ataturk",
+  "setting": "card_sampling",
+  "prompt": "Mustafa Kemal Atatürk, 1881 yılında Selanik'te doğdu. Askeri eğitimini",
+  "output": " tamamladıktan sonra Osmanlı ordusunda çeşitli görevlerde bulundu. I. Dünya Savaşı sırasında üstün stratejik zekası ve askeri yetenekleri ile dikkat çekti. Savaşın ardından Anadolu topraklarının işgali üzerine Kurtuluş Savaşı'nı başlattı ve Türk milletinin bağımsızlığını kazandırdı.\n\n29 Ekim 1923 tarihinde Türkiye Cumhuriyeti'nin kuruluşunu ilan etti. Modernleşme ve laiklik ilkeleri çerçevesinde köklü reformlar gerçekleştirdi. Eğitim, hukuk, kadın hakları ve toplumsal yaşam alanlarında yenilikler yaptı. Amacı, Türk milletini çağdaş bir ulus haline getirmekti.\n\nAtatürk, 10",
+  "tokens": 160
+ },
+ {
+  "id": "atasozu1",
+  "setting": "card_sampling",
+  "prompt": "Atasözü: Damlaya damlaya",
+  "output": " göl olur.\n\nAnlamı: Küçük ve önemsiz görünen çabaların, zamanla büyük sonuçlar doğurabileceğini ifade eder. \n\nÖrnek Kullanım: \"Her gün az da olsa kitap okuyarak ilerlersen, bir süre sonra çok şey öğrenmiş olursun. Unutma ki damlaya damlaya göl olur.\"",
+  "tokens": 79
+ },
+ {
+  "id": "atasozu2",
+  "setting": "card_sampling",
+  "prompt": "Atasözü: Ayağını yorganına göre",
+  "output": " uzat.\n\n**Anlamı:** İhtiyacın kadarını iste ve harca; gücünün yetmeyeceği şeylere kalkışma. \n\n**Kökeni:** Bu atasözü, insanların maddi imkânlarını aşan isteklerde bulunmamaları gerektiğini vurgulamak için kullanılır. \"Yorgan\" metaforu ile kişinin sahip olduğu kaynaklar (mal, mülk, zaman vb.) ifade edilir. Ayak ise kişinin ihtiyaçlarını temsil eder. Atasözü, ayakların yorganın dışına taşmaması gerektiğine işaret ederek, ihtiyatlı ve gerçekçi olmayı öğütler.\n\n**Örnek Kullanım:**\n* \"Yeni bir araba almak istiyorsun ama şu anki maaşın",
+  "tokens": 160
+ },
+ {
+  "id": "deyim",
+  "setting": "card_sampling",
+  "prompt": "\"Etekleri zil çalmak\" deyimi, Türkçede",
+  "output": " bir kişinin dikkat çekmek ya da gösteriş yapmak amacıyla abartılı hareketler yapması anlamına gelir. Deyim, genellikle olumsuz bir çağrışım taşır ve kişiyi bencilce veya gereksiz yere teatral davranan biri olarak nitelendirir.\n\n**Örnek Kullanım:**\n- \"Partide hep etekleri zil çalarak dans eden o kız yine gelmiş.\" (Bu cümlede, kişi başkalarının dikkatini çekmek için abartılı hareketlerle dans ediyor.)\n- \"İş görüşmesinde sürekli etekleri zil çalıp kendini övüyordu.\" (Burada kişi, yeteneklerini abartılı şekilde sergileyerek mülakatı ele geçirmeyi amaçlıyor.)\n\nDeyimin kö",
+  "tokens": 160
+ },
+ {
+  "id": "morfoloji",
+  "setting": "card_sampling",
+  "prompt": "\"Gelemeyeceklermiş\" kelimesini eklerine ayırırsak:",
+  "output": "\n\n- **Ge** (Fiil kökü)\n- **le** (Edat eki, \"ile\")\n- **me** (Olumsuzluk eki)\n- **ye** (Zarf eki, \"-e/-ye\")\n- **cek** (Şimdiki zaman eki)\n- **ler** (Çoğul eki)\n- **miş** (Geçmiş zaman eki)\n\n\nBu kelimelerin birleşimiyle \"gelemeyeceklermiş\" fiil cümlesi oluşur.",
+  "tokens": 111
+ },
+ {
+  "id": "matematik",
+  "setting": "card_sampling",
+  "prompt": "Soru: Bir manav 3 kilogram elmayı 45 liraya satıyor. 7 kilogram elma kaç liradır?\nCevap:",
+  "output": "\n\n1. **Elmanın kilogram fiyatını bulalım:**  \n   3 kg elma = 45 lira  \n   1 kg elma = 45 / 3 = 15 lira\n\n2. **7 kilogram elmanın toplam fiyatını hesaplayalım:**  \n   7 kg elma x 15 lira/kg = 105 lira\n\n**Sonuç:** 7 kilogram elma **105 lira**dır.",
+  "tokens": 98
+ },
+ {
+  "id": "tarif",
+  "setting": "card_sampling",
+  "prompt": "Menemen tarifi:\nMalzemeler:",
+  "output": "\n\n* 4 adet yumurta\n* 1 orta boy soğan (ince doğranmış)\n* 2-3 domates (küp küp doğranmış)\n* 1/2 çay bardağı zeytinyağı\n* Tuz, karabiber ve pul biber (isteğe göre)\n* Maydanoz (süslemek için)\n\nYapılışı:\n\n1. Zeytinyağını geniş bir tavada kızdırın. Doğranmış soğanları ekleyip pembeleşene kadar kavurun.\n2. Küp doğranmış domatesleri tavaya ekleyin ve yumuşayana kadar pişirin.\n3. Domatesler yumuşadığında tuz, karabiber ve pul biberi ekley",
+  "tokens": 160
+ },
+ {
+  "id": "haber",
+  "setting": "card_sampling",
+  "prompt": "Meteoroloji Genel Müdürlüğü'nün yaptığı açıklamaya göre, yarın Karadeniz bölgesinde",
+  "output": " yağış bekleniyor. Yağışlar özellikle Doğu Karadeniz kıyıları ve iç kesimlerde yoğun olarak görülecek. Rize ve Artvin çevrelerinde kuvvetli sağanak ve gök gürültülü sağanak yağışların etkili olması tahmin ediliyor. \n\n**Diğer Bölgelerde Hava Durumu:**\n- **Marmara Bölgesi:** Parçalı bulutlu ve az bulutlu hava hakim olacak.\n- **Ege Bölgesi:** Az bulutlu ve açık havanın devam etmesi bekleniyor.\n- **Akdeniz Bölgesi:** Batısında parçalı bulutlu, doğusunda yerel sağanak yağışlar olabilir.\n- **İç Anadolu Bölgesi:** Par",
+  "tokens": 160
+ },
+ {
+  "id": "hukuk",
+  "setting": "card_sampling",
+  "prompt": "Türk Medeni Kanunu'na göre, ergin olmak için",
+  "output": " 18 yaşını tamamlamak gerekir. Ancak bazı durumlarda mahkeme kararıyla 17 yaşında da evlenmek mümkün olabilir. Bu durumlar şunlardır:\n\n* **Hamilelik:** Bir kız çocuğu hamile ise ve evlenmek istiyorsa, mahkemeden izin alarak 17 yaşında evlenebilir.\n* **Erkek çocuğun askerlik hizmetini yapması:** Eğer erkek çocuk askerlik görevini yapmak üzereyse ve evlenmek istiyorsa, mahkemeden izin alarak 17 yaşında evlenebilir.\n* **Özel nedenler:** Mahkeme, özel nedenler (örneğin, ciddi bir hastalık) varsa 17 yaşında evlenmeye izin verebilir.\n\nBu durumlarda",
+  "tokens": 160
+ },
+ {
+  "id": "cografya",
+  "setting": "card_sampling",
+  "prompt": "Türkiye'nin en yüksek dağı olan Ağrı Dağı,",
+  "output": " mitolojideki yerini koruyor. Ancak bu dağın zirvesine tırmanmak isteyenler için bazı önemli noktalar var.\n\n**1. Yükseklik ve Fiziksel Hazırlık:**\nAğrı Dağı 5.137 metre yüksekliğindedir. Bu nedenle tırmanışa çıkmadan önce fiziksel olarak iyi hazırlanmanız gerekir. En az 6 ay boyunca düzenli yürüyüş, koşu ve kardiyo egzersizleri yapmalısınız. Ayrıca bacak kaslarınızı güçlendirmek için ağırlık antrenmanı da faydalı olacaktır.\n\n**2. Aklimatizasyon:**\nYüksek rakım nedeniyle vücudunuzun oksijene alışması için aklimatiz",
+  "tokens": 160
+ },
+ {
+  "id": "edebiyat",
+  "setting": "card_sampling",
+  "prompt": "Orhan Pamuk'un Nobel Edebiyat Ödülü'nü kazandığı yıl ve en bilinen romanları:",
+  "output": "\n\n**Nobel Edebiyat Ödülü:** 2006 yılında Orhan Pamuk, \"sınırlar ve önyargılar arasındaki ilişkileri inceleyen eserleri sayesinde\" Nobel Edebiyat Ödülü'ne layık görüldü.\n\n**En Bilinen Romanları:**\n- **Kara Kitap (1985):** Pamuk'un ilk önemli romanı, İstanbul'da geçen bir aşk hikayesini anlatır.\n- **Beyaz Kale (1985):** Bir ressamın Anadolu'daki yolculuğunu konu alan bu roman, modern Türkiye'nin toplumsal ve siyasi dinamiklerini ele alır.\n- **Benim Adım Kırmızı (1998):** Tarih",
+  "tokens": 160
+ },
+ {
+  "id": "ceviri",
+  "setting": "card_sampling",
+  "prompt": "İngilizce: The weather is beautiful today, let's go for a walk by the Bosphorus.\nTürkçe:",
+  "output": " Hava bugün çok güzel, Boğaz'da bir yürüyüşe çıkalım.\n\n**Açıklama:** \n\n* **\"The weather is beautiful today\"**: \"Hava bugün çok güzel\" anlamına gelir. İngilizcede hava durumunu anlatırken \"the weather\" kullanılır.\n* **\"let's go for a walk by the Bosphorus\"**: \"Boğaz'da bir yürüyüşe çıkalım\" demektir. \"Let's go\" (Hadi gidelim) teklif yapar ve \"by the Bosphorus\" konumu belirtir.\n* **Bosphorus**: İstanbul Boğazı'nın İngilizce adıdır.",
+  "tokens": 143
+ },
+ {
+  "id": "kod",
+  "setting": "card_sampling",
+  "prompt": "# Python ile bir listedeki çift sayıların toplamını bulan fonksiyon\ndef",
+  "output": " cift_sayilarin_toplami(liste):\n    toplam = 0\n    for sayi in liste:\n        if sayi % 2 == 0:\n            toplam += sayi\n    return toplam\n\n# Örnek kullanım\nsayilar = [1, 2, 3, 4, 5, 6, 7, 8, 9]\nsonuc = cift_sayilarin_toplami(sayilar)\nprint(\"Listedeki çift sayıların toplamı:\", sonuc)  # Çıktı: Listedeki çift sayıların toplamı: 20\n",
+  "tokens": 142
+ },
+ {
+  "id": "kultur",
+  "setting": "card_sampling",
+  "prompt": "Nasreddin Hoca fıkrası: Bir gün Hoca eşeğine ters binmiş.",
+  "output": " İnsanlar şaşkınlıkla, \"Hoca niye böyle yapıyorsun?\" diye sordular. Hoca cevap verdi: \"Eşek doğru gidecek diye bir kural mı var?\"\n\nBu fıkra, alışılmış kalıpları sorgulamayı ve farklı bakış açıları geliştirmeyi öğütler. Her zaman bilinen yolların en doğrusu olmadığını, bazen değişikliklerin beklenmedik faydalar getirebileceğini vurgular. \n\n**Özetle:** Nasreddin Hoca'nın bu fıkrası bize hayatın tek bir doğruluğu olmadığını, farklı yaklaşımları denemekten korkmamamız gerektiğini hatırlatır.",
+  "tokens": 148
+ }
+]

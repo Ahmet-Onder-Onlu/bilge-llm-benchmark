@@ -1,0 +1,65 @@
+\section{Tartışma}
+\label{sec:tartisma}
+
+\paragraph{Bilge neyi iyi yapıyor?} Bilge-9B'nin en net katkısı tokenizer'dadır. Türkçe metni kelime başına
+1.40 tokenla, yani İngilizce metinden bile daha az tokenla kodlayan tek açık 9B modeldir. Bunun pratik karşılığı
+üç yönlüdür: (i)~aynı bağlam penceresine \%35--45 daha fazla Türkçe metin sığar; (ii)~token başına
+fiyatlandırılan servislerde aynı Türkçe çıktı aynı oranda ucuzlar; (iii)~token başına sabit süren çözümlemede
+kullanıcının gördüğü \emph{kelime} hızı artar. İkinci güçlü yan, Türkçe sağduyu ve dil akışkanlığıdır:
+HellaSwag-TR ve PIQA-TR'de Bilge, kendisinden çok daha fazla veriyle eğitilmiş Qwen ve Gemma temel modellerini
+geçer ve yalnızca Gemma-2 üzerine Türkçe uyarlanmış Turkish-Gemma'nın gerisinde kalır. Tokenizer'dan
+bağımsız BPC ölçümü bunu doğrular: Bilge Türkçe metni tüm eşlerinden daha iyi tahmin eder (0.920 BPC).
+
+\paragraph{Bilge nerede geride?} Bilgi yoğun (TurkishMMLU, MMLU-TR) ve uzun paragrafa dayalı (Belebele)
+görevlerde Bilge, Mergen dışındaki eş ölçekli modellerin 8--20 puan gerisindedir. En büyük açık ise çok adımlı akıl
+yürütmededir: BBH-TR'de dört rakibin 9--16 puan gerisindedir ve zamansal sıralamada şans düzeyini aşamaz. Üretimsel matematikte (GSM8K-TR 57.6) Gemma-2 ile benzer, Qwen3-8B'nin 19 puan gerisindedir. Aynı iskeleti paylaşan Qwen3-8B ile karşılaştırma bunun
+mimariden değil veriden kaynaklandığını gösterir. Qwen3 ailesi on trilyonlarca token ve yoğun sentetik
+sınav/akıl yürütme verisiyle eğitilmiştir; Bilge'nin eğitim bütçesi ise açıklanmamıştır
+(Bölüm~\ref{sec:veri}). TurkishMMLU'da few-shot örneklerle 10 puan kazanması, bilginin bir kısmının modelde
+bulunduğunu ancak çoktan seçmeli sınav formatının ön-eğitimde az temsil edildiğini düşündürür. Bilge'nin
+İngilizce skorlarının Türkçeye çok yakın olması da aynı açıklamayla uyumludur: model İngilizce bilgiyi
+Türkçeye aktaramayan bir model değil, İngilizce bilgisi de sınırlı, Türkçe öncelikli bir modeldir.
+
+\paragraph{Türkçe uyarlama mı, sıfırdan eğitim mi?} Bu çalışmanın en dikkat çekici bulgusu, güçlü bir çok dilli
+taban üzerine Türkçe uyarlama yapan Turkish-Gemma-9B'nin (Gemma-2-9B + Türkçe devam eğitimi) 13 görevlik
+ortalamada tüm modelleri, matematik ve mantıkta da Gemma-2'yi açık farkla geçmesidir. Bilge'nin sıfırdan
+eğitim yolu ise tokenizer verimliliği ve dolayısıyla çıkarım maliyeti açısından, uyarlama yolunun veremeyeceği
+bir avantaj sağlar: Turkish-Gemma, Gemma-2'nin 256k'lık İngilizce ağırlıklı sözlüğünü devraldığı için Türkçede
+kelime başına 2.15 token kullanmaya devam eder. Doğruluk--maliyet dengesi bu nedenle uygulamaya bağlıdır.
+Bilgi ve muhakeme ağırlıklı işlerde Turkish-Gemma ya da Qwen tabanlı modeller daha doğru sonuç verir.
+Yüksek hacimli Türkçe metin üretimi, özetleme ve sohbet gibi sağduyu ve akıcılık ağırlıklı işlerde ise Bilge'nin
+kelime başına maliyet avantajı belirleyici olabilir. Ölçülen avantaj büyüktür: Bilge, Turkish-Gemma'ya göre
+2.4 kat daha fazla Türkçe kelime/s üretir ve 1M kelime başına maliyeti \$0.53'ten \$0.22'ye indirir
+(Bölüm~\ref{sec:hiz}). Başka bir deyişle Turkish-Gemma'nın 10.0 puanlık ortalama doğruluk üstünlüğü, aynı
+GPU bütçesiyle 2.4 kat daha az metin üretme pahasına gelir.
+
+\paragraph{Çeviri modeli.} Bilge-gemma3-27b-translate, aynı mimari ve aynı çıkarım maliyetiyle atasını tüm
+çeviri ölçütlerinde geçer. En büyük kazanç Türkçe varlık adlarının doğru aktarımındadır (M-ETA +9.9 puan).
+Bu, kurumsal ve kamu metinlerinde özel adların doğru çevrilmesinin kritik olduğu kullanım senaryoları için
+anlamlı bir iyileşmedir.
+
+\paragraph{Resmî tabloların okunması.} BİLGEM'in yayımladığı ARC ve PIQA değerleri bağımsız olarak yeniden
+üretilebilmektedir. HellaSwag değerleri ise tüm modellerde sistematik olarak $\approx$10 puan düşüktür. Bu fark
+sıralamayı değiştirmez, ancak BİLGEM'in HellaSwag sayılarının başka kaynaklardaki HellaSwag-TR sonuçlarıyla
+doğrudan karşılaştırılmaması gerekir. Daha önemlisi, BİLGEM'in tablosu yalnızca kendi hazırladığı dört seti
+içerir. Bu dört sette Bilge rakiplerine yakın görünür; ancak bağımsız setlere (özellikle TurkishMMLU ve
+Belebele) bakıldığında tablo değişir. Bu durum, yerli modellerin değerlendirilmesinde bağımsız setlerin ve
+açık protokollerin önemini gösterir.
+
+\subsection{Sınırlılıklar}
+\label{sec:sinirliliklar}
+\begin{itemize}
+  \item \textbf{Kapsam.} Değerlendirme Bilge'nin 9B temel ve 27B çeviri modelleriyle sınırlıdır; embedding
+  modeli ve 27B sınıfındaki diğer çeviri modelleri (TranslateGemma, Qwen3.5-27B) kapsam dışında kalmıştır.
+  Çeviri kalitesi yüzey ölçütleriyle (BLEU, chrF++) ve varlık doğruluğuyla ölçülmüş, öğrenilmiş ölçütler
+  (COMET) kullanılmamıştır.
+  \item \textbf{İstem biçimi.} Talimat ayarlı modeller (Turkish-Gemma, Mergen) base modellerle aynı şablonsuz
+  few-shot istemlerle değerlendirilmiştir. Bu yaklaşım girdiyi eşitler, ancak bazı talimat ayarlı modelleri
+  dezavantajlı duruma düşürebilir (Mergen'in TurkishMMLU 5-shot sonucu buna örnektir).
+  \item \textbf{Çeviri setleri.} Benchmark setlerinin çoğu İngilizceden çevrilmiştir ve çeviri hataları ile
+  kültürel uyumsuzluk içerebilir. TurkishMMLU ve TinyMath bu açıdan daha özgün Türkçe içeriklerdir.
+  \item \textbf{Veri sızıntısı.} Hiçbir modelin eğitim verisi açık değildir. Benchmark setlerinin eğitime
+  karışıp karışmadığı denetlenememiştir.
+  \item \textbf{Donanım.} Hız sonuçları tek A100 80GB PCIe ve vLLM 0.32 içindir; farklı GPU'larda, motorlarda ya da
+  nicemleme ile mutlak değerler değişir, ancak tokenizer kaynaklı kelime başına avantaj donanımdan bağımsızdır.
+\end{itemize}

@@ -1,0 +1,47 @@
+\section{Eğitim verisi ve eğitim süreci}
+\label{sec:veri}
+
+\paragraph{Veri havuzu.} Resmî sayfaya göre ham veri havuzu web içerikleri, kitaplar, gazeteler,
+resmî belgeler ve alan veri setlerinden oluşan ``yaklaşık 1 trilyon Türkçe kelimelik'' bir derlemedir;
+kalite filtreleme, normalizasyon ve tekilleştirme sonrasında ``250 milyar yüksek kaliteli token''
+seçilmiştir \cite{bilgegov}. Bu 250B değeri bir \emph{havuz} büyüklüğüdür; Bilge-9B-base'in kaç token
+gördüğü (epoch sayısı, İngilizce/kod/matematik payları) açıklanmamıştır. Hugging Face kartı yalnızca
+modelin ``Türkçe, İngilizce, Matematik ve Kod verisiyle sıfırdan'' eğitildiğini belirtir \cite{hf_bilge9b}.
+Sürüm öncesi bir blog yazısında geçen ``500B sentetik token'' iddiası resmî kaynaklarda yoktur ve
+doğrulanamamıştır.
+
+\paragraph{Açık veri setleri.} BİLGEM, eğitim sürecine ışık tutan birkaç veri setini Hugging Face'te
+paylaşmıştır: \texttt{BILGE-Wiki-Tr-Plus} (618\,557 kayıt; 20.11.2025 Türkçe Vikipedi dökümünden,
+otomatik etiket ve kalite skoruyla), \texttt{BILGE-Synthetic-Math} (1\,299\,927),
+\texttt{BILGE-Synthetic-Stories} ($\sim$2.87M), \texttt{BILGE-Synthetic-Web} ($\sim$5.58M),
+\texttt{Bilge-Tiny-MathQs} (310), \texttt{TURPAT-Logo-3K} ve değerlendirme setleri
+(ARC-Challenge-TR, GSM8K-TR, HellaSwag-TR, PIQA-TR, EA-MT-Benchmark-1375). Sentetik setlerin varlığı,
+ön-eğitimde sentetik ``ders kitabı'' tarzı verinin (Cosmopedia benzeri) kullanıldığına işaret eder.
+
+\paragraph{Değerlendirme setlerinin üretimi.} ARC-Challenge-TR ve GSM8K-TR kayıtlarındaki üst veriler,
+çevirinin üç büyük model (\texttt{deepseek-v4-pro}, \texttt{gemma31b}, \texttt{qwen3-397b}) ile
+``combined'' yöntemiyle, kayıt başına 9--21 denemeyle yapıldığını gösterir. GSM8K-TR'de hesap notları
+(\texttt{<<...>>}) ve \texttt{\#\#\#\# N} cevap biçimi korunmuştur. PIQA-TR'de bazı satırlarda çevrilmemiş
+İngilizce parçalar ve anlamı değiştiren sözcük seçimleri gözlenmiştir; bu setlerin hepsi
+\emph{makine çevirisi} olduğundan ve Bilge'yi geliştiren ekip tarafından hazırlandığından, bu çalışmada
+bağımsız Türkçe setlerle (Bölüm~\ref{sec:yontem}) dengelenmiştir.
+
+\paragraph{Eğitim aşamaları.} Aile düzeyinde açıklanan aşamalar şunlardır: 1B ve 9B için sıfırdan
+ön-eğitim; 27B modeller için devam ön-eğitimi (CPT) ve ardından son eğitim; aile düzeyinde ``Gözetimli
+İnce Ayar (SFT) ve İnsan Geri Bildirimiyle Pekiştirmeli Öğrenme (RLHF) süreçleri tamamlandı''
+ifadesi. Bilge-9B-base bir \emph{base} modeldir; sohbet şablonu yoktur ve metin tamamlama için
+kullanılır. Embedding modeli 2048 tokenlik dizilerle kontrastif eğitilmiş, görev çeşitliliği yüksek
+Türkçe, İngilizce ve kodla ilgili çiftlerle (uzunluk filtresi, zor-negatif filtresi, tekilleştirme,
+sentetik üretim) eğitilmiştir. Çeviri modeli Türkçe öncelikli iki dilli çeviri verisiyle CPT ve ardından
+ince ayardan geçmiştir; CPT token bütçesi, LoRA/tam ince ayar ayrımı ve eğitim donanımı açıklanmamıştır.
+
+\paragraph{Hesaplama ve donanım.} Hiçbir resmî kaynak GPU tipi, GPU-saat ya da toplam FLOP vermez.
+``Yerlilik'' vurgusu (dijital egemenlik, yerli Ar-Ge) ağırlıkların BİLGEM tarafından eğitilmesini
+ifade eder; mimarinin ve donanımın yerli olduğuna dair bir iddia resmî sayfalarda yer almaz.
+Bölüm~\ref{sec:mimari}'de sunduğumuz parametre ve token istatistikleri, eğitim bütçesine dair
+kaba bir hesaplama tahmini için kullanılabilir (Bölüm~\ref{sec:tartisma}).
+
+\paragraph{Resmî olarak raporlanan skorlar.} Bilge-9B-base kartında 9B sınıfı için dört Türkçe görevde
+ortalama 59.29 raporlanmıştır (Gemma-2-9B 58.91, Qwen3-8B-Base 58.45, GLM-4-9B 56.63). Few-shot sayısı,
+istem biçimi ve değerlendirme aracı açıklanmamıştır. Bu çalışmanın amaçlarından biri bu tabloyu
+açık bir protokolle yeniden üretmek ve bağımsız setlerle genişletmektir (Bölüm~\ref{sec:repro}).

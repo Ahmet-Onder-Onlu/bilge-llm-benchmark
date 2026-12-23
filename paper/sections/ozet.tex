@@ -1,0 +1,19 @@
+\begin{abstract}
+TÜBİTAK BİLGEM'in Aralık 2026'da yayımladığı \bilge{} ailesi, Türkçe öncelikli açık ağırlıklı dil modelleri sunmaktadır.
+Ancak ailenin mimarisi, eğitimi ve değerlendirme protokolü için bir teknik rapor yayımlanmamıştır. Bu çalışmada
+Bilge-9B-base'in mimarisini, parametre yerleşimini ve tokenizer'ını doğrudan model dosyalarından belgeliyoruz.
+Bilge'nin açık modellerini, İTÜ UHeM'de tek bir A100 80GB üzerinde, BF16 ve nicemlemesiz olarak, eş ölçekli
+Qwen/Gemma modelleri ve bunların Türkçe türevleriyle karşılaştırıyoruz. Bilge-9B'nin Qwen3-8B iskeletini daha
+geniş bir FFN ve 144k'lık Türkçe öncelikli bir sözlükle kullandığını (9.03B parametre) gösteriyoruz. Ağırlık düzeyindeki karşılaştırmada, sınanan üç Qwen3/Llama tabanlı kontrol noktasıyla (ikisi DeepSeek türevi) ilişki bulunmamıştır; bu, sıfırdan eğitim beyanıyla tutarlıdır. Bu sözlük,
+Türkçeyi kelime başına 1.40 tokenla kodlar: eş modellerden \%35--45, GPT-4 tokenizer'ından \%53 daha verimlidir.
+BİLGEM'in raporladığı ARC-TR ve PIQA-TR değerleri bir standart hata içinde yeniden üretilmiştir; HellaSwag-TR'de ise karşılaştırılan üç modelde sistematik $\approx$10 puanlık bir protokol farkı bulunmuştur. Bilge Türkçe sağduyu görevlerinde
+(PIQA-TR 72.9, HellaSwag-TR 68.5) eşleriyle yarışır ya da onları geçer. Bilgi yoğun ve okuma-anlama görevlerinde
+ise belirgin biçimde geride kalır (TurkishMMLU 45.4; rakipler 47--65); en zayıf alanı çok adımlı akıl
+yürütmedir (BBH-TR 34.6; rakipler 43--51). Matematikte (GSM8K-TR 57.6) Gemma-2-9B ile benzer, aynı iskeletli
+Qwen3-8B'nin 19 puan gerisindedir. Buna karşılık karakter başına bitte (0.920) tüm eşlerinden iyidir.
+13 görevlik ortalamada en iyi model Turkish-Gemma-9B'dir (65.8; Bilge 55.8). Hız tarafında Bilge, tek A100'de
+128 eşzamanlı istekte 2\,550 Türkçe kelime/s üretir; bu Qwen3-8B ve Mergen-TR'nin 1.7, Gemma-2
+modellerinin 2.5 katıdır ve 1M Türkçe kelimenin maliyeti \$0.22'ye iner. Bilge-gemma3-27b-translate, atası Gemma-3-27B'yi aynı çıkarım
+maliyetiyle tüm çeviri ölçütlerinde geçer; en büyük kazanç varlık adı doğruluğundadır (+9.9 puan). Tüm
+istemler, öğe düzeyinde tahminler ve ham ölçümler paylaşılmıştır.
+\end{abstract}

@@ -1,0 +1,26 @@
+\section{Türkçe dil modeli ekosisteminde Bilge'nin yeri}
+\label{sec:ekosistem}
+
+Türkçe için açık dil modelleri bugüne kadar ağırlıklı olarak iki yoldan üretilmiştir.
+\textbf{(1) Uyarlama:} çok dilli güçlü bir açık modelin (Llama, Mistral, Gemma, Qwen) Türkçe verilerle
+devam ön-eğitimi ve/veya ince ayarı. YTÜ Cosmos grubunun Turkish-Llama-8B ve Turkish-Gemma-9B modelleri,
+Trendyol'un LLM serisi ve Qwen3.5-9B üzerine kurulu Mergen-TR bu yolun örnekleridir. Bu yaklaşım ucuzdur
+ve ata modelin geniş dünya bilgisini (çoğu zaman 8--36T token ön-eğitim) devralır; buna karşın ata
+modelin tokenizer'ı Türkçe için verimsiz kalabilir ve modelin ``düşünme dili'' İngilizce ağırlıklı kalır.
+\textbf{(2) Sıfırdan eğitim:} TURNA \cite{turna} (1.1B, kodlayıcı-çözücü) ve Hamza \cite{hamza} (124M--1.3B)
+gibi akademik çalışmalar Türkçe-öncelikli küçük modelleri sıfırdan eğitmiştir; ancak bu modeller
+ölçek olarak bugünkü 7--9B sınıfının çok altındadır.
+
+Bilge-9B-base, bilinen kadarıyla \emph{sıfırdan eğitilmiş ilk 9B ölçekli Türkçe öncelikli açık ağırlıklı
+model} olmasıyla bu iki yol arasındaki boşluğu doldurmaya aday görünmektedir: kendi tokenizer'ı ile
+Türkçe metni daha az tokenla temsil eder (Bölüm~\ref{sec:tokenizer}), fakat eğitim bütçesi muhtemelen
+Qwen/Gemma'nın onlarca trilyon tokenlık bütçelerinin çok altındadır. Bilge ailesinin 27B üyeleri ise
+uyarlama yolunu izler (Gemma~3 üzerine CPT). Böylece aile, aynı kurum içinde iki stratejiyi yan yana
+sunar ve bu çalışma her iki stratejiyi kendi sınıfında ayrı ayrı sınar.
+
+Türkçe değerlendirme tarafında, makine çevirisiyle üretilmiş setler (ARC/HellaSwag/GSM8K/TruthfulQA'nın
+Türkçe sürümleri) ile özgün Türkçe setler (TurkishMMLU \cite{turkishmmlu}: Türk lise müfredatı
+sorularından derlenmiş; Belebele \cite{belebele}: profesyonel çevirmenlerce çevrilmiş FLORES paragrafları;
+XCOPA \cite{xcopa} ve XNLI \cite{xnli}: insan çevirisi) arasında önemli bir kalite farkı vardır. Çeviri
+setlerinde çeviri hataları ve kültürel uyumsuzluk ölçümü gürültülü hâle getirir; bu nedenle bulgularımızı
+iki grup için ayrı raporluyoruz.

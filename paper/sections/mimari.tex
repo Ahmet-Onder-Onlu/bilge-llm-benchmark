@@ -1,0 +1,105 @@
+\section{Bilge-9B-base'in mimarisi: parametreler nereye yerleştirildi?}
+\label{sec:mimari}
+
+Resmî kaynaklar mimariyi yalnızca ``açık kaynak Transformer'' olarak tanımladığından, bu bölümdeki tüm
+değerler model deposundaki \texttt{config.json}, \texttt{tokenizer.json} ve safetensors başlıklarından
+\emph{tarafımızdan okunmuştur} (ağırlıklar yüklenmeden, yalnızca tensör şekilleri).
+
+\subsection{Omurga: Qwen3 iskeleti, daha geniş FFN}
+Bilge-9B-base, Hugging Face'te \texttt{Qwen3ForCausalLM} sınıfıyla yüklenen, \emph{yalnız-çözücü (decoder-only)},
+yoğun (dense) bir Transformer'dır (Tablo~\ref{tab:config}). Her katman şu sırayla çalışır:
+RMSNorm $\rightarrow$ gruplanmış-sorgu dikkat (GQA; sorgu ve anahtar başlarına ayrı RMSNorm, yani
+\emph{QK-norm}) $\rightarrow$ artık bağlantı $\rightarrow$ RMSNorm $\rightarrow$ SwiGLU MLP $\rightarrow$
+artık bağlantı. Konum bilgisi döner konum gömmeleriyle (RoPE, $\theta=10^6$) verilir; dikkat
+katmanlarında yanlılık (bias) yoktur, kayan pencere kullanılmaz ve 36 katmanın tamamı tam dikkattir.
+
+\begin{table}[H]
+\centering\small
+\caption{Bilge-9B-base yapılandırması ve aynı iskeleti paylaşan Qwen3-8B-Base ile karşılaştırma
+(her ikisi de \texttt{config.json}'dan).}
+\label{tab:config}
+\begin{tabular}{lrr}
+\toprule
+ & Bilge-9B-base & Qwen3-8B-Base \\
+\midrule
+Mimari sınıfı & \texttt{Qwen3ForCausalLM} & \texttt{Qwen3ForCausalLM} \\
+Katman sayısı ($L$) & 36 & 36 \\
+Gizli boyut ($d$) & 4096 & 4096 \\
+FFN ara boyutu & \textbf{14\,336} & 12\,288 \\
+Sorgu başı / KV başı & 32 / 8 (GQA 4:1) & 32 / 8 \\
+Baş boyutu & 128 & 128 \\
+Aktivasyon & SiLU (SwiGLU) & SiLU (SwiGLU) \\
+Normalizasyon & RMSNorm, $\epsilon=10^{-6}$, QK-norm & aynı \\
+Konum kodlama & RoPE, $\theta=10^6$ & RoPE, $\theta=10^6$ \\
+\texttt{max\_position\_embeddings} & 40\,960 & 32\,768 \\
+Sözlük & \textbf{144\,000} & 151\,936 \\
+Gömme / çıkış bağlı mı & hayır (ayrı) & hayır (ayrı) \\
+Toplam parametre & \textbf{9.032B} & 8.191B \\
+KV-cache (BF16, token başına) & 144 KiB & 144 KiB \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Bilge, Qwen3-8B ile katman sayısı, gizli boyut, dikkat geometrisi ve normalizasyon bakımından
+\emph{birebir aynı} iskeleti kullanır; iki fark vardır: (i)~FFN ara boyutu 12\,288'den 14\,336'ya
+(Llama-3-8B'nin değeri) genişletilmiştir, (ii)~kendi 144k'lık Türkçe öncelikli sözlüğü vardır.
+Aynı iskelet, eğitim altyapısı olarak olgun açık kaynak kodun (Qwen3 / Megatron / transformers)
+doğrudan kullanılabilmesini, vLLM gibi çıkarım motorlarında ek kod gerekmeden çalışmayı sağlar.
+Sözlük ve FFN boyutları farklı olduğundan Qwen3-8B'nin gömme ve MLP matrisleri Bilge'ye doğrudan kopyalanamaz;
+dikkat matrislerinin şekilleri ise aynıdır. Bu nedenle ağırlıkların Qwen3'ten gelip gelmediği
+Bölüm~\ref{sec:koken}'de doğrudan sınanmıştır.
+
+\subsection{Parametre bütçesinin dağılımı}
+Tablo~\ref{tab:paramdist} parametrelerin bileşenlere dağılımını verir. Katman başına 218.1M parametrenin
+176.2M'si (\%80.8) MLP'de, 41.9M'si (\%19.2) dikkatte; model genelinde MLP \%70.2, dikkat \%16.7,
+gömme + çıkış katmanı \%13.1 paya sahiptir. Gömme ve çıkış matrisleri bağlı olmadığından sözlük iki kez
+($2 \times 144\,000 \times 4096 = 1.18$B) parametre tüketir. Qwen3-8B'ye kıyasla Bilge'nin ek
+$\sim$0.84B parametresinin tamamı MLP'den gelir (sözlük küçüldüğü için gömmede 65M tasarruf vardır);
+yani Bilge, Qwen3-8B'den ``daha fazla bilgi depolama kapasitesi'' (FFN, olgusal bilginin büyük ölçüde
+saklandığı yer) ile ayrışır, ama dikkat hesabı ve KV-cache maliyeti aynıdır.
+
+\begin{table}[H]
+\centering\small
+\caption{Bilge-9B-base parametre dağılımı (\texttt{config.json}'dan hesaplanmış, safetensors başlıklarıyla doğrulanmıştır).}
+\label{tab:paramdist}
+\begin{tabular}{lrrr}
+\toprule
+Bileşen & Formül & Parametre & Pay \\
+\midrule
+Gömme tablosu & $V d$ & 589.8M & \%6.5 \\
+Dikkat (36 katman) & $L(2d^2 + 2 d\, n_{kv} d_h + 2 d_h)$ & 1\,510.0M & \%16.7 \\
+MLP (36 katman) & $L \cdot 3 d\, d_{ff}$ & 6\,341.8M & \%70.2 \\
+RMSNorm'lar & $L \cdot 2d + d$ & 0.3M & $<$\%0.01 \\
+Çıkış (lm\_head) & $V d$ & 589.8M & \%6.5 \\
+\midrule
+Toplam & & \textbf{9\,031.7M} & \%100 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Çıkarım maliyetine etkisi.} Token başına ileri geçiş $\approx 2 \times 9.03$ GFLOP'tur
+(dikkat skoru hesabı hariç). Token başına KV-cache $2 \cdot 2 \cdot L \cdot n_{kv} \cdot d_h = 147\,456$ bayt
+(144 KiB) olduğundan, 80 GB A100'de 18 GB'lık ağırlıklar düşüldükten sonra $\sim$50 GB'lık KV havuzu
+yaklaşık 360k tokenı aynı anda tutabilir. Bu değerler Qwen3-8B ile aynıdır; GQA olmasaydı (32 KV başı)
+KV maliyeti 4 kat olurdu.
+
+\subsection{Tokenizer}
+\label{sec:tokenizer_arch}
+\texttt{tokenizer.json} bir \emph{bayt düzeyinde BPE} modeli tanımlar: 143\,488 birleştirme kuralı,
+144\,000 sözlük girdisi, normalizer yok, bayt geri düşüşü (byte fallback) yok (bayt düzeyinde olduğu
+için gerekmez). Ön-tokenizasyon, GPT-4/Llama-3 ailesindeki düzenli ifadenin bir türevidir: harf dizileri
+(başlarında en fazla bir harf olmayan karakterle), 1--3 haneli sayı grupları, noktalama dizileri ve
+boşluklar ayrı parçalara bölünür. Bu, Türkçe eklerin tek bir harf dizisi içinde kalmasına, dolayısıyla
+BPE'nin sık ek dizilerini (\emph{-lar}, \emph{-ın}, \emph{-dır}, \emph{-ları}, \emph{-ndan} gibi)
+öğrenebilmesine izin verir. 256 eklenmiş özel token vardır: ChatML tarzı \texttt{<|im\_start|>} (BOS, id 0),
+\texttt{<|im\_end|>} (EOS, id 1), \texttt{<|pad|>} (id 2), Llama-3 tarzı \texttt{<|start\_header\_id|>},
+\texttt{<|end\_header\_id|>}, \texttt{<|eot\_id|>}, araç çağrısı için \texttt{<tool\_call>}/\texttt{</tool\_call>}
+ve 248 adet \texttt{<|bilge\_reserved\_special\_token\_N|>} (Llama-3'ün ayrılmış token adlandırmasına benzer). Bu özel tokenlar, base modelde sohbet
+şablonu olmamasına karşın sohbet/araç kullanımlı bir son-eğitim (ileride yayımlanacak modeller) için
+yer ayrıldığını gösterir. Son-işlemci her girdinin başına \texttt{<|im\_start|>}'ı BOS olarak ekler.
+Türkçe verimlilik ölçümleri Bölüm~\ref{sec:tokenizer}'de verilmiştir.
+
+\subsection{Üretim varsayılanları}
+\texttt{generation\_config.json} örnekleme açık (\texttt{do\_sample}), $T=0.6$, top-$p=0.9$, tekrar cezası 1.1
+varsayılanlarını içerir. Bu, açık uçlu üretim için önerilen ayardır; bu çalışmadaki tüm doğruluk ölçümleri
+ise karşılaştırılabilirlik için greedy/log-olabilirlik ile yapılmıştır. Her iki ayarla üretilmiş nitel örnekler çalışmanın deposundadır (\texttt{results/<model>/lm/samples.json}).

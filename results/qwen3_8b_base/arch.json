@@ -1,0 +1,168 @@
+{
+ "Qwen/Qwen3-8B-Base": {
+  "config": {
+   "architectures": [
+    "Qwen3ForCausalLM"
+   ],
+   "model_type": "qwen3",
+   "hidden_size": 4096,
+   "intermediate_size": 12288,
+   "num_hidden_layers": 36,
+   "num_attention_heads": 32,
+   "num_key_value_heads": 8,
+   "head_dim": 128,
+   "hidden_act": "silu",
+   "max_position_embeddings": 32768,
+   "rope_theta": 1000000,
+   "rope_scaling": null,
+   "rms_norm_eps": 1e-06,
+   "vocab_size": 151936,
+   "tie_word_embeddings": false,
+   "sliding_window": null,
+   "attention_bias": false,
+   "torch_dtype": "bfloat16",
+   "bos_token_id": 151643,
+   "eos_token_id": 151643,
+   "use_sliding_window": false,
+   "max_window_layers": 36,
+   "attention_dropout": 0.0,
+   "initializer_range": 0.02,
+   "transformers_version": "4.51.0"
+  },
+  "raw_config": {
+   "architectures": [
+    "Qwen3ForCausalLM"
+   ],
+   "attention_bias": false,
+   "attention_dropout": 0.0,
+   "bos_token_id": 151643,
+   "eos_token_id": 151643,
+   "head_dim": 128,
+   "hidden_act": "silu",
+   "hidden_size": 4096,
+   "initializer_range": 0.02,
+   "intermediate_size": 12288,
+   "max_position_embeddings": 32768,
+   "max_window_layers": 36,
+   "model_type": "qwen3",
+   "num_attention_heads": 32,
+   "num_hidden_layers": 36,
+   "num_key_value_heads": 8,
+   "rms_norm_eps": 1e-06,
+   "rope_scaling": null,
+   "rope_theta": 1000000,
+   "sliding_window": null,
+   "tie_word_embeddings": false,
+   "torch_dtype": "bfloat16",
+   "transformers_version": "4.51.0",
+   "use_cache": true,
+   "use_sliding_window": false,
+   "vocab_size": 151936
+  },
+  "total_params": 8190735360,
+  "by_category": {
+   "embedding": 622329856,
+   "norm": 299008,
+   "mlp": 5435817984,
+   "attention": 1509958656,
+   "lm_head": 622329856
+  },
+  "dtype_params": {
+   "BF16": 8190735360
+  },
+  "params_per_layer": {
+   "0": 192946432,
+   "1": 192946432,
+   "2": 192946432,
+   "3": 192946432,
+   "4": 192946432,
+   "5": 192946432,
+   "6": 192946432,
+   "7": 192946432,
+   "8": 192946432,
+   "9": 192946432,
+   "10": 192946432,
+   "11": 192946432,
+   "12": 192946432,
+   "13": 192946432,
+   "14": 192946432,
+   "15": 192946432,
+   "16": 192946432,
+   "17": 192946432,
+   "18": 192946432,
+   "19": 192946432,
+   "20": 192946432,
+   "21": 192946432,
+   "22": 192946432,
+   "23": 192946432,
+   "24": 192946432,
+   "25": 192946432,
+   "26": 192946432,
+   "27": 192946432,
+   "28": 192946432,
+   "29": 192946432,
+   "30": 192946432,
+   "31": 192946432,
+   "32": 192946432,
+   "33": 192946432,
+   "34": 192946432,
+   "35": 192946432
+  },
+  "layer0_and_global_shapes": {
+   "model.embed_tokens.weight": [
+    151936,
+    4096
+   ],
+   "model.layers.0.input_layernorm.weight": [
+    4096
+   ],
+   "model.layers.0.mlp.down_proj.weight": [
+    4096,
+    12288
+   ],
+   "model.layers.0.mlp.gate_proj.weight": [
+    12288,
+    4096
+   ],
+   "model.layers.0.mlp.up_proj.weight": [
+    12288,
+    4096
+   ],
+   "model.layers.0.post_attention_layernorm.weight": [
+    4096
+   ],
+   "model.layers.0.self_attn.k_norm.weight": [
+    128
+   ],
+   "model.layers.0.self_attn.k_proj.weight": [
+    1024,
+    4096
+   ],
+   "model.layers.0.self_attn.o_proj.weight": [
+    4096,
+    4096
+   ],
+   "model.layers.0.self_attn.q_norm.weight": [
+    128
+   ],
+   "model.layers.0.self_attn.q_proj.weight": [
+    4096,
+    4096
+   ],
+   "model.layers.0.self_attn.v_proj.weight": [
+    1024,
+    4096
+   ],
+   "model.norm.weight": [
+    4096
+   ],
+   "lm_head.weight": [
+    151936,
+    4096
+   ]
+  },
+  "kv_bytes_per_token_bf16_full_layers": 147456,
+  "kv_note": "all layers full attention",
+  "non_embedding_params": 6946075648
+ }
+}

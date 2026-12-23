@@ -1,0 +1,59 @@
+\section{Bilge model ailesine genel bakış}
+\label{sec:aile}
+
+\bilge{}, TÜBİTAK BİLGEM tarafından geliştirilen ve 11 Aralık 2026'da açık ağırlıklı olarak erişime
+açılan ``Türkçe öncelikli'' (\emph{Turkish-first}) dil modeli ailesidir \cite{bilgegov,bilge2026}.
+Resmî sitede beş model listelenmektedir; bunlardan üçü yayın tarihinde Hugging Face üzerindeki
+\texttt{BILGEM-AI} kuruluşunda indirilebilir durumdadır, ikisi ``yakında'' olarak işaretlenmiştir
+(Tablo~\ref{tab:aile}). Ailenin iki farklı üretim stratejisi vardır:
+\begin{enumerate}
+  \item \textbf{Sıfırdan ön-eğitim}: Bilge-1B-base ve Bilge-9B-base, ``açık kaynak bir Transformer mimarisi''
+  temel alınarak Türkçe öncelikli veriyle \emph{rastgele başlatılmış ağırlıklardan} eğitilmiştir.
+  Bu modeller kendi tokenizer'larını kullanır.
+  \item \textbf{Devam eğitimi (CPT) + son eğitim}: Bilge-gemma3-27B-it ve Bilge-gemma3-27b-translate,
+  Google'ın Gemma~3 27B modeli üzerine Türkçe verilerle devam ön-eğitimi ve ardından ince ayar
+  uygulanarak üretilmiştir; bu modeller Gemma~3 mimarisini ve tokenizer'ını devralır.
+\end{enumerate}
+Embedding modeli (Bilge-embedding-1B) ise BİLGE-1B decoder kontrol noktasından türetilmiş,
+nedensel maskesi kaldırılarak çift yönlü hâle getirilmiş ve kontrastif öğrenmeyle eğitilmiştir \cite{hf_bilge_emb}.
+
+\begin{table}[H]
+\centering
+\caption{Bilge ailesi (14 Aralık 2026 itibarıyla). ``HF mimari etiketi'', Hugging Face deposundaki
+\texttt{model\_type} etiketidir; resmî sayfa yalnızca ``açık kaynak Transformer'' ifadesini kullanır.}
+\label{tab:aile}
+\small
+\begin{tabularx}{\linewidth}{l l l l X}
+\toprule
+Model & Parametre & Strateji & Durum & Not \\
+\midrule
+Bilge-1B-base & $\sim$1B & sıfırdan ön-eğitim & yakında & resmî ortalama 46.40 (4 TR görev) \\
+Bilge-9B-base & $\sim$9B & sıfırdan ön-eğitim & açık (gated) & HF etiketi \texttt{qwen3}; base, sohbet şablonu yok \\
+Bilge-embedding-1B & 1--1.3B & 1B decoder $\rightarrow$ çift yönlü + kontrastif & açık (gated) & 2048 boyut, 8192 token, TR-TEB 68.22 \\
+Bilge-gemma3-27b-translate & 27B & Gemma-3-27B-pt + CPT + SFT & açık (gated) & EN$\leftrightarrow$TR çeviri \\
+Bilge-gemma3-27B-it & 27B & Gemma-3 + CPT + SFT + RLHF & yakında & 10 metrik ort. 71.54 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Erişim ve lisans.} Tüm açık modeller iki katmanlı bir erişim kapısının arkasındadır:
+resmî sitedeki indirme formu (ad, e-posta, isteğe bağlı kurum) ve Hugging Face üzerinde lisans
+onayı. Sıfırdan eğitilen modeller \emph{Bilge Community License 1.0} (\texttt{bilge-community-1.0})
+altındadır: Apache 2.0 metnini içerir ancak ek şartlar nedeniyle SPDX anlamında ``Apache-2.0'' değildir
+\cite{bilgelisans}. Gemma tabanlı modellerde Gemma Kullanım Şartları ve Yasaklı Kullanım Politikası
+ek olarak geçerlidir. Lisansın öne çıkan yükümlülükleri şunlardır: dağıtılan veya kamuya açık
+ürünlerde ``Built with Bilge / Bilge ile geliştirilmiştir'' atfı; ``Bilge-'' önekinin ve sürüm
+eklerinin TÜBİTAK'a ayrılmış olması (türev modellerin adı geliştiricinin kendi adıyla başlamalı);
+Türk hukuku ve Ankara mahkemelerinin yetkisi. Model çıktıları üzerinde lisans veren hak iddia etmez ve
+çıktılar rakip modellerin eğitimi dahil her hukuka uygun amaçla kullanılabilir. Lisans metni
+ticari kullanımı açıkça ne tanımakta ne de yasaklamaktadır; basında yer alan ``kurumsal projelerde
+ücretsiz'' ifadesi lisans metninde açıkça bulunmamaktadır \cite{shiftdelete}.
+
+\paragraph{Kaynak güvenilirliği.} Bu makaledeki Bilge'ye ilişkin olgular üç sınıfa ayrılmıştır:
+(i)~\emph{doğrulanmış}: model dosyalarından (config.json, safetensors başlıkları, tokenizer) bizim
+tarafımızdan okunanlar (Bölüm~\ref{sec:mimari}); (ii)~\emph{geliştirici beyanı}: bilge.gov.tr ve
+Hugging Face kartlarındaki ifadeler ve skorlar; (iii)~\emph{ikincil}: basın ve bağımsız incelemeler
+\cite{karakaya,shiftdelete}. Resmî kaynaklarda teknik rapor, arXiv makalesi, mimari hiperparametreleri,
+eğitim hesaplama bütçesi ve model başına eğitim token sayısı yayımlanmamıştır; yalnızca bir BibTeX
+girdisi vardır \cite{bilge2026}. Bazı haberlerde geçen ``BİLGE-122B'' ifadesi hiçbir resmî kaynakta
+bulunmamaktadır ve bu çalışmada kullanılmamıştır.

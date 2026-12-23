@@ -1,0 +1,60 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{DejaVu Sans Mono}[Scale=0.82]
+\usepackage[turkish]{babel}
+\AtBeginDocument{\shorthandoff{=}}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\usepackage{fancyvrb}
+\graphicspath{{figures/}}
+\captionsetup{font=small,labelfont=bf}
+\setlist{itemsep=1pt,topsep=3pt}
+% \input is not expandable inside tabular before \bottomrule; use the TeX primitive
+\makeatletter
+\newcommand{\rows}[1]{\@@input #1 }
+\makeatother
+\newcommand{\bilge}{\textsc{Bilge}}
+
+\title{\textbf{Bilge'yi Tanımak ve Sınamak:}\\[2pt]
+TÜBİTAK BİLGEM'in Türkçe Öncelikli Dil Modeli Ailesinin Mimari İncelemesi ve\\
+Eş Ölçekli Qwen/Gemma Modelleriyle A100 Üzerinde Doğruluk, Hız ve Maliyet Karşılaştırması}
+\author{Ahmet Önder Önlü\\ İstanbul Teknik Üniversitesi}
+\date{\today}
+
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\input{sections/ozet}
+\tableofcontents
+\input{sections/giris}
+\input{sections/bilge_ailesi}
+\input{sections/mimari}
+\input{sections/veri_egitim}
+\input{sections/ekosistem}
+\input{sections/yontem}
+\input{sections/sonuclar}
+\input{sections/tartisma}
+\input{sections/sonuc}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\appendix
+\input{sections/ekler}
+
+\end{document}
