@@ -115,6 +115,8 @@ bash code/submit_all.sh
 
 ## Lisans ve atıf
 
+Bu depodaki kod [MIT lisansı](LICENSE) ile sunulur.
+
 Model ağırlıkları ve veri setleri bu depoda **yoktur**; her biri kendi lisansına tabidir. Çeviri çıktılarından kaynak ve referans metinler de çıkarılmıştır.
 
 Bu bağımsız bir çalışmadır; TÜBİTAK BİLGEM, Alibaba veya Google ile bağlantısı yoktur ve onlar tarafından onaylanmamıştır.
